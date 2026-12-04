@@ -42625,7 +42625,7 @@ const WikiCatalog = {
 "use strict";
 
 const WikiText = {
-  description: ["Wiki bilingüe de Counter-Strike 2. Consulta mapas, equipamiento, skins y guías de juego.", "Bilingual Counter-Strike 2 wiki. Explore maps, equipment, skins and game guides."],
+  description: ["Wiki trilingüe de Counter-Strike 2. Consulta mapas, equipamiento, skins y guías de juego.", "Trilingual Counter-Strike 2 wiki. Explore maps, equipment, skins and game guides."],
   skip: ["Saltar al contenido", "Skip to content"],
   nav: ["Navegación principal", "Main navigation"],
   home: ["Inicio", "Home"],
@@ -42683,6 +42683,7 @@ const WikiText = {
   featureArticle: ["Destacar en la portada", "Feature on the home page"],
   esFields: ["Versión en español", "Spanish version"],
   enFields: ["Versión en inglés", "English version"],
+  ruFields: ["Versión en ruso", "Russian version"],
   title: ["Título", "Title"],
   summary: ["Resumen", "Summary"],
   body: ["Contenido del artículo", "Article text"],
@@ -42922,8 +42923,9 @@ const WikiTextRu = {
   "rarityCovert": "Тайное",
   "rarityContraband": "Контрабандное",
   "rarityExtraordinary": "Экстраординарное",
-  "rarityDefault": "Стандартное"
-};;
+  "rarityDefault": "Стандартное",
+  "ruFields": "Русская версия"
+};;;
 Object.assign(WikiText, {
   footer: ["Proyecto académico independiente · Imágenes del juego © Valve y autores de los mapas.", "Independent academic project · Game images © Valve and map creators."],
   statsTitle: ["Estadísticas de las armas", "Weapon statistics"],
@@ -45496,7 +45498,7 @@ const WikiImageSources = {
   const articlePrefix = "ipm.cs2.v1.articulo.";
   const languageKey = "ipm.cs2.v1.idioma";
   const categories = new Map(WikiData.categories.map(category => [category.id, category]));
-  const languages = ["es", "en"];
+  const languages = ["es", "en", "ru"];
   const escapeCodes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
   function escape(value) {
@@ -45590,9 +45592,9 @@ const WikiImageSources = {
   function validArticle(item, id) {
     return item && item.id === id && categories.has(item.category) &&
       typeof item.updated === "string" && Number.isFinite(Date.parse(item.updated)) &&
-      typeof item.keywords === "string" && languages.every(code =>
+      typeof item.keywords === "string" && ["es", "en"].every(code =>
         item[code] && ["title", "summary", "body"].every(key => typeof item[code][key] === "string")
-      );
+      ) && (!item.ru || ["title", "summary", "body"].every(key => typeof item.ru[key] === "string"));
   }
 
   function loadArticles() {
@@ -46211,7 +46213,8 @@ const WikiImageSources = {
   function makeDraft(article) {
     return {
       category: article?.category || "", keywords: article?.keywords || "", featured: Boolean(article?.featured),
-      es: article ? { ...article.es } : emptyVersion(), en: article ? { ...article.en } : emptyVersion()
+      es: article ? { ...article.es } : emptyVersion(), en: article ? { ...article.en } : emptyVersion(),
+      ru: article ? { ...article.ru } : emptyVersion()
     };
   }
 
@@ -46319,7 +46322,7 @@ const WikiImageSources = {
       ...original,
       id, category: value.category, keywords: value.keywords.trim(),
       featured: value.featured, cover: original?.category === value.category ? original.cover || "" : "",
-      es: clean("es"), en: clean("en"), ru: original?.ru || clean("en"), updated: new Date().toISOString()
+      es: clean("es"), en: clean("en"), ru: clean("ru"), updated: new Date().toISOString()
     };
     const error = saveRecord(id, article, editor.revision);
     if (error) {
