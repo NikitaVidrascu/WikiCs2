@@ -140,6 +140,38 @@ const WikiData = (() => {
 ["Коллаут","Название позиции на карте, которым пользуется команда. Например, коннектор на Mirage. Если слово непонятно, попросите товарища отметить место на радаре."],
 ["Эко","Раунд, в котором команда решает потратить меньше денег, чтобы сохранить баланс на следующие раунды. Обычно об этом договариваются на этапе покупки."],
 ["Дроп","В командном чате просьба о «дропе» обычно означает, что товарищ должен передать вам игровой предмет. В контексте инвентаря это слово также может означать награду."]])
+
+    "control-mapa": text("Контроль карты и default","Получайте информацию и сохраняйте маршруты для атаки, прежде чем всей командой выходить на точку.",[
+      ["Что означает default","В Counter-Strike так называют более спокойное начало раунда, когда команда занимает важные участки карты и собирает информацию. Цель — получить варианты для дальнейших действий, а не обязательно сразу искать дуэль."],
+      ["Контроль даёт выбор","Контроль над маршрутом может открыть разные направления атаки и ограничить информацию соперника. Удержание участка тоже может быть полезным, даже если там не было убийств; захваченная зона не обязывает немедленно атаковать через неё."],
+      ["Принимайте решение по информации","Обсудите, какие участки свободны, где показались защитники и какую полезную гранату они уже использовали. Затем команда может продолжить давление, сменить направление или удерживать занятые позиции. Решение зависит от карты и ситуации в раунде."]
+    ]),
+    "intercambios": text("Размены убийствами","Поддерживайте игрока, который первым вступает в дуэль, чтобы команда могла ответить на его поражение.",[
+      ["Что такое размен","Trade kill — это убийство соперника, который только что убил вашего товарища. Размен может вернуть команде равное количество игроков, но сам по себе не определяет исход раунда."],
+      ["Договоритесь о поддержке","Перед борьбой за участок или входом на точку решите, кто встретит соперника первым, а кто сможет его поддержать. Командные руководства рекомендуют держаться достаточно близко для размена; конкретная дистанция зависит от проходов, углов и взаимного обзора."],
+      ["Передайте результат","После дуэли сообщите команде об убийстве и о том, какой участок освободился или остался под контролем соперника. Затем оцените ситуацию на карте, прежде чем продолжать атаку."]
+    ]),
+    "ejecucion-utilidad": text("Согласованный выход с гранатами","Подготовьте цель, полезные гранаты и движение команды как один общий план.",[
+      ["Сначала договоритесь о плане","Execute — это спланированная атака на точку с согласованным применением полезных гранат и движением игроков. Перед началом назовите точку и сигнал к выходу, чтобы товарищи не заходили по одному."],
+      ["У гранат разные задачи","Дымовая граната закрывает обзор; световая временно ослепляет игроков; зажигательная наносит урон стоящим в огне и может задержать проход. Выбирайте гранату под препятствие, которое команда хочет преодолеть."],
+      ["Учитывайте механику дыма в CS2","Дым в CS2 — объёмный объект: он распространяется по пространству и реагирует на выстрелы и взрывы. Пули и взрывы могут ненадолго сдвинуть его и изменить видимость. Поэтому дым не всегда остаётся неизменной стеной на всё время выхода."]
+    ]),
+    "fases-ronda": text("Фазы раунда","Разбирайте раунд по тому, как меняется информация и решение команды.",[
+      ["Начало","Аналитики часто называют началом время после фазы закупки. Команды занимают стартовые позиции, проверяют важные маршруты и стараются получить первую информацию."],
+      ["Середина","Средняя фаза складывается из первых контактов и полученных сведений. Команда может изменить план, выбрать точку для атаки или переместиться, если информация изменилась."],
+      ["Концовка","В поздней фазе команды обычно уже заняты конкретной целью: например, атакой точки, игрой после установки бомбы, ретейком или клатчем. Границы фаз условны — это способ разбирать решения, а не таймер с фиксированными отметками."]
+    ]),
+    "roles-equipo": text("Роли в команде","Узнайте, кто принимает тактические решения и как распределяются задачи атаки и защиты.",[
+      ["IGL и входящий игрок","IGL — внутриигровой лидер, который объявляет тактический план. Entry fragger, или игрок входа, обычно ведёт атаку на точку и первым встречает защитников."],
+      ["Поддержка и lurker","Игрок поддержки помогает команде полезными гранатами и другими действиями. Lurker действует отдельно от основной группы, чтобы собирать информацию, угрожать флангу или мешать защитникам перемещаться."],
+      ["Anchor и rotator","В защите anchor отвечает за удержание своей точки. Rotator перемещается между зонами, чтобы помочь там, где это нужно. Эти названия описывают задачи в команде; конкретная расстановка зависит от карты и плана."]
+    ]),
+    "humos-cs2": text("Дымовые гранаты в CS2","Поймите, как работает дым и почему он может менять обзор во время раунда.",[
+      ["Объёмный дым","В CS2 дымовые гранаты создают динамические объёмные объекты, которые заполняют пространство и реагируют на освещение, выстрелы и взрывы."],
+      ["Дым может сдвигаться","Пули и взрывные гранаты могут на короткое время сдвинуть дым: это способно ненадолго открыть линию обзора или, наоборот, увеличить область, закрытую дымом. Не рассчитывайте, что обзор останется неизменным."],
+      ["Учитывайте устройство карты","Дым может выходить через открытые двери и разбитые окна, подниматься или опускаться по лестнице, распространяться по длинному коридору и соединяться с другим дымом. Из-за этого важны и место броска, и форма пространства вокруг."]
+    ])
+
   };
 
   const articles = [
@@ -287,7 +319,116 @@ const WikiData = (() => {
         ["Eco", "A round in which the team chooses to spend little to keep money for later rounds. Players usually agree on this during the buy phase."],
         ["Drop", "In team chat, asking for a drop usually means asking a teammate to pass you an in-game item. In an inventory context, the same word can also refer to a reward."]
       ])
+    },
+
+    {
+      id: "control-mapa", category: "estrategias", keywords: "control del mapa, map control, default, información, rutas, estrategia",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "HLTV — How to watch Counter-Strike", url: "https://www.hltv.org/news/38480/how-to-watch-counter-strike" },
+        { name: "Steam Community — Basic IGLing for Teams", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3023369782" }
+      ],
+      es: text("Control del mapa con un default", "Gana información y conserva rutas posibles antes de comprometer a todo el equipo con una entrada.", [
+        ["Qué busca un default", "En el análisis de Counter-Strike, «default» describe una apertura más pausada para disputar zonas importantes y reunir información. El objetivo es crear opciones para la ronda; conseguir una baja no es el único propósito."],
+        ["El control crea opciones", "Controlar una ruta puede abrir distintos caminos de ataque y limitar la información de la defensa. Mantener una zona también puede ser útil aunque no haya una baja; obtener control no obliga a atacar enseguida por allí."],
+        ["Decide con lo que observas", "Comparte qué zonas están libres, dónde se han mostrado los defensores y qué utilidad han gastado. Con esa información podéis seguir presionando, cambiar de lado o mantener el espacio ganado. La decisión depende del mapa y del estado de la ronda."]
+      ]),
+      en: text("Use a default to gain map control", "Gather information and keep routes available before committing the whole team to a site.", [
+        ["What a default does", "In Counter-Strike analysis, a “default” is a slower opening that contests important areas and gathers information. The aim is to create options for the round; getting a kill is not its only purpose."],
+        ["Control creates options", "Controlling a route can open different attack paths and limit what the defence can learn. Holding an area can still be useful without a kill; taking control does not require an immediate attack through that area."],
+        ["Decide from what you see", "Share which areas are open, where defenders have appeared and what utility they have spent. With that information, the team can keep applying pressure, switch sides or hold the space it gained. The choice depends on the map and the state of the round."]
+      ])
+    },
+    {
+      id: "intercambios", category: "estrategias", keywords: "intercambio, trade, trade kill, apoyo, compañeros, spacing",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "HLTV — How to watch Counter-Strike", url: "https://www.hltv.org/news/38480/how-to-watch-counter-strike" },
+        { name: "Steam Community — Basic IGLing for Teams", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3023369782" }
+      ],
+      es: text("Preparar los intercambios", "Coordina la entrada para que un compañero pueda responder si el rival elimina al primero.", [
+        ["Qué es un trade", "Un «trade kill» es eliminar al rival que acaba de matar a un compañero. El intercambio puede igualar el número de jugadores, pero por sí solo no decide el resultado de la ronda."],
+        ["Acordar quién apoya", "Antes de disputar una zona o entrar en un punto, decidid quién tendrá el primer contacto y quién podrá responder. Las guías de juego en equipo recomiendan mantenerse lo bastante cerca para poder intercambiar; la distancia concreta depende de los pasillos, los ángulos y la visibilidad."],
+        ["Comunicar el resultado", "Después del duelo, informa de la baja y de qué zona quedó libre o sigue bajo control rival. Revisad la situación del mapa antes de continuar."]
+      ]),
+      en: text("Set up trades", "Coordinate an entry so a teammate can respond if the opponent eliminates the first player.", [
+        ["What a trade is", "A “trade kill” means eliminating the opponent who just killed a teammate. A trade can even out the number of players, but it does not decide the round by itself."],
+        ["Agree on support", "Before contesting an area or entering a site, decide who will make first contact and who can respond. Team-play guides recommend staying close enough to trade; the exact spacing depends on corridors, angles and visibility."],
+        ["Communicate the result", "After the duel, report the kill and whether the area is now open or still controlled by the opponents. Reassess the map before continuing."]
+      ])
+    },
+    {
+      id: "ejecucion-utilidad", category: "estrategias", keywords: "ejecución, execute, humos, smokes, flash, utilidad, entrada, ataque",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "HLTV — How to watch Counter-Strike", url: "https://www.hltv.org/news/38480/how-to-watch-counter-strike" },
+        { name: "Counter-Strike 2 — Humos interactivos", url: "https://www.counter-strike.net/cs2?l=spanish" }
+      ],
+      es: text("Preparar una entrada coordinada", "Alinea el objetivo, las granadas y el movimiento del equipo en un solo plan.", [
+        ["Definir la entrada", "Un «execute» es un ataque planificado a un punto que coordina la utilidad y el movimiento de los jugadores. Antes de empezar, decidid el objetivo y una señal para que el equipo avance unido."],
+        ["Asignar una función a cada granada", "El humo tapa líneas de visión; la flashbang ciega temporalmente; la incendiaria o el molotov daña a quienes permanecen en el fuego y puede frenar un paso. Elegid la utilidad según el obstáculo que queréis resolver."],
+        ["Recordar el humo de CS2", "En CS2 el humo es volumétrico e interactúa con el entorno. Los disparos y las explosiones pueden desplazarlo brevemente y cambiar la visibilidad. Por eso, no tratéis cada humo como una pared fija durante toda la entrada."]
+      ]),
+      en: text("Plan a coordinated execute", "Align the objective, grenades and team movement into one plan.", [
+        ["Define the entry", "An “execute” is a planned attack on a site that coordinates utility with player movement. Before starting, agree on the objective and a signal so the team advances together."],
+        ["Give each grenade a purpose", "Smoke blocks sightlines; a flashbang temporarily blinds players; an incendiary or Molotov damages players who remain in the fire and can delay a crossing. Choose utility for the obstacle you need to solve."],
+        ["Remember CS2 smoke behaviour", "In CS2, smoke is volumetric and interacts with the environment. Gunfire and explosions can briefly move it and change visibility. Do not treat every smoke as a fixed wall throughout the execute."]
+      ])
+    },
+    {
+      id: "fases-ronda", category: "conceptos", keywords: "fases de ronda, early round, mid round, late round, apertura, mitad, final",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "HLTV — How to watch Counter-Strike", url: "https://www.hltv.org/news/38480/how-to-watch-counter-strike" }
+      ],
+      es: text("Fases de una ronda", "Entiende cómo cambian la información y las decisiones desde la apertura hasta el final.", [
+        ["Inicio de ronda", "En los análisis se suele llamar inicio al tramo que comienza tras la fase de compra. Los equipos ocupan posiciones, comprueban rutas importantes y buscan la primera información."],
+        ["Mitad de ronda", "La fase media se define por las reacciones a los primeros contactos y a la información obtenida. El equipo puede adaptar su plan, comprometerse con una zona o rotar."],
+        ["Final de ronda", "En la fase final, los equipos suelen estar comprometidos con una situación concreta: una entrada, el juego tras plantar la bomba, un retake o un clutch. Los límites son orientativos, no marcas de tiempo fijas."]
+      ]),
+      en: text("Phases of a round", "See how information and decisions change from the opening to the end of a round.", [
+        ["Early round", "Analysts often use “early round” for the period after the buy phase. Teams take positions, check important routes and look for initial information."],
+        ["Mid round", "The middle phase is shaped by reactions to early encounters and information. A team may adapt its plan, commit to an area or rotate."],
+        ["Late round", "In the late phase, teams are usually committed to a specific situation: an entry, playing after the bomb plant, a retake or a clutch. These boundaries are descriptive, not fixed timestamps."]
+      ])
+    },
+    {
+      id: "roles-equipo", category: "conceptos", keywords: "roles, IGL, entry fragger, support, lurker, anchor, rotator",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "HLTV — How to watch Counter-Strike", url: "https://www.hltv.org/news/38480/how-to-watch-counter-strike" },
+        { name: "ESL — Find Your Counter-Strike Role", url: "https://us-shop.esl.com/blogs/news/find-your-counter-strike-role-and-improve-your-teams-performance" }
+      ],
+      es: text("Roles dentro del equipo", "Conoce las tareas habituales de quien dirige, entra, apoya o defiende una zona.", [
+        ["IGL y entry fragger", "IGL significa «in-game leader»: la persona que propone las tácticas del equipo. El entry fragger, o jugador de entrada, suele liderar el avance hacia el punto y afrontar el primer contacto."],
+        ["Apoyo y lurker", "El jugador de apoyo ayuda con utilidad, como lanzar flashes para sus compañeros o tapar ángulos con humo. El lurker opera separado del grupo principal para buscar información, amenazar un flanco o dificultar las rotaciones rivales."],
+        ["Anchor y rotator", "En el lado defensivo, el anchor tiene como tarea principal defender una zona. El rotator se mueve entre zonas para apoyar donde hace falta. Son funciones habituales, no clases rígidas: la formación concreta depende del equipo, el mapa y la ronda."]
+      ]),
+      en: text("Team roles", "Learn the common jobs of the caller, entry player, support and defenders.", [
+        ["IGL and entry fragger", "IGL means “in-game leader”: the person who calls the team's tactics. The entry fragger usually leads the move into a site and faces the first contact."],
+        ["Support and lurker", "A support player helps with utility, such as flashing for teammates or smoking off angles. A lurker operates apart from the main group to gather information, threaten a flank or hinder the opponents' rotations."],
+        ["Anchor and rotator", "On the defensive side, an anchor's main task is to hold an area. A rotator moves between areas to help where needed. These are common functions, not fixed classes; the exact setup depends on the team, map and round."]
+      ])
+    },
+    {
+      id: "humos-cs2", category: "conceptos", keywords: "humo, humos, smoke grenade, humo volumétrico, granadas, visión",
+      updated: "2026-12-04T12:00:00Z",
+      sources: [
+        { name: "Counter-Strike 2 — Humos interactivos", url: "https://www.counter-strike.net/cs2?l=spanish" },
+        { name: "Counter-Strike 2 — Responsive Smokes", url: "https://www.counter-strike.net/cs2" }
+      ],
+      es: text("Humos interactivos en CS2", "Comprende cómo se comporta el humo y por qué puede cambiar la visibilidad durante la ronda.", [
+        ["Humo volumétrico", "Valve describe las granadas de humo de CS2 como objetos volumétricos dinámicos que interactúan con el entorno y reaccionan a la iluminación, los disparos y las explosiones."],
+        ["Cambios temporales de visión", "Las balas y las granadas explosivas pueden desplazar el humo brevemente: pueden despejar una línea de visión o ampliar la zona que queda oculta. La visibilidad puede cambiar durante un enfrentamiento."],
+        ["La forma del espacio importa", "El humo puede salir por puertas abiertas y ventanas rotas, subir o bajar escaleras, extenderse por pasillos largos y combinarse con otras nubes. Ten en cuenta el espacio al elegir dónde lanzarlo."]
+      ]),
+      en: text("Responsive smokes in CS2", "Understand how smoke behaves and why visibility can change during a round.", [
+        ["Volumetric smoke", "Valve describes CS2 smoke grenades as dynamic volumetric objects that interact with the environment and react to lighting, gunfire and explosions."],
+        ["Temporary changes to visibility", "Bullets and explosive grenades can briefly push smoke: they may clear a sightline or expand the area of occlusion. Visibility can change during an engagement."],
+        ["Space affects the cloud", "Smoke can escape through open doors and broken windows, move up or down stairs, spread along long corridors and combine with other clouds. Consider the space when choosing where to throw it."]
+      ])
     }
+
   ].map(article => ({ cover: "", featured: false, updated: "2026-12-02T12:00:00Z", ...article, ru: russianArticleText[article.id] }));
 
   return { categories, articles };
