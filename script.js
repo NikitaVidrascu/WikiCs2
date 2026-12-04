@@ -46533,8 +46533,181 @@ Object.assign(WikiTextRu, {
     try { const url = new URL(item?.image || item?.original?.image || ""); return url.protocol === "https:" ? url.href : ""; }
     catch { return ""; }
   }
-  function apiText(value) { return String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").trim(); }
-  function apiRarity(item) { return typeof item?.rarity === "string" ? item.rarity : String(item?.rarity?.name || item?.rarity?.id || ""); }
+  function apiLocalizedType(value) {
+    const es = {"Case":"Caja","Souvenir":"Souvenir","Sticker Capsule":"Cápsula de pegatinas","Autograph Capsule":"Cápsula de autógrafos","Graffiti":"Grafiti","Pins":"Insignias","Music Kit Box":"Caja de kits de música","Patch Capsule":"Cápsula de parches","Souvenir Highlight":"Destacado souvenir"};
+    const ru = {"Case":"Кейс","Souvenir":"Сувенир","Sticker Capsule":"Капсула с наклейками","Autograph Capsule":"Капсула с автографами","Graffiti":"Граффити","Pins":"Значки","Music Kit Box":"Коробка с музыкальными наборами","Patch Capsule":"Капсула с нашивками","Souvenir Highlight":"Сувенирный хайлайт"};
+    const key = String(value || "");
+    return (lang === "es" ? es : lang === "ru" ? ru : {})[key] || key;
+  }
+
+  function apiLocalizedRarity(value) {
+    const es = {"Base Grade":"Grado básico","Highlight Base Grade":"Grado básico destacado","High Grade":"Grado alto","Remarkable":"Notable","Extraordinary":"Extraordinario","Exotic":"Exótico"};
+    const ru = {"Base Grade":"Базовый уровень","Highlight Base Grade":"Базовый уровень — хайлайт","High Grade":"Высокий уровень","Remarkable":"Примечательный","Extraordinary":"Необычайный","Exotic":"Экзотический"};
+    const key = String(value || "");
+    return (lang === "es" ? es : lang === "ru" ? ru : {})[key] || key;
+  }
+
+  function apiLocalizedName(value) {
+    let name = String(value || "");
+    if (lang === "en") return name;
+    const anniversary = name.match(/^(\d+)\s+Year Birthday Sticker Capsule$/i);
+    if (anniversary) return lang === "es"
+      ? "Cápsula de pegatinas del " + anniversary[1] + ".º aniversario"
+      : "Капсула с наклейками к " + anniversary[1] + "-летию";
+    const rmr = name.match(/^(\d{4})\s+RMR\s+(Challengers|Contenders|Legends|Champions)$/i);
+    if (rmr) {
+      const labels = lang === "es"
+        ? {"Challengers":"Retadores","Contenders":"Contendientes","Legends":"Leyendas","Champions":"Campeones"}
+        : {"Challengers":"Претенденты","Contenders":"Претенденты","Legends":"Легенды","Champions":"Чемпионы"};
+      return lang === "es" ? "RMR " + rmr[1] + ": " + labels[rmr[2]] : labels[rmr[2]] + " RMR " + rmr[1];
+    }
+    const es = [
+      [/\bAutograph Capsule\b/gi,"Cápsula de autógrafos"], [/\bSticker Capsule\b/gi,"Cápsula de pegatinas"],
+      [/\bPatch Capsule\b/gi,"Cápsula de parches"], [/\bMusic Kit Box\b/gi,"Caja de kits de música"],
+      [/\bWeapon Case\b/gi,"Caja de armas"], [/\bSticker Pack\b/gi,"Paquete de pegatinas"],
+      [/\bGraffiti Box\b/gi,"Caja de grafitis"], [/\bSticker\s+\|/gi,"Pegatina |"],
+      [/\bCharm\s+\|/gi,"Amuleto |"], [/\bChallengers\b/gi,"Retadores"],
+      [/\bContenders\b/gi,"Contendientes"], [/\bLegends\b/gi,"Leyendas"],
+      [/\bChampions\b/gi,"Campeones"], [/\bFinalists\b/gi,"Finalistas"],
+      [/\bCapsule\b/gi,"Cápsula"], [/\bCase\b(?=\s*$)/gi,"Caja"]
+    ];
+    const ru = [
+      [/\bAutograph Capsule\b/gi,"Капсула с автографами"], [/\bSticker Capsule\b/gi,"Капсула с наклейками"],
+      [/\bPatch Capsule\b/gi,"Капсула с нашивками"], [/\bMusic Kit Box\b/gi,"Коробка с музыкальными наборами"],
+      [/\bWeapon Case\b/gi,"Оружейный кейс"], [/\bSticker Pack\b/gi,"Набор наклеек"],
+      [/\bGraffiti Box\b/gi,"Коробка с граффити"], [/\bSticker\s+\|/gi,"Наклейка |"],
+      [/\bCharm\s+\|/gi,"Брелок |"], [/\bChallengers\b/gi,"Претенденты"],
+      [/\bContenders\b/gi,"Претенденты"], [/\bLegends\b/gi,"Легенды"],
+      [/\bChampions\b/gi,"Чемпионы"], [/\bFinalists\b/gi,"Финалисты"],
+      [/\bCapsule\b/gi,"Капсула"], [/\bCase\b(?=\s*$)/gi,"Кейс"]
+    ];
+    for (const [pattern, replacement] of (lang === "ru" ? ru : es)) name = name.replace(pattern, replacement);
+    return name;
+  }
+
+  function apiQualityParts(value) {
+    let remainder = String(value || ""), found = [];
+    const terms = [["High Grade","grado alto","высокого уровня"],["Holographic","holográfica","голографическая"],["Holo","holográfica","голографическая"],["Foil","foil","фольгированная"],["Paper","de papel","бумажная"],["Gold","dorada","золотая"]];
+    for (const [source, es, ru] of terms) {
+      const pattern = new RegExp("\\b" + source.replace(" ", "\\s+") + "\\b", "gi");
+      if (pattern.test(remainder)) {
+        remainder = remainder.replace(pattern, " ");
+        found.push(lang === "ru" ? ru : es);
+      }
+    }
+    remainder = remainder.replace(/\b(or|and)\b/gi, " ").replace(/[,\s]+/g, " ").trim();
+    return { remainder, found };
+  }
+
+  function apiJoin(values) {
+    if (values.length < 2) return values.join("");
+    return values.slice(0, -1).join(", ") + (lang === "ru" ? " или " : " o ") + values[values.length - 1];
+  }
+
+  function apiLocalizedDescription(value) {
+    let text = String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").trim();
+    if (lang === "en" || !text) return text;
+    let match = text.match(/This capsule contains a single (.+?) participant(?:\s+(.+?))? sticker\./);
+    if (match) {
+      const event = apiQualityParts(match[1]), finish = apiQualityParts(match[2] || "");
+      const eventName = [event.remainder, finish.remainder].filter(Boolean).join(" ").trim();
+      const qualities = [...event.found, ...finish.found];
+      const eventLabel = eventName ? (lang === "es" ? " del evento " + eventName : " турнира " + eventName) : "";
+      const qualityLabel = qualities.length ? (lang === "es" ? ", que puede ser " + apiJoin(qualities) : "; возможны варианты: " + apiJoin(qualities)) : "";
+      const sentence = lang === "es"
+        ? "La cápsula contiene una pegatina para participantes" + eventLabel + qualityLabel + "."
+        : "В капсуле находится наклейка для участников" + eventLabel + qualityLabel + ".";
+      text = text.replace(match[0], sentence);
+    }
+    match = text.match(/This capsule contains a single (.*?) sticker autographed by one of the players from (.+?) at (.+?)\./);
+    if (match) {
+      const finish = apiQualityParts(match[1]);
+      const quality = finish.found.length ? (lang === "es" ? " " + apiJoin(finish.found) : " (" + apiJoin(finish.found) + ")") : "";
+      const group = match[2].match(/^(Challengers|Contenders|Legends|Champions) teams$/i);
+      const team = apiLocalizedName(group ? group[1] : match[2]), event = match[3];
+      const teamContext = group
+        ? (lang === "es" ? "de la categoría " + team : "из категории «" + team + "»")
+        : (lang === "es" ? "de " + team : "команды " + team);
+      const sentence = lang === "es"
+        ? "La cápsula contiene una pegatina" + quality + " con el autógrafo de un jugador " + teamContext + " en " + event + "."
+        : "В капсуле находится наклейка" + quality + " с автографом игрока " + teamContext + " на турнире " + event + ".";
+      text = text.replace(match[0], sentence);
+    }
+    match = text.match(/This capsule contains a variety of stickers from the community artist (.+?)\./);
+    if (match) text = text.replace(match[0], lang === "es"
+      ? "Esta cápsula contiene varias pegatinas creadas por el artista de la comunidad " + match[1] + "."
+      : "В этой капсуле находятся наклейки, созданные художником сообщества " + match[1] + ".");
+    match = text.match(/This capsule contains a variety of stickers from Steam Workshop artists celebrating (.+?)\./);
+    if (match) {
+      const celebration = match[1].replace(/the 10 Year Birthday of Counter-Strike/gi, lang === "es" ? "el décimo aniversario de Counter-Strike" : "10-летие Counter-Strike");
+      text = text.replace(match[0], lang === "es"
+        ? "Esta cápsula reúne pegatinas de artistas del Steam Workshop para celebrar " + celebration + "."
+        : "В этой капсуле собраны наклейки авторов из Steam Workshop в честь события: " + celebration + ".");
+    }
+    match = text.match(/This capsule contains a single Series (\d+) collectible pin\./);
+    if (match) text = text.replace(match[0], lang === "es"
+      ? "Esta cápsula contiene una insignia coleccionable de la serie " + match[1] + "."
+      : "В этой капсуле находится коллекционный значок серии " + match[1] + ".");
+    match = text.match(/This pack contains a single (.+?) participant (.+?) embroidered patch\./);
+    if (match) {
+      const event = apiQualityParts(match[1]), finish = apiQualityParts(match[2]);
+      const qualities = [...event.found, ...finish.found];
+      text = text.replace(match[0], lang === "es"
+        ? "Este paquete contiene un parche bordado para participantes del evento " + [event.remainder, finish.remainder].filter(Boolean).join(" ").trim() + (qualities.length ? ", de acabado " + apiJoin(qualities) : "") + "."
+        : "В наборе находится вышитая нашивка для участников турнира " + [event.remainder, finish.remainder].filter(Boolean).join(" ").trim() + (qualities.length ? ", уровня " + apiJoin(qualities) : "") + ".");
+    }
+    const phrases = lang === "es" ? [
+      ["This capsule contains a single community-designed sticker.","Esta cápsula contiene una pegatina creada por la comunidad."],
+      ["This capsule contains a variety of stickers from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","Esta cápsula reúne varias pegatinas de Perfect World para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."],
+      ["This capsule contains a variety of graffiti from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","Esta cápsula reúne varios grafitis de Perfect World para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."],
+      ["This box contains a variety of StatTrak™ music kits from various composers.","Esta caja contiene varios kits de música StatTrak™ de distintos compositores."],
+      ["This box contains a variety of music kits from various composers.","Esta caja contiene varios kits de música de distintos compositores."],
+      ["This box contains a single community-designed graffiti pattern.","Esta caja contiene un diseño de grafiti creado por la comunidad."],
+      ["This charm can be attached to any weapon you own. Each attached charm can be detached by using a Charm Detachment. Detached charms will be returned to your inventory.","Este amuleto se puede acoplar a cualquier arma que tengas. Puedes retirarlo con un separador de amuletos; al hacerlo, volverá a tu inventario."],
+      ["A portion of the proceeds from the key used to unlock this will help support CS:GO professional tournament prize pools.","Una parte de los ingresos de la llave usada para abrirlo se destina a los premios de torneos profesionales de CS:GO."],
+      ["A portion of the proceeds is shared equally among the included organizations.","Una parte de los ingresos se reparte a partes iguales entre las organizaciones incluidas."],
+      ["A portion of the proceeds is shared equally among the included creators.","Una parte de los ingresos se reparte a partes iguales entre los creadores incluidos."],
+      ["50% of the proceeds from the sale of this capsule support the included players and organizations.","El 50 % de los ingresos de esta cápsula se destina a los jugadores y organizaciones incluidos."],
+      ["50% of the proceeds from the sale of this capsule support the included organizations.","El 50 % de los ingresos de esta cápsula se destina a las organizaciones incluidas."],
+      ["50% of the proceeds from the sale of this pack support the included organizations.","El 50 % de los ingresos de este paquete se destina a las organizaciones incluidas."],
+      ["That sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.","Puedes aplicar la pegatina a cualquier arma de tu inventario y rasparla para desgastarla. Puedes rasparla varias veces; su aspecto se desgastará un poco con cada raspado, hasta que la retires del arma."],
+      ["Patches can be applied to any agent you own.","Puedes aplicar los parches a cualquier agente de tu inventario."],
+      ["Collectible pins can be displayed on your profile.","Puedes mostrar las insignias coleccionables en tu perfil."],
+      ["This sticker can be applied to any weapon you own and can be scraped to look more worn.","Puedes aplicar esta pegatina a cualquier arma de tu inventario y rasparla para que parezca más desgastada."],
+      ["When used, a random player in your match will get a random item as a gift from you.","Al usarlo, un jugador aleatorio de tu partida recibirá un objeto aleatorio como regalo tuyo."],
+      ["When used, up to 9 other players in your match will get a random item as a gift from you.","Al usarlo, hasta 9 jugadores de tu partida recibirán un objeto aleatorio como regalo tuyo."],
+      ["When used, up to 25 viewers watching your match will get a random item as a gift from you.","Al usarlo, hasta 25 espectadores de tu partida recibirán un objeto aleatorio como regalo tuyo."]
+    ] : [
+      ["This capsule contains a single community-designed sticker.","В этой капсуле находится наклейка, созданная сообществом."],
+      ["This capsule contains a variety of stickers from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","В этой капсуле собраны наклейки Perfect World в честь запуска Counter-Strike: Global Offensive в материковом Китае."],
+      ["This capsule contains a variety of graffiti from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","В этой капсуле собраны граффити Perfect World в честь запуска Counter-Strike: Global Offensive в материковом Китае."],
+      ["This box contains a variety of StatTrak™ music kits from various composers.","В этой коробке собраны музыкальные наборы StatTrak™ разных авторов."],
+      ["This box contains a variety of music kits from various composers.","В этой коробке собраны музыкальные наборы разных авторов."],
+      ["This box contains a single community-designed graffiti pattern.","В этой коробке находится рисунок граффити, созданный сообществом."],
+      ["This charm can be attached to any weapon you own. Each attached charm can be detached by using a Charm Detachment. Detached charms will be returned to your inventory.","Этот брелок можно прикрепить к любому вашему оружию. Снять его можно с помощью инструмента для снятия брелков; после снятия он вернётся в инвентарь."],
+      ["A portion of the proceeds from the key used to unlock this will help support CS:GO professional tournament prize pools.","Часть средств от продажи ключа для открытия поддерживает призовые фонды профессиональных турниров по CS:GO."],
+      ["A portion of the proceeds is shared equally among the included organizations.","Часть выручки поровну распределяется между участвующими организациями."],
+      ["A portion of the proceeds is shared equally among the included creators.","Часть выручки поровну распределяется между участвующими авторами."],
+      ["50% of the proceeds from the sale of this capsule support the included players and organizations.","50% выручки от продажи капсулы получают участвующие игроки и организации."],
+      ["50% of the proceeds from the sale of this capsule support the included organizations.","50% выручки от продажи капсулы получают участвующие организации."],
+      ["50% of the proceeds from the sale of this pack support the included organizations.","50% выручки от продажи набора получают участвующие организации."],
+      ["That sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.","Наклейку можно нанести на любое ваше оружие и соскребать, чтобы сделать её более потёртой. Её можно соскребать несколько раз, пока она не будет полностью удалена с оружия."],
+      ["Patches can be applied to any agent you own.","Нашивки можно наносить на любого вашего агента."],
+      ["Collectible pins can be displayed on your profile.","Коллекционные значки можно разместить в профиле."],
+      ["This sticker can be applied to any weapon you own and can be scraped to look more worn.","Наклейку можно нанести на любое ваше оружие и соскребать, чтобы сделать её более потёртой."],
+      ["When used, a random player in your match will get a random item as a gift from you.","При использовании случайный игрок в матче получит от вас случайный предмет в подарок."],
+      ["When used, up to 9 other players in your match will get a random item as a gift from you.","При использовании до 9 других игроков в матче получат от вас случайный предмет в подарок."],
+      ["When used, up to 25 viewers watching your match will get a random item as a gift from you.","При использовании до 25 зрителей матча получат от вас случайный предмет в подарок."]
+    ];
+    for (const [source, translated] of phrases) text = text.split(source).join(translated);
+    return text;
+  }
+
+  function apiText(value) { return apiLocalizedDescription(value); }
+  function apiRarity(item) {
+    const value = typeof item?.rarity === "string" ? item.rarity : String(item?.rarity?.name || item?.rarity?.id || "");
+    return apiLocalizedRarity(value);
+  }
 
   function containerGroup(item) {
     const value = (String(item?.type || "") + " " + apiName(item)).toLowerCase();
@@ -46553,8 +46726,8 @@ Object.assign(WikiTextRu, {
   }
 
   function apiCard(item, key) {
-    const image = apiImage(item), name = apiName(item);
-    const meta = key === "crates" ? (item.type || t("typeOtherContainer")) : apiRarity(item);
+    const image = apiImage(item), name = apiLocalizedName(apiName(item));
+    const meta = key === "crates" ? (apiLocalizedType(item.type) || t("typeOtherContainer")) : apiRarity(item);
     return '<a class="api-card" href="' + escape(apiCollectionLink(item, key)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + name) + '">' +
       '<div class="api-card-image">' + (image ? '<img src="' + escape(image) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
       '<div class="api-card-body"><span class="api-card-meta">' + escape(meta || "CS2") + '</span><h3>' + escape(name) + '</h3>' +
@@ -46588,7 +46761,7 @@ Object.assign(WikiTextRu, {
       const crates = apiCatalogs.get("crates") || [];
       const found = crates.find(item => (id && item.id === id) || item.id === name || item.name === name || item.market_hash_name === name);
       const url = found ? href("contenedores/" + encodeURIComponent(found.id)) : href("contenedores", { q: name });
-      return '<a class="chip" href="' + escape(url) + '">' + escape(name) + '</a>';
+      return '<a class="chip" href="' + escape(url) + '">' + escape(apiLocalizedName(name)) + '</a>';
     });
   }
 
@@ -46648,17 +46821,17 @@ Object.assign(WikiTextRu, {
     const crate = (apiCatalogs.get("crates") || []).find(item => item.id === id);
     if (!crate) return missingPage();
     const normal = apiContents(crate, "contains"), rare = apiContents(crate, "contains_rare");
-    const facts = [[t("objectType"), crate.type], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
+    const facts = [[t("objectType"), apiLocalizedType(crate.type)], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
       [t("firstSaleDate"), crate.first_sale_date ? date(crate.first_sale_date.length === 10 ? crate.first_sale_date + "T12:00:00Z" : crate.first_sale_date) : ""],
       [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelPlayer"), crate.model_player], [t("lootListLabel"), typeof crate.loot_list === "string" ? crate.loot_list : crate.loot_list?.name || crate.loot_list?.id || ""]];
     const picture = apiImage(crate);
     const content = (heading, items) => items.length ? '<section class="section"><h2>' + escape(heading) + ' <span class="api-count">(' + number(items.length) + ')</span></h2><div class="api-grid">' +
-      items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiName(item)) + '">' +
+      items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiLocalizedName(apiName(item))) + '">' +
         '<div class="api-card-image">' + (apiImage(item) ? '<img src="' + escape(apiImage(item)) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
-        '<div class="api-card-body"><span class="api-card-meta">' + escape(apiRarity(item) || item.type || "") + '</span><h3>' + escape(apiName(item)) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>').join("") + '</div></section>' : '';
+        '<div class="api-card-body"><span class="api-card-meta">' + escape(apiRarity(item) || apiLocalizedType(item.type) || "") + '</span><h3>' + escape(apiLocalizedName(apiName(item))) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>').join("") + '</div></section>' : '';
     return '<article class="page api-detail"><a class="back-link" href="#/contenedores">' + t("toResults") + '</a><div class="api-detail-head">' +
-      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiName(crate)) + '" decoding="async">' : '') +
-      '<div><span class="eyebrow">' + escape(crate.type || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
+      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiLocalizedName(apiName(crate))) + '" decoding="async">' : '') +
+      '<div><span class="eyebrow">' + escape(apiLocalizedType(crate.type) || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
       (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
       content(t("crateContents"), normal) + content(t("rareContents"), rare) +
       (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t("unknownDropRates")) + '</p>') +
@@ -46683,19 +46856,19 @@ Object.assign(WikiTextRu, {
     if (type === "loot") { const match = findLoot(id, route.params.get("via")); item = match?.item; parent = match?.crate || null; }
     else item = (apiCatalogs.get(key) || []).find(entry => apiId(entry) === id || apiSlug(apiName(entry)) === id);
     if (!item) return missingPage();
-    const name = apiName(item), picture = apiImage(item), collections = Array.isArray(item.collections) ? item.collections : [];
+    const name = apiName(item), displayName = apiLocalizedName(name), picture = apiImage(item), collections = Array.isArray(item.collections) ? item.collections : [];
     const refs = apiContainerRefs(item.crates);
-    const facts = [[t("objectType"), item.type], [t("rarityLabel"), apiRarity(item)], [t("effectLabel"), item.effect],
+    const facts = [[t("objectType"), apiLocalizedType(item.type)], [t("rarityLabel"), apiRarity(item)], [t("effectLabel"), item.effect],
       [t("definitionIndex"), item.def_index], [t("marketHashName"), item.market_hash_name], [t("familyLabel"), item.icon_base],
       [t("modelLabel"), item.weapon?.name || item.category?.name], [t("floatRange"), item.min_float == null ? "" : item.min_float + " – " + (item.max_float ?? "")],
       [t("tournament"), item.tournament?.name], [t("team"), item.team?.name || item.team?.code], [t("player"), item.player?.name],
       [t("marketableLabel"), item.marketable]];
-    const parentChip = parent ? '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(parent.id))) + '">' + escape(apiName(parent)) + '</a>' : '';
+    const parentChip = parent ? '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(parent.id))) + '">' + escape(apiLocalizedName(apiName(parent))) + '</a>' : '';
     const availableIn = parent ? parentChip : refs.join("");
     const back = parent ? href("contenedores/" + encodeURIComponent(parent.id)) : type === "keychain" ? "#/llaveros" : type === "sticker" ? "#/pegatinas" : "#/contenedores";
     return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
-      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(name) + '" decoding="async">' : '') +
-      '<div><span class="eyebrow">' + escape(apiRarity(item) || item.type || "CS2") + '</span><h1 id="page-title" tabindex="-1">' + escape(name) + '</h1>' +
+      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(displayName) + '" decoding="async">' : '') +
+      '<div><span class="eyebrow">' + escape(apiRarity(item) || apiLocalizedType(item.type) || "CS2") + '</span><h1 id="page-title" tabindex="-1">' + escape(name) + '</h1>' +
       (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
       (collections.length ? '<section class="section"><h2>' + escape(t("collectionsLabel")) + '</h2><div class="chip-list">' + collections.map(value => '<span class="chip">' + escape(typeof value === "string" ? value : apiName(value)) + '</span>').join("") + '</div></section>' : '') +
       (availableIn ? '<section class="section"><h2>' + escape(t("containedInLabel")) + '</h2><div class="chip-list">' + availableIn + '</div></section>' : '') +
@@ -46979,7 +47152,7 @@ Object.assign(WikiTextRu, {
       return '<section class="section"><h2>' + heading + '</h2><p class="help">' + escape(t("skinNoContainers")) + '</p></section>';
     }
     return '<section class="section"><h2>' + heading + '</h2><div class="chip-list">' +
-      crates.map(crate => '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(crate.id))) + '">' + escape(apiName(crate)) + '</a>').join("") +
+      crates.map(crate => '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(crate.id))) + '">' + escape(apiLocalizedName(apiName(crate))) + '</a>').join("") +
       '</div></section>';
   }
 
