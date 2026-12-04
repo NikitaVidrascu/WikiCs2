@@ -43079,7 +43079,7 @@ Object.assign(WikiText, {
   rarityExtraordinary: ["Extraordinario", "Extraordinary"],
   rarityDefault: ["De serie", "Default"]
 ,
-  containerNav: ["Cajas y cápsulas","Cases & capsules","Кейсы и капсулы"],
+  containerNav: ["Cajas, cápsulas y terminales","Cases, capsules & terminals","Кейсы, капсулы и терминалы"],
   stickerNav: ["Pegatinas","Stickers","Наклейки"],
   keychainNav: ["Llaveros","Charms","Брелоки"],
   containerTitle: ["Cajas, cápsulas y terminales","Cases, capsules and terminals","Кейсы, капсулы и терминалы"],
@@ -45864,12 +45864,11 @@ const WikiImageSources = {
       <section class="section" aria-labelledby="categories-title"><div class="section-heading"><h2 id="categories-title">${t("categories")}</h2></div>
       <div class="category-grid">${WikiData.categories.map(cat => `<a class="category-tile t-${cat.id}" href="${cat.id === "skins" ? "#/skins" : catalogHref(cat.id)}">
         <span class="tile-icon">${icon(cat.icon)}</span><span class="tile-text"><span class="tile-title">${cat[lang]}</span>
-        <span class="tile-count">${cat.id === "skins" ? t("skinCount", {n:number(WikiCatalog.skins.length)}) : countText([...articles.values()].filter(article => article.category === cat.id).length)}</span></span></a>`).join("")}</div></section>
-      <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
-      <section class="section" aria-labelledby="collectibles-title"><div class="section-heading"><h2 id="collectibles-title">${t("collectibles")}</h2></div>
-      <div class="category-grid"><a class="category-tile" href="#/contenedores"><span class="tile-icon">${icon("archive")}</span><span class="tile-text"><span class="tile-title">${t("containerNav")}</span><span class="tile-count">${t("containerIntro")}</span></span></a>
+        <span class="tile-count">${cat.id === "skins" ? t("skinCount", {n:number(WikiCatalog.skins.length)}) : countText([...articles.values()].filter(article => article.category === cat.id).length)}</span></span></a>`).join("")}      <a class="category-tile" href="#/contenedores"><span class="tile-icon">${icon("archive")}</span><span class="tile-text"><span class="tile-title">${t("containerNav")}</span><span class="tile-count">${t("containerIntro")}</span></span></a>
       <a class="category-tile" href="#/pegatinas"><span class="tile-icon">${icon("skins")}</span><span class="tile-text"><span class="tile-title">${t("stickerNav")}</span><span class="tile-count">${t("stickerPageIntro")}</span></span></a>
-      <a class="category-tile" href="#/llaveros"><span class="tile-icon">${icon("weapons")}</span><span class="tile-text"><span class="tile-title">${t("keychainNav")}</span><span class="tile-count">${t("keychainPageIntro")}</span></span></a></div></section>
+      <a class="category-tile" href="#/llaveros"><span class="tile-icon">${icon("weapons")}</span><span class="tile-text"><span class="tile-title">${t("keychainNav")}</span><span class="tile-count">${t("keychainPageIntro")}</span></span></a>
+      </div></section>
+      <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
       <section class="section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">${t("featured")}</h2>
       <a class="text-link" href="#/catalogo">${icon("archive")}${t("seeAll")}</a></div>
       ${featured.length ? `<div class="card-grid">${featured.map(article => articleCard(article)).join("")}</div>` : `<p>${t("noFeatured")}</p>`}</section>`;
@@ -46090,6 +46089,9 @@ const WikiImageSources = {
     return [];
   }
   function apiContainsLink(item, crate) {
+    const itemSlug = apiSlug(apiName(item));
+    const skin = WikiCatalog.skins.find(candidate => apiSlug(candidate.name) === itemSlug);
+    if (skin) return href("skin/" + encodeURIComponent(skin.id), { origen: "#/skins" });
     return href("objeto/" + encodeURIComponent(apiId(item)), { tipo: "loot", via: crate.id || "" });
   }
 
