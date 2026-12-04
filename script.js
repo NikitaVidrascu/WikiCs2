@@ -141,7 +141,7 @@ const WikiData = (() => {
 ["Эко","Раунд, в котором команда решает потратить меньше денег, чтобы сохранить баланс на следующие раунды. Обычно об этом договариваются на этапе покупки."],
 ["Дроп","В командном чате просьба о «дропе» обычно означает, что товарищ должен передать вам игровой предмет. В контексте инвентаря это слово также может означать награду."]]),
     "control-mapa": text("Контроль карты и default","Получайте информацию и сохраняйте маршруты для атаки, прежде чем всей командой выходить на точку.",[
-      ["Что означает default","В Counter-Strike так называют более спокойное начало раунда, когда команда занимает важные участки карты и собирает информацию. Цель — получить варианты для дальнейших действий, а не обязательно сразу искать дуэль."],
+      ["Что означает default","В аналитике Counter-Strike «default» обычно означает более спокойное начало атаки за сторону террористов: команда занимает важные участки карты и собирает информацию. Цель — получить варианты для дальнейших действий; сразу искать дуэль необязательно."],
       ["Контроль даёт выбор","Контроль над маршрутом может открыть разные направления атаки и ограничить информацию соперника. Удержание участка тоже может быть полезным, даже если там не было убийств; захваченная зона не обязывает немедленно атаковать через неё."],
       ["Принимайте решение по информации","Обсудите, какие участки свободны, где показались защитники и какую полезную гранату они уже использовали. Затем команда может продолжить давление, сменить направление или удерживать занятые позиции. Решение зависит от карты и ситуации в раунде."]
     ]),
@@ -328,12 +328,12 @@ const WikiData = (() => {
         { name: "Steam Community — Basic IGLing for Teams", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3023369782" }
       ],
       es: text("Control del mapa con un default", "Gana información y conserva rutas posibles antes de comprometer a todo el equipo con una entrada.", [
-        ["Qué busca un default", "En el análisis de Counter-Strike, «default» describe una apertura más pausada para disputar zonas importantes y reunir información. El objetivo es crear opciones para la ronda; conseguir una baja no es el único propósito."],
+        ["Qué busca un default", "En el análisis de Counter-Strike, «default» suele describir una apertura más pausada del lado terrorista: el equipo disputa zonas importantes y reúne información. El objetivo es crear opciones para la ronda; conseguir una baja no es el único propósito."],
         ["El control crea opciones", "Controlar una ruta puede abrir distintos caminos de ataque y limitar la información de la defensa. Mantener una zona también puede ser útil aunque no haya una baja; obtener control no obliga a atacar enseguida por allí."],
         ["Decide con lo que observas", "Comparte qué zonas están libres, dónde se han mostrado los defensores y qué utilidad han gastado. Con esa información podéis seguir presionando, cambiar de lado o mantener el espacio ganado. La decisión depende del mapa y del estado de la ronda."]
       ]),
       en: text("Use a default to gain map control", "Gather information and keep routes available before committing the whole team to a site.", [
-        ["What a default does", "In Counter-Strike analysis, a “default” is a slower opening that contests important areas and gathers information. The aim is to create options for the round; getting a kill is not its only purpose."],
+        ["What a default does", "In Counter-Strike analysis, a “default” is usually a slower Terrorist-side opening that contests important areas and gathers information. The aim is to create options for the round; getting a kill is not its only purpose."],
         ["Control creates options", "Controlling a route can open different attack paths and limit what the defence can learn. Holding an area can still be useful without a kill; taking control does not require an immediate attack through that area."],
         ["Decide from what you see", "Share which areas are open, where defenders have appeared and what utility they have spent. With that information, the team can keep applying pressure, switch sides or hold the space it gained. The choice depends on the map and the state of the round."]
       ])
