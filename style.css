@@ -77,10 +77,9 @@ button, .btn, .category-tile, .article-card, .chip { transition: background-colo
 .lang-control > .icon { width: 1rem; height: 1rem; pointer-events: none; position: absolute; left: .65rem; }
 .lang-control .chevron { width: .9rem; left: auto; right: .45rem; }
 .lang-control select { appearance: none; border: none; background: transparent; padding: .5rem 1.55rem .5rem 2rem; min-height: 2.5rem; color: var(--ink); border-radius: 4px; cursor: pointer; font-size: .875rem; font-weight: 650; }
-.header-admin { min-height: 2.625rem; padding: .5rem .85rem; font-size: .875rem; }
+.header-admin { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; flex: none; }
+.header-admin .icon { width: 1.25rem; height: 1.25rem; }
 .header-admin.active { background: #292e28; color: white; border-color: #292e28; }
-.header-account { display: grid; gap: .15rem; text-align: left; }
-.header-account small { max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .75rem; font-weight: 400; }
 .header-logout { min-height: 2.625rem; padding: .5rem .7rem; font-size: .875rem; }
 
 /* Portada */
@@ -256,7 +255,6 @@ dialog::backdrop { background: rgba(19,24,20,.63); }
 button:disabled { cursor: wait; opacity: .7; }
 @media (max-width: 37.5rem) {
   .header-tools { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
-  .header-account small { max-width: 9rem; }
   .header-logout span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .account-details { grid-template-columns: 1fr; gap: .2rem; }
   .account-details dd { margin-bottom: .65rem; }
@@ -288,7 +286,6 @@ button:disabled { cursor: wait; opacity: .7; }
   .main-nav { order: 3; width: 100%; gap: 1.4rem; min-height: 2.75rem; }
   .header-tools { gap: .35rem; }
   .header-admin, .lang-control select { font-size: .875rem; }
-  .header-admin { padding-inline: .55rem; }
   .hero { margin-top: 1rem; padding: 1.5rem; background-position: center, 62% center; }
   .hero-copy { max-width: 100%; }
   .hero-sub { max-width: 27rem; margin-bottom: 1.1rem; }
@@ -333,8 +330,6 @@ button:disabled { cursor: wait; opacity: .7; }
   .brand-mark { width: 1.7rem; height: 1.7rem; }
   .brand-mark i, .brand-mark i + i { height: 14px; width: 5px; }
   .brand-name { font-size: 1.17rem; }
-  .header-tools .header-admin .icon { display: none; }
-  .header-admin { padding-inline: .4rem; }
   .lang-control > .icon:first-of-type { display: none; }
   .lang-control select { padding-left: .5rem; }
   .main-nav { justify-content: space-between; gap: .5rem; }
