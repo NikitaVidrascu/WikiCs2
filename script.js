@@ -46650,7 +46650,7 @@ Object.assign(WikiTextRu, {
     const original = String(value || "");
     let remainder = original;
     const found = [];
-    const terms = [["High Grade","de grado alto","высокого уровня"],["Holographic","holográfica","голографическая"],["Embroidered","bordada","вышитая"],["Glitter","con purpurina","с блёстками"],["Holo","holográfica","голографическая"],["Foil","foil","фольгированная"],["Paper","de papel","бумажная"],["Gold","dorada","золотая"]];
+    const terms = [["High Grade","de grado alto","высокого уровня"],["Holographic","holográfica","голографическая"],["Embroidered","bordada","вышитая"],["Glitter","con purpurina","с блёстками"],["Holo","holográfica","голографическая"],["Foil","metalizada","фольгированная"],["Paper","de papel","бумажная"],["Gold","dorada","золотая"]];
     for (const [source, es, ru] of terms) {
       const pattern = new RegExp("\\b" + source.replace(" ", "\\s+") + "\\b", "gi");
       for (const match of original.matchAll(pattern)) found.push({ index: match.index, value: lang === "ru" ? ru : es });
