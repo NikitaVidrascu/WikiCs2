@@ -46560,7 +46560,7 @@ Object.assign(WikiTextRu, {
     if (rmr) {
       const labels = lang === "es"
         ? {"Challengers":"Retadores","Contenders":"Contendientes","Legends":"Leyendas","Champions":"Campeones"}
-        : {"Challengers":"Претенденты","Contenders":"Претенденты","Legends":"Легенды","Champions":"Чемпионы"};
+        : {"Challengers":"Претенденты","Contenders":"Соперники","Legends":"Легенды","Champions":"Чемпионы"};
       return lang === "es" ? "RMR " + rmr[1] + ": " + labels[rmr[2]] : labels[rmr[2]] + " RMR " + rmr[1];
     }
     const operationCase = name.match(/^Operation (.+?) (?:Weapon )?Case$/i);
@@ -46638,7 +46638,7 @@ Object.assign(WikiTextRu, {
       [/\bWeapon Case\b/gi,"Оружейный кейс"], [/\bSticker Pack\b/gi,"Набор наклеек"],
       [/\bGraffiti Box\b/gi,"Коробка с граффити"], [/\bSticker\s+\|/gi,"Наклейка |"],
       [/\bCharm\s+\|/gi,"Брелок |"], [/\bChallengers\b/gi,"Претенденты"],
-      [/\bContenders\b/gi,"Претенденты"], [/\bLegends\b/gi,"Легенды"],
+      [/\bContenders\b/gi,"Соперники"], [/\bLegends\b/gi,"Легенды"],
       [/\bChampions\b/gi,"Чемпионы"], [/\bFinalists\b/gi,"Финалисты"],
       [/\bCapsule\b/gi,"Капсула"], [/\bCase\b(?=\s*$)/gi,"Кейс"]
     ];
