@@ -42958,6 +42958,7 @@ const WikiTextRu = {
   "familyLabel": "Семейство",
   "collectionsLabel": "Коллекции",
   "containedInLabel": "Можно получить из",
+  "skinNoContainers": "API не указывает контейнеры, из которых выпадает этот скин.",
   "containsItemLabel": "Открыть статью о предмете",
   "unknownDropRates": "API перечисляет возможные предметы, но не указывает вероятность их выпадения.",
   "apiCredit": "Источник данных каталога: CSGO-API — неофициальный API сообщества Counter-Strike 2.",
@@ -43112,6 +43113,7 @@ Object.assign(WikiText, {
   familyLabel: ["Familia","Family","Семейство"],
   collectionsLabel: ["Colecciones","Collections","Коллекции"],
   containedInLabel: ["Se puede obtener en","Available from","Можно получить из"],
+  skinNoContainers: ["La API no indica en qué contenedores aparece esta skin.","The API does not list containers for this skin.","API не указывает контейнеры, из которых выпадает этот скин."],
   containsItemLabel: ["Abrir ficha del objeto","Open item article","Открыть статью о предмете"],
   unknownDropRates: ["La API enumera los objetos posibles, pero no proporciona probabilidades de obtención.","The API lists possible items but does not provide drop probabilities.","API перечисляет возможные предметы, но не указывает вероятность их выпадения."],
   apiCredit: ["Datos del catálogo: CSGO-API, API comunitaria no oficial de Counter-Strike 2.","Catalogue data: CSGO-API, an unofficial community API for Counter-Strike 2.","Источник данных каталога: CSGO-API — неофициальный API сообщества Counter-Strike 2."],
@@ -46029,7 +46031,7 @@ const WikiImageSources = {
       apiFailures.set(key, String(error?.message || error));
     }).finally(() => {
       apiPending.delete(key);
-      if (["contenedores", "pegatinas", "llaveros", "objeto"].includes(route.page)) render();
+      if (["contenedores", "pegatinas", "llaveros", "objeto", "skin"].includes(route.page)) render();
     });
     apiPending.set(key, pending);
   }
@@ -46476,8 +46478,31 @@ const WikiImageSources = {
       <div id="skin-results">${skinResults()}</div><p class="help source-note">${t("catalogSource")} <a href="https://github.com/ByMykel/CSGO-API">CSGO-API</a></p></section>`;
   }
 
+  function skinContainerSection(skin) {
+    const heading = escape(t("containedInLabel"));
+    if (!apiCatalogs.has("crates")) {
+      const status = apiFailures.has("crates")
+        ? '<p class="help">' + escape(t("apiError")) + '</p><button class="btn btn-plain" type="button" data-action="retry-api" data-api="crates">' + t("retryApi") + '</button>'
+        : '<p class="help">' + escape(t("loadingApi")) + '</p>';
+      return '<section class="section"><h2>' + heading + '</h2>' + status + '</section>';
+    }
+    const target = apiSlug(skin.name);
+    const crates = (apiCatalogs.get("crates") || []).filter(crate =>
+      ["contains", "contains_rare"].some(key =>
+        apiContents(crate, key).some(item => apiSlug(apiName(item)) === target)
+      )
+    );
+    if (!crates.length) {
+      return '<section class="section"><h2>' + heading + '</h2><p class="help">' + escape(t("skinNoContainers")) + '</p></section>';
+    }
+    return '<section class="section"><h2>' + heading + '</h2><div class="chip-list">' +
+      crates.map(crate => '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(crate.id))) + '">' + escape(apiName(crate)) + '</a>').join("") +
+      '</div></section>';
+  }
+
   function skinPage(skin) {
     if (!skin) return missingPage();
+    if (!apiCatalogs.has("crates") && !apiPending.has("crates") && !apiFailures.has("crates")) loadApiCatalog("crates");
     const origin = safeOrigin(route.params.get("origen")) || "#/skins";
     const wearFormat = new Intl.NumberFormat(locale(), { maximumFractionDigits: 6 });
     const facts = [[t("modelLabel"),skin.modelName],[t("rarityLabel"),rarityName(skin.rarity)],
@@ -46489,6 +46514,7 @@ const WikiImageSources = {
       <figure class="skin-inspect">${gameImage(skin,"eager")}<figcaption class="help">${t("gameImage")}</figcaption></figure>
       <div class="reader"><h2>${t("finishDetails")}</h2>${factList(facts)}
       ${skin.collections.length ? `<h3>${t("collections")}</h3><ul>${skin.collections.map(name=>`<li>${escape(name)}</li>`).join("")}</ul>` : ""}
+      ${skinContainerSection(skin)}
       <a class="text-link" href="${skinModelUrl(skin.model)}">${t("seeFinishes")}</a>
       <p class="help">${t("catalogSource")}</p><a class="text-link" href="https://github.com/ByMykel/CSGO-API">CSGO-API · ${t("sourceLinks")}</a></div></div></article>`;
   }
