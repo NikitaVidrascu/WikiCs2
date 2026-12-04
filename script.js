@@ -46672,7 +46672,7 @@ Object.assign(WikiTextRu, {
     let match = text.match(/This capsule contains a single (.+?) participant(?:\s+(.+?))? sticker\./);
     if (match) {
       const event = apiQualityParts(match[1]), finish = apiQualityParts(match[2] || "");
-      const eventName = [event.remainder, finish.remainder].filter(Boolean).join(" ").trim();
+      const eventName = apiLocalizedName([event.remainder, finish.remainder].filter(Boolean).join(" ").trim());
       const qualities = [...event.found, ...finish.found];
       const eventLabel = eventName ? (lang === "es" ? " del evento " + eventName : " турнира " + eventName) : "";
       const qualityLabel = qualities.length ? (lang === "es" ? ", que puede ser " + apiJoin(qualities) : "; возможны варианты: " + apiJoin(qualities)) : "";
