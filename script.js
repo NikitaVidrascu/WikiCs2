@@ -46286,7 +46286,7 @@ Object.assign(WikiTextRu, {
     const nav = document.getElementById("navigation");
     nav.setAttribute("aria-label", t("nav"));
     const navLinks = [["", t("home"), "#/"], ["mapas", categories.get("mapas")[lang], catalogHref("mapas")],
-      ["armas", categories.get("armas")[lang], catalogHref("armas")], ["skins", "Skins", "#/skins"],
+      ["armas", categories.get("armas")[lang], catalogHref("armas")], ["skins", categories.get("skins")[lang], "#/skins"],
       ["contenedores", t("containerNav"), "#/contenedores"], ["pegatinas", t("stickerNav"), "#/pegatinas"],
       ["llaveros", t("keychainNav"), "#/llaveros"], ["estadisticas", t("statistics"), "#/estadisticas"]];
     nav.innerHTML = navLinks.map(([id, label, url]) => {
