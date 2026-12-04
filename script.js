@@ -46563,7 +46563,61 @@ Object.assign(WikiTextRu, {
         : {"Challengers":"Претенденты","Contenders":"Претенденты","Legends":"Легенды","Champions":"Чемпионы"};
       return lang === "es" ? "RMR " + rmr[1] + ": " + labels[rmr[2]] : labels[rmr[2]] + " RMR " + rmr[1];
     }
+    const operationCase = name.match(/^Operation (.+?) (?:Weapon )?Case$/i);
+    if (operationCase) return lang === "es"
+      ? "Caja de la operación " + operationCase[1]
+      : "Кейс операции " + operationCase[1];
+    const operationCollection = name.match(/^Operation (.+?) Sticker Collection$/i);
+    if (operationCollection) return lang === "es"
+      ? "Colección de pegatinas de la operación " + operationCollection[1]
+      : "Коллекция наклеек операции " + operationCollection[1];
+    const stickerCollection = name.match(/^(.+?) Sticker Collection$/i);
+    if (stickerCollection) return lang === "es"
+      ? "Colección de pegatinas: " + stickerCollection[1]
+      : "Коллекция наклеек: " + stickerCollection[1];
+    const patchPack = name.match(/^(.+?) Patch Pack$/i);
+    if (patchPack) return lang === "es"
+      ? "Paquete de parches: " + patchPack[1]
+      : "Набор нашивок: " + patchPack[1];
+    const communityStickerCapsule = name.match(/^Community Sticker Capsule (\d+)$/i);
+    if (communityStickerCapsule) return lang === "es"
+      ? "Cápsula de pegatinas de la comunidad " + communityStickerCapsule[1]
+      : "Капсула с наклейками сообщества " + communityStickerCapsule[1];
+    if (/^2021 Community Sticker Capsule$/i.test(name)) return lang === "es"
+      ? "Cápsula de pegatinas de la comunidad 2021"
+      : "Капсула с наклейками сообщества 2021";
+    const communityGraffitiBox = name.match(/^Community Graffiti Box (\d+)$/i);
+    if (communityGraffitiBox) return lang === "es"
+      ? "Caja de grafitis de la comunidad " + communityGraffitiBox[1]
+      : "Коробка с граффити сообщества " + communityGraffitiBox[1];
+    if (/^Community Capsule 2018$/i.test(name)) return lang === "es"
+      ? "Cápsula de la comunidad 2018"
+      : "Капсула сообщества 2018";
+    if (/^Gift Package$/i.test(name)) return lang === "es" ? "Paquete de regalo" : "Подарочный набор";
+    if (/^Pallet of Presents$/i.test(name)) return lang === "es" ? "Palé de regalos" : "Поддон с подарками";
+    if (/^Audience Participation Parcel$/i.test(name)) return lang === "es" ? "Paquete de participación del público" : "Посылка для зрителей";
+    const collectionPackage = name.match(/^(.+?) Collection Package$/i);
+    if (collectionPackage) return lang === "es"
+      ? "Paquete de la colección " + collectionPackage[1]
+      : "Набор коллекции " + collectionPackage[1];
+    const namedMusicBox = name.match(/^(StatTrak™\s+)?(.+?) Music Kit Box$/i);
+    if (namedMusicBox) return lang === "es"
+      ? "Caja de kits de música " + (namedMusicBox[1] || "") + "«" + namedMusicBox[2] + "»"
+      : "Коробка с музыкальными наборами " + (namedMusicBox[1] || "") + "«" + namedMusicBox[2] + "»";
+    const graffitiBox = name.match(/^(.+?) Graffiti Box$/i);
+    if (graffitiBox) return lang === "es"
+      ? "Caja de grafitis " + graffitiBox[1]
+      : "Коробка с граффити " + graffitiBox[1];
+    const simpleBox = name.match(/^(StatTrak™\s+)?(.+?) Box$/i);
+    if (simpleBox && !/Music Kit$/i.test(simpleBox[2])) return lang === "es"
+      ? "Caja " + (simpleBox[1] || "") + simpleBox[2]
+      : "Коробка " + (simpleBox[1] || "") + simpleBox[2];
     const es = [
+      [/\bSouvenir Highlight Package\b/gi,"Paquete souvenir destacado"], [/\bSouvenir Package\b/gi,"Paquete souvenir"],
+      [/\bCollection Package\b/gi,"Paquete de colección"], [/\bPatch Collection\b/gi,"Colección de parches"],
+      [/\bSticker Collection\b/gi,"Colección de pegatinas"], [/\bPatch Pack\b/gi,"Paquete de parches"],
+      [/\bOperation\b/gi,"Operación"], [/\bPackage\b(?=\s*$)/gi,"Paquete"], [/\bBox\b(?=\s*$)/gi,"Caja"],
+
       [/\bAutograph Capsule\b/gi,"Cápsula de autógrafos"], [/\bSticker Capsule\b/gi,"Cápsula de pegatinas"],
       [/\bPatch Capsule\b/gi,"Cápsula de parches"], [/\bMusic Kit Box\b/gi,"Caja de kits de música"],
       [/\bWeapon Case\b/gi,"Caja de armas"], [/\bSticker Pack\b/gi,"Paquete de pegatinas"],
@@ -46574,6 +46628,11 @@ Object.assign(WikiTextRu, {
       [/\bCapsule\b/gi,"Cápsula"], [/\bCase\b(?=\s*$)/gi,"Caja"]
     ];
     const ru = [
+      [/\bSouvenir Highlight Package\b/gi,"Сувенирный пакет с хайлайтом"], [/\bSouvenir Package\b/gi,"Сувенирный набор"],
+      [/\bCollection Package\b/gi,"Набор коллекции"], [/\bPatch Collection\b/gi,"Коллекция нашивок"],
+      [/\bSticker Collection\b/gi,"Коллекция наклеек"], [/\bPatch Pack\b/gi,"Набор нашивок"],
+      [/\bOperation\b/gi,"Операция"], [/\bPackage\b(?=\s*$)/gi,"Набор"], [/\bBox\b(?=\s*$)/gi,"Коробка"],
+
       [/\bAutograph Capsule\b/gi,"Капсула с автографами"], [/\bSticker Capsule\b/gi,"Капсула с наклейками"],
       [/\bPatch Capsule\b/gi,"Капсула с нашивками"], [/\bMusic Kit Box\b/gi,"Коробка с музыкальными наборами"],
       [/\bWeapon Case\b/gi,"Оружейный кейс"], [/\bSticker Pack\b/gi,"Набор наклеек"],
