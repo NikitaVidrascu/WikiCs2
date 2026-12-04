@@ -43065,7 +43065,7 @@ const WikiTextRu = {
   "rarityExtraordinary": "Экстраординарное",
   "rarityDefault": "Стандартное",
   "ruFields": "Русская версия",
-  "containerNav": "Кейсы и капсулы",
+  "containerNav": "Кейсы, капсулы и терминалы",
   "stickerNav": "Наклейки",
   "keychainNav": "Брелоки",
   "containerTitle": "Кейсы, капсулы и терминалы",
@@ -43111,8 +43111,8 @@ const WikiTextRu = {
   "tournament": "Турнир",
   "team": "Команда",
   "player": "Игрок",
-  "lootListLabel": "Tabla de botín",
-  "modelPlayer": "Modelo de jugador"
+  "lootListLabel": "Таблица добычи",
+  "modelPlayer": "Модель персонажа"
 };;;;;
 Object.assign(WikiText, {
   footer: ["Proyecto académico independiente · Imágenes del juego © Valve y autores de los mapas.", "Independent academic project · Game images © Valve and map creators."],
