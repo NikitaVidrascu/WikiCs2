@@ -46700,7 +46700,9 @@ Object.assign(WikiTextRu, {
       : "В этой капсуле находятся наклейки, созданные художником сообщества " + match[1] + ".");
     match = text.match(/This capsule contains a variety of stickers from Steam Workshop artists celebrating (.+?)\./);
     if (match) {
-      const celebration = match[1].replace(/the 10 Year Birthday of Counter-Strike/gi, lang === "es" ? "el décimo aniversario de Counter-Strike" : "10-летие Counter-Strike");
+      const celebration = match[1]
+        .replace(/the 10 Year Birthday of Counter-Strike/gi, lang === "es" ? "el décimo aniversario de Counter-Strike" : "10-летие Counter-Strike")
+        .replace(/CS:GO['’]s 10th birthday/gi, lang === "es" ? "el décimo aniversario de CS:GO" : "10-летие CS:GO");
       text = text.replace(match[0], lang === "es"
         ? "Esta cápsula reúne pegatinas de artistas del Steam Workshop para celebrar " + celebration + "."
         : "В этой капсуле собраны наклейки авторов из Steam Workshop в честь события: " + celebration + ".");
