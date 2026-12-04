@@ -88,7 +88,11 @@ const WikiData = (() => {
     { id: "armas", icon: "weapons", es: "Armas", en: "Weapons", ru: "Оружие" },
     { id: "skins", icon: "skins", es: "Skins", en: "Skins", ru: "Скины" },
     { id: "estrategias", icon: "strategy", es: "Estrategias", en: "Strategies", ru: "Тактика" },
-    { id: "conceptos", icon: "book", es: "Conceptos", en: "Concepts", ru: "Термины" }
+    { id: "conceptos", icon: "book", es: "Conceptos", en: "Concepts", ru: "Термины" },
+    { id: "contenedores", icon: "archive", es: "Cajas, cápsulas y terminales", en: "Cases, capsules and terminals", ru: "Кейсы, капсулы и терминалы" },
+    { id: "pegatinas", icon: "skins", es: "Pegatinas", en: "Stickers", ru: "Наклейки" },
+    { id: "llaveros", icon: "weapons", es: "Llaveros", en: "Keychains", ru: "Брелоки" },
+    { id: "objetos", icon: "archive", es: "Otros objetos", en: "Other items", ru: "Другие предметы" }
   ];
 
   function text(title, summary, sections) {
@@ -45806,6 +45810,58 @@ Object.assign(WikiTextRu, {
   authAccountRequired: "Войдите или создайте аккаунт, чтобы открыть личную страницу."
 });
 
+Object.assign(WikiText, {
+  allCatalogLoading: ["Cargando el resto del catálogo. Los resultados se amplían automáticamente.", "Loading the rest of the catalogue. Results update automatically."],
+  allCatalogPartial: ["No se han podido cargar estas categorías. El resto del catálogo sigue disponible:", "These categories could not be loaded. The rest of the catalogue is available:"],
+  allAdminHint: ["Gestiona todos los artículos y objetos del catálogo. Busca o filtra por categoría para editarlos. Los cambios se guardan en este navegador.", "Manage every article and catalogue item. Search or filter by category to edit them. Changes are saved in this browser."],
+  categoryDetails: ["Datos de {category}", "{category} details"],
+  chooseCategoryFirst: ["Selecciona una categoría para ver sus campos.", "Choose a category to see its fields."],
+  contentFormat: ["Tipo de contenido", "Content type"],
+  minimumFloat: ["Desgaste mínimo", "Minimum float"],
+  maximumFloat: ["Desgaste máximo", "Maximum float"],
+  requiredDetail: ["Completa o selecciona este campo.", "Complete or select this field."],
+  invalidNumber: ["Introduce un número válido dentro del rango indicado.", "Enter a valid number within the indicated range."],
+  invalidFloatRange: ["El máximo debe ser mayor o igual que el mínimo.", "The maximum must be greater than or equal to the minimum."],
+  articleImage: ["Imagen del artículo", "Article image"],
+  uploadImage: ["Subir imagen", "Upload image"],
+  uploadImageHint: ["PNG, JPG o WebP, hasta 10 MB. La imagen se optimiza antes de guardarla.", "PNG, JPG or WebP, up to 10 MB. Images are optimized before saving."],
+  localImagesHint: ["Las imágenes y los artículos editados se conservan en este navegador.", "Images and edited articles are saved in this browser."],
+  imageUrlLabel: ["O utiliza un enlace HTTPS", "Or use an HTTPS image link"],
+  imagePreview: ["Vista previa de la imagen", "Image preview"],
+  removeImage: ["Quitar imagen", "Remove image"],
+  noImageSelected: ["Todavía no hay una imagen seleccionada.", "No image selected yet."],
+  invalidImage: ["Utiliza una imagen subida o un enlace HTTPS válido.", "Use an uploaded image or a valid HTTPS image link."],
+  invalidImageFile: ["Selecciona una imagen PNG, JPG o WebP.", "Select a PNG, JPG or WebP image."],
+  imageTooLarge: ["La imagen es demasiado grande. Prueba con una imagen de menor tamaño.", "This image is too large. Try a smaller image."],
+  imageReadError: ["No se ha podido abrir la imagen. Selecciona otro archivo.", "The image could not be opened. Select another file."],
+  imageProcessing: ["Espera a que termine de procesarse la imagen.", "Wait for the image to finish processing."],
+  radarImages: ["Imágenes del radar", "Radar images"],
+  radarsHint: ["Una imagen por línea. Puedes añadir enlaces HTTPS o subir archivos.", "One image per line. Add HTTPS image links or upload files."],
+  uploadRadars: ["Añadir imágenes del radar", "Add radar images"],
+  uploadedImageCredit: ["Imagen añadida en esta copia de la wiki.", "Image added to this copy of the wiki."]
+});
+Object.assign(WikiTextRu, {
+  allCatalogLoading: "Загружается остальная часть каталога. Результаты обновляются автоматически.",
+  allCatalogPartial: "Не удалось загрузить эти категории. Остальной каталог доступен:",
+  allAdminHint: "Управляйте всеми статьями и предметами каталога. Используйте поиск и фильтр категорий. Изменения сохраняются в этом браузере.",
+  categoryDetails: "Данные: {category}", chooseCategoryFirst: "Выберите категорию, чтобы увидеть её поля.",
+  contentFormat: "Тип содержимого", minimumFloat: "Минимальный износ", maximumFloat: "Максимальный износ",
+  requiredDetail: "Заполните или выберите это поле.", invalidNumber: "Введите допустимое число в указанном диапазоне.",
+  invalidFloatRange: "Максимум должен быть больше или равен минимуму.",
+  articleImage: "Изображение статьи", uploadImage: "Загрузить изображение",
+  uploadImageHint: "PNG, JPG или WebP, до 10 МБ. Изображение оптимизируется перед сохранением.",
+  localImagesHint: "Изображения и изменённые статьи сохраняются в этом браузере.",
+  imageUrlLabel: "Или используйте HTTPS-ссылку", imagePreview: "Предпросмотр изображения",
+  removeImage: "Удалить изображение", noImageSelected: "Изображение пока не выбрано.",
+  invalidImage: "Используйте загруженное изображение или допустимую HTTPS-ссылку.",
+  invalidImageFile: "Выберите изображение PNG, JPG или WebP.",
+  imageTooLarge: "Изображение слишком большое. Попробуйте файл меньшего размера.",
+  imageReadError: "Не удалось открыть изображение. Выберите другой файл.",
+  imageProcessing: "Дождитесь завершения обработки изображения.",
+  radarImages: "Изображения радара", radarsHint: "Одно изображение в строке. Добавьте HTTPS-ссылки или загрузите файлы.",
+  uploadRadars: "Добавить изображения радара", uploadedImageCredit: "Изображение добавлено в эту копию вики."
+});
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -45848,6 +45904,209 @@ Object.assign(WikiTextRu, {
   const apiCatalogs = new Map();
   const apiPending = new Map();
   const apiFailures = new Map();
+
+  const sourceArticles = new Map();
+  const catalogSearchIndex = new Map();
+  const skinNames = new Map(WikiCatalog.skins.map(item => [apiSlug(item.name), item]));
+  const skinsById = new Map(WikiCatalog.skins.map(item => [item.id,item]));
+  const apiCategories = { crates: "contenedores", stickers: "pegatinas", keychains: "llaveros", loot: "objetos" };
+
+  function inventoryId(kind, value) {
+    const raw = String(value);
+    let hash = 2166136261;
+    for (let i = 0; i < raw.length; i++) hash = Math.imul(hash ^ raw.charCodeAt(i), 16777619);
+    return "inv-" + kind + "-" + (apiSlug(raw).slice(0, 100) || "item") + "-" + (hash >>> 0).toString(36);
+  }
+
+  function inLanguage(code, callback) {
+    const previous = lang;
+    try { lang = code; return callback(); } finally { lang = previous; }
+  }
+
+  function importedArticle(item, kind, via = "") {
+    const category = kind === "skins" ? "skins" : apiCategories[kind];
+    const name = kind === "skins" ? item.name : apiName(item);
+    const versions = Object.fromEntries(languages.map(code => {
+      const title = kind === "skins" ? name : inLanguage(code, () => apiLocalizedName(name));
+      const description = String(item.description || "").replace(/<[^>]*>/g, "").trim();
+      const summary = description ? inLanguage(code, () => apiText(description)) :
+        (kind === "skins" ? item.modelName + " · " : "") + categories.get(category)[code] + " · " + title;
+      return [code, { title, summary, body: summary }];
+    }));
+    return {
+      id: inventoryId(kind, apiId(item)), category, kind: kind === "skins" ? "skin" : "object",
+      source: { kind, id: apiId(item), via }, image: item.image || "", keywords: [name, item.modelName, item.type,
+        item.effect, item.icon_base, item.rarity?.name || item.rarity].filter(Boolean).join(", "),
+      updated: WikiCatalog.statsDate + "T12:00:00Z", featured: false, ...versions,
+      ...(kind === "skins" ? { inventory: item } : { apiItem: item })
+    };
+  }
+
+  function seedContentRegistry() {
+    for (const article of WikiData.articles) sourceArticles.set(article.id, { ...article });
+    for (const article of WikiCatalog.articles) {
+      const previous = sourceArticles.get(article.id);
+      sourceArticles.set(article.id, { ...article, ...previous, image: article.image, sources: article.sources, map: article.map });
+    }
+    for (const skin of WikiCatalog.skins) {
+      const record = importedArticle(skin, "skins");
+      sourceArticles.set(record.id, record);
+    }
+  }
+
+  function lootIdentity(item) {
+    const skin = skinNames.get(apiSlug(apiName(item))) || skinsById.get(apiId(item));
+    if (skin) return { kind: "skins", id: skin.id };
+    const raw = apiId(item);
+    return { kind: /^sticker-/i.test(raw) ? "stickers" : /^keychain-/i.test(raw) ? "keychains" : "loot", id: raw };
+  }
+
+  function registerApiArticles(key, items) {
+    for (const item of items) {
+      const record = importedArticle(item, key);
+      sourceArticles.set(record.id, record);
+      if (key !== "crates") continue;
+      for (const entry of [...apiContents(item, "contains"), ...apiContents(item, "contains_rare")]) {
+        const identity = lootIdentity(entry);
+        const id = inventoryId(identity.kind, identity.id);
+        if (sourceArticles.has(id)) continue;
+        const child = importedArticle(entry, identity.kind, apiId(item));
+        sourceArticles.set(child.id, child);
+      }
+    }
+  }
+
+  function recordForLoot(item) {
+    const identity = lootIdentity(item);
+    return articles.get(inventoryId(identity.kind, identity.id));
+  }
+
+  function recordForSource(kind, id) {
+    const direct = articles.get(id);
+    return direct || articles.get(inventoryId(kind, id));
+  }
+
+  function fieldsFor(article) {
+    const skin = article?.inventory || {}, api = article?.apiItem || {}, map = article?.map || {}, stats = article?.stats || {};
+    return {
+      mapCode: map.code || "", mapMode: map.mode || "defusal", mapStatus: map.status || "current",
+      mapRadars: (map.radars || []).map(radar => radar.image).join("\n"),
+      weaponType: article?.type || "Rifle", team: article?.team || "both",
+      ...Object.fromEntries(["price","award","damage","armored","armor","head","magazine","reserve","rpm","dps","speed","stand","move","recoil","deploy"].map(key => [key, stats[key] == null ? "" : String(stats[key])])),
+      skinFormat: article?.category === "skins" && !article.inventory && article.kind !== "skin" && !article.id?.startsWith("art-") ? "guide" : "skin",
+      skinGroup: skin.group || "weapons", skinModelName: skin.modelName || "", skinModel: skin.model || "",
+      skinRarity: skin.rarity || Object.keys(WikiCatalog.rarities)[0], skinMin: skin.min == null ? "" : String(skin.min),
+      skinMax: skin.max == null ? "" : String(skin.max), skinPaint: skin.paint || "",
+      collections: (skin.collections || api.collections || []).map(value => typeof value === "string" ? value : apiName(value)).join(", "),
+      containerType: api.type || "Case", objectType: api.type || "", effect: api.effect || "", family: api.icon_base || "",
+      objectRarity: api.rarity?.name || api.rarity || "", ...(article?.fields || {})
+    };
+  }
+
+  function applyArticleFields(record) {
+    const article = { ...record };
+    const value = fieldsFor(article);
+    article.fields = value;
+    if (article.category === "mapas") {
+      article.kind = "map";
+      article.map = { ...(record.map || {}), code: value.mapCode, mode: value.mapMode, status: value.mapStatus,
+        radars: value.mapRadars.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map((image, i) => ({
+          image, label: record.map?.radars?.[i]?.label || "level " + (i + 1)
+        })) };
+      delete article.stats; delete article.type; delete article.team;
+    } else {
+      delete article.map;
+      if (article.category === "armas") {
+        article.kind = "weapon"; article.type = value.weaponType; article.team = value.team;
+        if (article.stats || ["price", "damage", "magazine", "rpm"].some(key => value[key] !== "")) {
+          article.stats = { ...(record.stats || {}) };
+          for (const key of ["price","award","damage","armored","armor","head","magazine","reserve","rpm","dps","speed","stand","move","recoil","deploy"]) {
+            article.stats[key] = value[key] === "" ? null : Number(value[key]);
+          }
+        }
+      } else {
+        delete article.stats; delete article.type; delete article.team;
+        article.kind = article.category === "skins" && value.skinFormat !== "guide" ? "skin" : "article";
+      }
+    }
+    return article;
+  }
+
+  function skinData(article) {
+    const value = article.fields, original = article.inventory || {};
+    const model = [...new Map(WikiCatalog.skins.map(s => [s.modelName, s.model])).entries()].find(([name]) =>
+      normalize(name) === normalize(value.skinModelName))?.[1] || apiSlug(value.skinModelName) || value.skinModel || article.id;
+    return { ...original, id: article.id, category: "skins", kind: "skin", es: article.es, en: article.en, ru: article.ru,
+      name: article[lang].title, originalName: original.name || article.en.title,
+      image: article.image, model, modelName: value.skinModelName || article[lang].title, group: value.skinGroup,
+      rarity: value.skinRarity, min: value.skinMin === "" ? null : Number(value.skinMin),
+      max: value.skinMax === "" ? null : Number(value.skinMax), paint: value.skinPaint,
+      collections: value.collections.split(",").map(text => text.trim()).filter(Boolean), __recordId: article.id };
+  }
+
+  function effectiveApi(article) {
+    const raw = article.apiItem || {}, fields = article.fields;
+    return { ...raw, id: article.source?.id || article.id, name: article[lang].title, description: article[lang].summary,
+      image: article.image, type: article.category === "contenedores" ? fields.containerType : fields.objectType || raw.type,
+      effect: fields.effect, icon_base: fields.family, rarity: fields.objectRarity ? { ...(typeof raw.rarity === "object" ? raw.rarity : {}), name: fields.objectRarity } : raw.rarity,
+      collections: fields.collections.split(",").map(value => value.trim()).filter(Boolean), __recordId: article.id };
+  }
+
+  function currentApiItems(key) {
+    return [...articles.values()].filter(article => article.category === apiCategories[key]).map(effectiveApi);
+  }
+
+  function currentWeapons() {
+    return [...articles.values()].filter(article => article.category === "armas" && article.stats).map(article =>
+      ({ ...article.stats, id: article.id, name: article[lang].title, image: article.image, type: article.type, team: article.team }));
+  }
+
+  function catalogLoadStatus() {
+    const failed = Object.keys(apiFiles).filter(key => apiFailures.has(key));
+    const pending = Object.keys(apiFiles).filter(key => !apiCatalogs.has(key) && !apiFailures.has(key));
+    return pending.length ? '<p class="help catalog-load-status" role="status">' + t("allCatalogLoading") + '</p>' :
+      failed.length ? '<div class="catalog-load-status"><p class="help">' + t("allCatalogPartial") + ' ' + failed.map(key => categories.get(apiCategories[key])[lang]).join(", ") +
+        '</p><button class="text-link" type="button" data-action="retry-catalog">' + t("retryApi") + '</button></div>' : "";
+  }
+
+  function loadAllCatalogs() {
+    for (const key of Object.keys(apiFiles)) loadApiCatalog(key);
+  }
+
+  function refreshRegistryViews() {
+    if (editor || dialog.open || authDialog.open) return;
+    const status = document.getElementById("catalog-load-status");
+    if (status) status.innerHTML = catalogLoadStatus();
+    for (const count of document.querySelectorAll("[data-category-count]")) {
+      count.textContent = countText([...articles.values()].filter(article => article.category === count.dataset.categoryCount &&
+        (article.category !== "skins" || article.kind === "skin")).length);
+    }
+    if (["catalogo", "admin", "skins", "estadisticas"].includes(route.page)) refreshListing();
+    else if (["contenedores", "pegatinas", "llaveros"].includes(route.page) && !route.id) updateApiResults();
+    else if (["contenedores", "objeto", "skin", "articulo", "editar"].includes(route.page)) {
+      const top = window.scrollY; render(); window.scrollTo(0, top);
+    }
+  }
+
+  function detailEditLink(article) {
+    return adminMode ? '<a class="btn btn-plain detail-edit" href="' + escape(editHref(article.id, activeHash)) + '">' +
+      icon("edit") + t("editArticle") + '</a>' : "";
+  }
+
+  function articleText(article) {
+    if (article[lang].body.trim() === article[lang].summary.trim()) return "";
+    return '<div class="managed-description">' + sections(article[lang].body).map(section =>
+      (section.title ? '<h2>' + escape(section.title) + '</h2>' : '') + section.paragraphs.map(text => '<p>' + escape(text).replace(/\n/g, "<br>") + '</p>').join("")).join("") + '</div>';
+  }
+
+  function entryPage(article) {
+    if (!article) return missingPage();
+    if (article.kind === "skin") return skinPage(skinData(article), article);
+    if (article.category === "contenedores") return apiContainerPage(article);
+    if (["pegatinas", "llaveros", "objetos"].includes(article.category)) return apiObjectPage(article);
+    return articlePage(article);
+  }
+
 
   function readAccounts() {
     try {
@@ -46145,14 +46404,23 @@ Object.assign(WikiTextRu, {
   }
 
   function catalogHref(cat = "", q = "") { return href("catalogo", { cat, q }); }
+
   function articleHref(id, from = "", cat = "", q = "", part = "") {
-    const origin = from && ["catalogo", "estadisticas", "skins"].includes(route.page) ? activeHash : safeOrigin(route.params.get("origen"));
-    return href("articulo/" + id, { desde: from, cat, q, parte: part, origen: origin });
+    const article = articles.get(id);
+    const origin = from && ["catalogo","estadisticas","skins","admin","contenedores","pegatinas","llaveros"].includes(route.page)
+      ? activeHash : safeOrigin(route.params.get("origen"));
+    const path = article?.kind === "skin" ? "skin/" : article?.category === "contenedores" ? "contenedores/" :
+      ["pegatinas","llaveros","objetos"].includes(article?.category) ? "objeto/" : "articulo/";
+    const type = article?.category === "pegatinas" ? "sticker" : article?.category === "llaveros" ? "keychain" : article?.category === "objetos" ? "loot" : "";
+    return href(path + id,{desde:from,cat,q,parte:part,origen:origin,tipo:type,via:article?.source?.via});
   }
+
   function editHref(id, back) { return href("editar/" + id, { volver: back }); }
+
   function validBack(hash) {
-    return typeof hash === "string" && /^#\/(?:admin$|articulo\/[a-z0-9-]+(?:\?|$))/.test(hash) ? hash : "#/admin";
+    return typeof hash === "string" && /^#\/(?:admin(?:\?|$)|(?:articulo|skin|contenedores|objeto)\/[a-zA-Z0-9%._-]+(?:\?|$))/.test(hash) ? hash : "#/admin";
   }
+
   function returnLink() {
     const origin = safeOrigin(route.params.get("origen"));
     if (origin) return { url: origin, label: t("toResults") };
@@ -46162,20 +46430,18 @@ Object.assign(WikiTextRu, {
     return { url: "#/", label: t("toHome") };
   }
 
+
   function validArticle(item, id) {
     return item && item.id === id && categories.has(item.category) &&
       typeof item.updated === "string" && Number.isFinite(Date.parse(item.updated)) &&
-      typeof item.keywords === "string" && ["es", "en"].every(code =>
-        item[code] && ["title", "summary", "body"].every(key => typeof item[code][key] === "string")
-      ) && (!item.ru || ["title", "summary", "body"].every(key => typeof item.ru[key] === "string"));
+      typeof item.keywords === "string" && ["es","en"].every(code =>
+        item[code] && ["title","summary","body"].every(key => typeof item[code][key] === "string")
+      ) && (!item.ru || ["title","summary","body"].every(key => typeof item.ru[key] === "string")) &&
+      (!item.fields || (typeof item.fields === "object" && Object.values(item.fields).every(value => typeof value === "string")));
   }
 
   function loadArticles() {
-    const result = new Map(WikiData.articles.map(article => [article.id, article]));
-    for (const article of WikiCatalog.articles) {
-      const previous = result.get(article.id);
-      result.set(article.id, { ...article, ...previous, image: article.image, sources: article.sources, map: article.map });
-    }
+    const result = new Map([...sourceArticles].map(([id,item]) => [id,{...item}]));
     try {
       for (let index = 0; index < localStorage.length; index++) {
         const key = localStorage.key(index);
@@ -46185,18 +46451,22 @@ Object.assign(WikiTextRu, {
         try {
           const record = JSON.parse(localStorage.getItem(key));
           if (record?.deleted === true) result.delete(id);
-          else if (validArticle(record, id)) {
-            const merged = { ...result.get(id), ...record };
-            if (!merged.ru) merged.ru = merged.en;
-            result.set(id, merged);
-          }
-        } catch { /* Una ficha dañada no impide abrir las demás. */ }
+          else if (validArticle(record,id)) result.set(id,{...result.get(id),...record});
+        } catch { /* Una ficha dañada no impide abrir el resto del catálogo. */ }
       }
-    } catch { /* La lectura del catálogo inicial también funciona sin almacenamiento. */ }
-    for (const article of result.values()) {
-      if (!article.ru) article.ru = article.en || article.es || { title: article.name || article.id, summary: "", body: "" };
+    } catch { /* El catálogo original sigue disponible sin almacenamiento. */ }
+    catalogSearchIndex.clear();
+    articles = new Map();
+    for (const [id,record] of result) {
+      if (!record.ru) record.ru = record.en || record.es;
+      const article = applyArticleFields(record), category = categories.get(article.category);
+      articles.set(id,article);
+      catalogSearchIndex.set(id,{
+        titles: languages.map(code => normalize(article[code].title)),
+        text: normalize([article.keywords,...languages.flatMap(code => [article[code].title,article[code].summary,article[code].body,category[code]]),
+          ...Object.values(article.fields).filter(value => value.length < 1000)].join(" "))
+      });
     }
-    articles = result;
   }
 
   function saveRecord(id, value, expected) {
@@ -46214,21 +46484,17 @@ Object.assign(WikiTextRu, {
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
+
   function search(cat, query) {
-    const needle = normalize(query);
-    const tokens = needle.split(/\s+/).filter(Boolean);
-    const matches = [];
+    const needle = normalize(query), tokens = needle.split(/\s+/).filter(Boolean), matches = [];
     for (const article of articles.values()) {
       if (cat && article.category !== cat) continue;
-      const category = categories.get(article.category);
-      const titles = [normalize(article[lang].title), normalize(article[lang === "es" ? "en" : "es"].title)];
-      const terms = normalize([article.keywords, article.es.summary, article.en.summary, article.ru?.summary || "", category.es, category.en, category.ru].join(" "));
-      const haystack = titles.join(" ") + " " + terms;
-      if (!tokens.every(token => haystack.includes(token))) continue;
-      const rank = !needle ? 0 : titles.includes(needle) ? 3 : titles.some(title => title.includes(needle)) ? 2 : 1;
-      matches.push({ article, rank });
+      const index = catalogSearchIndex.get(article.id);
+      if (!tokens.every(token => index.text.includes(token))) continue;
+      const rank = !needle ? 0 : index.titles.includes(needle) ? 3 : index.titles.some(title => title.includes(needle)) ? 2 : 1;
+      matches.push({article,rank});
     }
-    return matches.sort((a, b) => b.rank - a.rank).map(match => match.article);
+    return matches.sort((a,b) => b.rank - a.rank).map(match => match.article);
   }
 
   function sections(body) {
@@ -46341,20 +46607,20 @@ Object.assign(WikiTextRu, {
       </div></a>`;
   }
 
+
   function homePage() {
-    const mirage = articles.get("mirage");
-    const featured = [...articles.values()].filter(article => article.featured);
-    return `<section class="hero visual-hero" aria-labelledby="page-title">
-      <div class="hero-copy"><p class="hero-kicker">Counter-Strike 2</p><h1 id="page-title" tabindex="-1">${t("hero")}</h1>
-      <p class="hero-sub">${t("heroSub")}</p>${searchForm(homeQuery)}</div>
-      ${mirage ? `<a class="hero-map" href="${articleHref(mirage.id)}" aria-label="${escape(t("read") + " · " + mirage[lang].title)}">${icon("pin")}${escape(mirage[lang].title)}</a>` : ""}</section>
+    const mirage = articles.get("mirage"), featured = [...articles.values()].filter(article => article.featured);
+    return `<section class="hero visual-hero" aria-labelledby="page-title"><div class="hero-copy"><p class="hero-kicker">Counter-Strike 2</p>
+      <h1 id="page-title" tabindex="-1">${t("hero")}</h1><p class="hero-sub">${t("heroSub")}</p>${searchForm(homeQuery)}</div>
+      ${mirage ? `<a class="hero-map" href="${articleHref(mirage.id)}" aria-label="${escape(t("read")+" · "+mirage[lang].title)}">${icon("pin")}${escape(mirage[lang].title)}</a>` : ""}</section>
+      <div id="catalog-load-status">${catalogLoadStatus()}</div>
       <section class="section" aria-labelledby="categories-title"><div class="section-heading"><h2 id="categories-title">${t("categories")}</h2></div>
-      <div class="category-grid">${WikiData.categories.map(cat => `<a class="category-tile t-${cat.id}" href="${cat.id === "skins" ? "#/skins" : catalogHref(cat.id)}">
-        <span class="tile-icon">${icon(cat.icon)}</span><span class="tile-text"><span class="tile-title">${cat[lang]}</span>
-        <span class="tile-count">${cat.id === "skins" ? t("skinCount", {n:number(WikiCatalog.skins.length)}) : countText([...articles.values()].filter(article => article.category === cat.id).length)}</span></span></a>`).join("")}      <a class="category-tile" href="#/contenedores"><span class="tile-icon">${icon("archive")}</span><span class="tile-text"><span class="tile-title">${t("containerNav")}</span><span class="tile-count">${t("containerIntro")}</span></span></a>
-      <a class="category-tile" href="#/pegatinas"><span class="tile-icon">${icon("skins")}</span><span class="tile-text"><span class="tile-title">${t("stickerNav")}</span><span class="tile-count">${t("stickerPageIntro")}</span></span></a>
-      <a class="category-tile" href="#/llaveros"><span class="tile-icon">${icon("weapons")}</span><span class="tile-text"><span class="tile-title">${t("keychainNav")}</span><span class="tile-count">${t("keychainPageIntro")}</span></span></a>
-      </div></section>
+      <div class="category-grid">${[...categories.values()].map(cat => {
+        const target = ["skins","contenedores","pegatinas","llaveros"].includes(cat.id) ? "#/"+cat.id : catalogHref(cat.id);
+        const count = [...articles.values()].filter(article => article.category === cat.id && (cat.id !== "skins" || article.kind === "skin")).length;
+        return `<a class="category-tile t-${cat.id}" href="${target}"><span class="tile-icon">${icon(cat.icon)}</span>
+          <span class="tile-text"><span class="tile-title">${cat[lang]}</span><span class="tile-count" data-category-count="${cat.id}">${countText(count)}</span></span></a>`;
+      }).join("")}</div></section>
       <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
       <section class="section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">${t("featured")}</h2>
       <a class="text-link" href="#/catalogo">${icon("archive")}${t("seeAll")}</a></div>
@@ -46384,7 +46650,7 @@ Object.assign(WikiTextRu, {
       ${route.cat === "skins" ? `<a class="text-link" href="#/skins">${t("skinsTitle")}</a>` : ""}</div>
       <div class="catalog-tools">${searchForm(route.q)}${catalogFilters()}
       <fieldset class="filters"><legend>${t("filters")}</legend><div class="chips" id="chips">${chipLinks()}</div></fieldset></div>
-      <section aria-labelledby="result-title" id="catalog-results">${catalogResults(catalogMatches())}</section></div>`;
+      <div id="catalog-load-status">${catalogLoadStatus()}</div><section aria-labelledby="result-title" id="catalog-results">${catalogResults(catalogMatches())}</section></div>`;
   }
 
   function sourceFor(article) {
@@ -46434,9 +46700,12 @@ Object.assign(WikiTextRu, {
     } catch { return false; }
   }
 
+
   function imageUrl(key) {
     const url = apiImageUrls.get(key) || WikiImageSources[key] || key;
-    return isPublicImageUrl(url) ? url : "";
+    if (typeof url !== "string") return "";
+    if (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(url) && url.length < 1100000) return url;
+    try { return new URL(url).protocol === "https:" ? url : ""; } catch { return ""; }
   }
 
   function updateImageUrl(key, url) {
@@ -46503,22 +46772,21 @@ Object.assign(WikiTextRu, {
   const apiRoot = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/";
   const apiFiles = { crates: "crates.json", stickers: "stickers.json", keychains: "keychains.json" };
 
+
   function loadApiCatalog(key) {
-    if (apiCatalogs.has(key) || apiPending.has(key) || !apiFiles[key]) return;
-    apiFailures.delete(key);
-    const pending = fetch(apiRoot + apiFiles[key]).then(response => {
+    if (apiCatalogs.has(key) || apiPending.has(key) || apiFailures.has(key) || !apiFiles[key]) return;
+    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(),30000);
+    const pending = fetch(apiRoot + apiFiles[key],{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"}).then(response => {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     }).then(data => {
       if (!Array.isArray(data)) throw new Error("Invalid API response");
-      apiCatalogs.set(key, data);
-    }).catch(error => {
-      apiFailures.set(key, String(error?.message || error));
-    }).finally(() => {
-      apiPending.delete(key);
-      if (["contenedores", "pegatinas", "llaveros", "objeto", "skin"].includes(route.page)) render();
+      apiCatalogs.set(key,data);
+      registerApiArticles(key,data); loadArticles();
+    }).catch(error => { apiFailures.set(key,String(error?.message || error)); }).finally(() => {
+      clearTimeout(timeout); apiPending.delete(key); refreshRegistryViews();
     });
-    apiPending.set(key, pending);
+    apiPending.set(key,pending);
   }
 
   function apiStatus(key) {
@@ -46531,10 +46799,9 @@ Object.assign(WikiTextRu, {
   function apiName(item) { return String(item?.name || item?.market_hash_name || item?.original?.name || item?.id || "—"); }
   function apiId(item) { return String(item?.id || item?.market_hash_name || apiName(item)); }
   function apiSlug(value) { return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function apiImage(item) {
-    try { const url = new URL(item?.image || item?.original?.image || ""); return url.protocol === "https:" ? url.href : ""; }
-    catch { return ""; }
-  }
+
+  function apiImage(item) { return imageUrl(item?.image || item?.original?.image || ""); }
+
   function apiLocalizedType(value) {
     const es = {"Case":"Caja","Souvenir":"Paquete souvenir","Sticker Capsule":"Cápsula de pegatinas","Autograph Capsule":"Cápsula de autógrafos","Graffiti":"Grafiti","Pins":"Insignias","Music Kit Box":"Caja de kits de música","Patch Capsule":"Cápsula de parches","Souvenir Highlight":"Destacado souvenir"};
     const ru = {"Case":"Кейс","Souvenir":"Сувенирный набор","Sticker Capsule":"Капсула с наклейками","Autograph Capsule":"Капсула с автографами","Graffiti":"Граффити","Pins":"Значки","Music Kit Box":"Коробка с музыкальными наборами","Patch Capsule":"Капсула с нашивками","Souvenir Highlight":"Сувенирный хайлайт"};
@@ -46942,6 +47209,7 @@ Object.assign(WikiTextRu, {
   }
 
   function apiCollectionLink(item, key) {
+    if (item.__recordId) return articleHref(item.__recordId);
     if (key === "crates") return href("contenedores/" + encodeURIComponent(apiId(item)));
     return href("objeto/" + encodeURIComponent(apiId(item)), { tipo: key === "stickers" ? "sticker" : "keychain" });
   }
@@ -46968,6 +47236,8 @@ Object.assign(WikiTextRu, {
     return [];
   }
   function apiContainsLink(item, crate) {
+    const record = recordForLoot(item);
+    if (record) return articleHref(record.id);
     const itemSlug = apiSlug(apiName(item));
     const skin = WikiCatalog.skins.find(candidate => apiSlug(candidate.name) === itemSlug);
     if (skin) return href("skin/" + encodeURIComponent(skin.id), { origen: "#/skins" });
@@ -47002,8 +47272,7 @@ Object.assign(WikiTextRu, {
 
   function apiListResults(key) {
     const status = apiStatus(key);
-    if (status) return status;
-    let rows = apiCatalogs.get(key) || [];
+    let rows = currentApiItems(key);
     const query = normalize(route.q);
     if (key === "crates") {
       const group = route.params.get("group") || "";
@@ -47017,13 +47286,14 @@ Object.assign(WikiTextRu, {
     const total = rows.length, perPage = 48, pages = Math.max(1, Math.ceil(total / perPage));
     const page = Math.min(Math.max(1, Number(route.params.get("p")) || 1), pages);
     const visible = rows.slice((page - 1) * perPage, page * perPage);
+    if (!total && status) return status;
     if (!total) return '<div class="empty"><h2>' + escape(t("noResults")) + '</h2><p>' + t("noApiResults") + '</p></div>';
     const group = route.params.get("group") || "";
     const pager = pages > 1 ? '<nav class="pagination" aria-label="' + escape(t("pageLabel")) + '">' +
       (page > 1 ? '<a class="btn btn-plain" href="' + escape(href(route.page, { q: route.q, group, p: page - 1 })) + '">' + t("previousPage") + '</a>' : '') +
       '<span>' + escape(t("pageCount", { page: number(page), total: number(pages) })) + '</span>' +
       (page < pages ? '<a class="btn btn-plain" href="' + escape(href(route.page, { q: route.q, group, p: page + 1 })) + '">' + t("nextPage") + '</a>' : '') + '</nav>' : '';
-    return '<p class="help">' + escape(t(total === 1 ? "oneRow" : "manyRows", { n: number(total) })) + '</p><div class="api-grid">' +
+    return status + '<p class="help">' + escape(t(total === 1 ? "oneRow" : "manyRows", { n: number(total) })) + '</p><div class="api-grid">' +
       visible.map(item => apiCard(item, key)).join("") + '</div>' + pager;
   }
 
@@ -47035,13 +47305,13 @@ Object.assign(WikiTextRu, {
       '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></section>';
   }
 
-  function apiContainerPage() {
+  function apiContainerPage(article = null) {
     const status = apiStatus("crates");
-    if (status) return '<section class="page">' + status + '</section>';
-    const id = decodeURIComponent(route.id);
-    const crate = (apiCatalogs.get("crates") || []).find(item => item.id === id);
-    if (!crate) return missingPage();
-    const normal = apiContents(crate, "contains"), rare = apiContents(crate, "contains_rare");
+    article = article || recordForSource("crates",decodeURIComponent(route.id));
+    if (!article) return status ? '<section class="page">' + status + '</section>' : missingPage();
+    if (article.category !== "contenedores") return entryPage(article);
+    const crate = effectiveApi(article);
+    const normal = apiContents(crate,"contains").filter(item => recordForLoot(item)), rare = apiContents(crate,"contains_rare").filter(item => recordForLoot(item));
     const facts = [[t("objectType"), apiLocalizedType(crate.type)], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
       [t("firstSaleDate"), crate.first_sale_date ? date(crate.first_sale_date.length === 10 ? crate.first_sale_date + "T12:00:00Z" : crate.first_sale_date) : ""],
       [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelPlayer"), crate.model_player], [t("lootListLabel"), typeof crate.loot_list === "string" ? crate.loot_list : crate.loot_list?.name || crate.loot_list?.id || ""]];
@@ -47053,7 +47323,7 @@ Object.assign(WikiTextRu, {
     return '<article class="page api-detail"><a class="back-link" href="#/contenedores">' + t("toResults") + '</a><div class="api-detail-head">' +
       (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiLocalizedName(apiName(crate))) + '" decoding="async">' : '') +
       '<div><span class="eyebrow">' + escape(apiLocalizedType(crate.type) || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
-      (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
+      (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) + status +
       content(t("crateContents"), normal) + content(t("rareContents"), rare) +
       (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t("unknownDropRates")) + '</p>') +
       apiNotes(crate.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
@@ -47067,16 +47337,20 @@ Object.assign(WikiTextRu, {
     return null;
   }
 
-  function apiObjectPage() {
-    const type = route.params.get("tipo");
+  function apiObjectPage(article = null) {
+    const type = article ? article.category === "pegatinas" ? "sticker" : article.category === "llaveros" ? "keychain" : "loot" : route.params.get("tipo");
     const key = type === "sticker" ? "stickers" : type === "keychain" ? "keychains" : "crates";
     const status = apiStatus(key);
-    if (status) return '<section class="page">' + status + '</section>';
     const id = decodeURIComponent(route.id);
-    let item, parent = null;
-    if (type === "loot") { const match = findLoot(id, route.params.get("via")); item = match?.item; parent = match?.crate || null; }
-    else item = (apiCatalogs.get(key) || []).find(entry => apiId(entry) === id || apiSlug(apiName(entry)) === id);
-    if (!item) return missingPage();
+    article = article || articles.get(id);
+    let parent = null;
+    if (!article && type === "loot") {
+      const match = findLoot(id,route.params.get("via")); article = match ? recordForLoot(match.item) : null; parent = match?.crate || null;
+    } else article = article || recordForSource(key,id);
+    if (!article) return status ? '<section class="page">' + status + '</section>' : missingPage();
+    if (!["pegatinas","llaveros","objetos"].includes(article.category)) return entryPage(article);
+    if (!parent && article.source?.via) parent = (apiCatalogs.get("crates") || []).find(crate => apiId(crate) === article.source.via);
+    const item = effectiveApi(article);
     const name = apiName(item), displayName = apiLocalizedName(name), picture = apiImage(item), collections = Array.isArray(item.collections) ? item.collections : [];
     const refs = apiContainerRefs(item.crates);
     const facts = [[t("objectType"), apiLocalizedType(item.type)], [t("rarityLabel"), apiRarity(item)], [t("effectLabel"), item.effect],
@@ -47090,7 +47364,7 @@ Object.assign(WikiTextRu, {
     return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
       (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(displayName) + '" decoding="async">' : '') +
       '<div><span class="eyebrow">' + escape(apiRarity(item) || apiLocalizedType(item.type) || "CS2") + '</span><h1 id="page-title" tabindex="-1">' + escape(name) + '</h1>' +
-      (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
+      (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) +
       (collections.length ? '<section class="section"><h2>' + escape(t("collectionsLabel")) + '</h2><div class="chip-list">' + collections.map(value => '<span class="chip">' + escape(typeof value === "string" ? value : apiName(value)) + '</span>').join("") + '</div></section>' : '') +
       (availableIn ? '<section class="section"><h2>' + escape(t("containedInLabel")) + '</h2><div class="chip-list">' + availableIn + '</div></section>' : '') +
       apiNotes(item.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
@@ -47138,7 +47412,16 @@ Object.assign(WikiTextRu, {
   }
 
   function typeName(type) {
+    if (lang === "ru") return {Pistol:"Пистолеты",SMG:"Пистолеты-пулемёты",Rifle:"Винтовки",
+      "Sniper Rifle":"Снайперские винтовки",Shotgun:"Дробовики","Machine Gun":"Пулемёты",Knife:"Ножи",
+      Grenade:"Гранаты",Equipment:"Снаряжение",Gloves:"Перчатки","Knife model":"Модель ножа"}[type] || type;
     return WikiCatalog.types[type]?.[lang === "es" ? 0 : 1] || type;
+  }
+
+  function mapModeName(mode) {
+    if (lang === "ru") return {defusal:"Обезвреживание бомбы",hostage:"Спасение заложников",
+      armsrace:"Гонка вооружений",wingman:"Напарники",rush:"Раш 3 на 3",scene:"Сцена клиента"}[mode] || mode;
+    return WikiCatalog.mapModes[mode]?.[lang === "es" ? 0 : 1] || mode;
   }
 
   function teamName(team) {
@@ -47169,6 +47452,7 @@ Object.assign(WikiTextRu, {
   function catalogMatches() {
     return search(route.cat, route.q).filter(article => {
       const { type, team, status, mode } = Object.fromEntries(route.params);
+      if (route.params.get("format") === "guide" && article.kind === "skin") return false;
       if (type && article.type !== type) return false;
       if (team && article.team !== team) return false;
       if (status === "premier" && !article.map?.premier) return false;
@@ -47194,12 +47478,12 @@ Object.assign(WikiTextRu, {
   }
 
   function catalogFilters() {
-    if (route.cat === "armas") return `<div class="catalog-selects">${typeFilter(WikiCatalog.articles.filter(a => a.category === "armas"))}${teamFilter()}</div>`;
+    if (route.cat === "armas") return `<div class="catalog-selects">${typeFilter([...articles.values()].filter(a => a.category === "armas"))}${teamFilter()}</div>`;
     if (route.cat !== "mapas") return "";
     return `<div class="catalog-selects">${selectField("status", t("statusLabel"),
       [["current", t("current")], ["premier", t("premier")], ["historical", t("historical")], ["variant", t("variant")], ["scene", t("scene")]],
       route.params.get("status"), t("allStatuses"))}${selectField("mode", t("modeLabel"),
-      Object.entries(WikiCatalog.mapModes).map(([id, labels]) => [id, labels[lang === "es" ? 0 : 1]]), route.params.get("mode"), t("allModes"))}</div>`;
+      Object.keys(WikiCatalog.mapModes).map(id => [id,mapModeName(id)]), route.params.get("mode"), t("allModes"))}</div>`;
   }
 
   function pagination(total, pageSize = 24) {
@@ -47234,7 +47518,7 @@ Object.assign(WikiTextRu, {
   function articleFacts(article) {
     const meta = article.map;
     if (meta) {
-      const facts = [[t("fileCode"), meta.code], [t("modeLabel"), WikiCatalog.mapModes[meta.mode][lang === "es" ? 0 : 1]], [t("statusLabel"), t(meta.status)]];
+      const facts = [[t("fileCode"), meta.code], [t("modeLabel"), mapModeName(meta.mode)], [t("statusLabel"), t(meta.status)]];
       if (meta.premier) facts.push(["Premier", t("premier")]);
       if (meta.added) facts.push([t("added"), date(meta.added + "T12:00:00Z")]);
       if (meta.removed) facts.push([t("removed"), date(meta.removed + "T12:00:00Z")]);
@@ -47270,7 +47554,7 @@ Object.assign(WikiTextRu, {
 
   function imageCredit(article) {
     if (!article.image) return "";
-    const text = article.kind === "map" ? t("mapImage") : t("gameImage");
+    const text = /^data:image\//.test(article.image) ? t("uploadedImageCredit") : article.kind === "map" ? t("mapImage") : t("gameImage");
     return `<p class="help image-credit">${text} ${article.map?.referenceImage ? t("referenceImage") : ""}
       ${article.exampleFinish ? escape(t("exampleFinish", {name:article.exampleFinish})) : ""}</p>`;
   }
@@ -47280,7 +47564,7 @@ Object.assign(WikiTextRu, {
   function filteredStats() {
     const needle = normalize(route.q);
     const team = route.params.get("team"), type = route.params.get("type");
-    const rows = WikiCatalog.weapons.filter(item => {
+    const rows = currentWeapons().filter(item => {
       if (!articles.has(item.id)) return false;
       const article = articles.get(item.id);
       return (!needle || normalize([item.name, article.es.title, article.en.title, typeName(item.type)].join(" ")).includes(needle)) &&
@@ -47311,7 +47595,7 @@ Object.assign(WikiTextRu, {
 
   function statsPage() {
     return `<section class="page"><div class="page-intro"><h1 id="page-title" tabindex="-1">${t("statsTitle")}</h1><p class="lead">${t("statsIntro")}</p></div>
-      <div class="catalog-tools">${searchForm(route.q)}<div class="catalog-selects">${typeFilter(WikiCatalog.weapons)}${teamFilter()}</div></div>
+      <div class="catalog-tools">${searchForm(route.q)}<div class="catalog-selects">${typeFilter(currentWeapons())}${teamFilter()}</div></div>
       <div id="stats-results">${statsResults()}</div><div class="source-note"><p>${escape(t("snapshot", {date: date(WikiCatalog.statsDate + "T12:00:00Z"), build: WikiCatalog.build}))}</p>
       <p>${t("statNote")}</p><p>${t("utilityNote")}</p><a class="text-link" href="https://cs2.gs/weapons/">cs2.gs · ${t("sourceLinks")}</a></div></section>`;
   }
@@ -47326,32 +47610,35 @@ Object.assign(WikiTextRu, {
   function filteredSkins() {
     const { group, model, rarity } = Object.fromEntries(route.params);
     const terms = normalize(route.q).split(/\s+/).filter(Boolean);
-    return WikiCatalog.skins.filter(skin => (!group || group === skin.group) && (!model || model === skin.model) &&
-      (!rarity || rarity === skin.rarity) && terms.every(term => normalize(skin.name + " " + skin.modelName).includes(term)));
+    return [...articles.values()].filter(article => article.kind === "skin" && article.category === "skins").map(skinData).filter(skin =>
+      (!group || group === skin.group) && (!model || model === skin.model) && (!rarity || rarity === skin.rarity) &&
+      terms.every(term => (catalogSearchIndex.get(skin.id)?.text || normalize(skin.name + " " + skin.modelName)).includes(term)));
   }
 
   function skinCard(skin) {
-    return `<a class="article-card skin-card" href="${escape(href("skin/" + skin.id, { origen: activeHash }))}" aria-labelledby="card-${skin.id}">
-      <div class="cover card-cover item-cover">${gameImage(skin)}</div><div class="card-content"><span class="rarity-dot" style="--rarity:${escape(WikiCatalog.rarities[skin.rarity].color)}">${escape(rarityName(skin.rarity))}</span>
+    const color = WikiCatalog.rarities[skin.rarity]?.color || "#555555";
+    return `<a class="article-card skin-card" href="${escape(articleHref(skin.id,"skins"))}" aria-labelledby="card-${skin.id}">
+      <div class="cover card-cover item-cover">${gameImage(skin)}</div><div class="card-content"><span class="rarity-dot" style="--rarity:${escape(color)}">${escape(rarityName(skin.rarity))}</span>
       <h3 id="card-${skin.id}">${escape(skin.name)}</h3><div class="card-foot"><span class="card-link">${t("finishDetails")}</span>
       <span>${escape(skin.modelName)}</span></div></div></a>`;
   }
 
   function skinResults() {
     const matches = filteredSkins();
-    return `<div class="result-head"><h2 id="result-title" tabindex="-1">${countText(matches.length, "oneMatch", "manyMatches")}</h2>
+    return `<div class="result-head"><h2 id="result-title" tabindex="-1">${countText(matches.length,"oneMatch","manyMatches")}</h2>
       <a class="text-link" href="#/skins">${t("clear")}</a></div><div class="card-grid skin-grid">${pageSlice(matches).map(skinCard).join("")}</div>
       ${matches.length ? pagination(matches.length) : `<div class="empty"><p>${t("noResultsHint")}</p></div>`}`;
   }
 
   function skinsPage() {
-    const modelList = [...new Map(WikiCatalog.skins.map(skin => [skin.model, skin.modelName])).entries()].sort((a,b) => a[1].localeCompare(b[1], locale()));
+    const available = [...articles.values()].filter(article => article.kind === "skin").map(skinData);
+    const models = [...new Map(available.map(skin => [skin.model,skin.modelName])).entries()].sort((a,b) => a[1].localeCompare(b[1],locale()));
     return `<section class="page"><div class="admin-heading"><div><h1 id="page-title" tabindex="-1">${t("skinsTitle")}</h1><p class="lead">${t("skinsIntro")}</p></div>
-      <a class="btn btn-plain" href="#/catalogo?cat=skins">${t("skinGuides")}</a></div>
+      <a class="btn btn-plain" href="#/catalogo?cat=skins&format=guide">${t("skinGuides")}</a></div>
       <div class="catalog-tools">${searchForm(route.q)}<div class="catalog-selects">
-      ${selectField("group", t("finishGroup"), [["weapons",t("weaponsGroup")],["knives",t("knivesGroup")],["gloves",t("glovesGroup")]], route.params.get("group"), t("allGroups"))}
-      ${selectField("model", t("modelLabel"), modelList, route.params.get("model"), t("allModels"))}
-      ${selectField("rarity", t("rarityLabel"), Object.keys(WikiCatalog.rarities).map(id => [id,rarityName(id)]), route.params.get("rarity"), t("allRarities"))}</div></div>
+      ${selectField("group",t("finishGroup"),[["weapons",t("weaponsGroup")],["knives",t("knivesGroup")],["gloves",t("glovesGroup")]],route.params.get("group"),t("allGroups"))}
+      ${selectField("model",t("modelLabel"),models,route.params.get("model"),t("allModels"))}
+      ${selectField("rarity",t("rarityLabel"),Object.keys(WikiCatalog.rarities).map(id => [id,rarityName(id)]),route.params.get("rarity"),t("allRarities"))}</div></div>
       <div id="skin-results">${skinResults()}</div><p class="help source-note">${t("catalogSource")} <a href="https://github.com/ByMykel/CSGO-API">CSGO-API</a></p></section>`;
   }
 
@@ -47363,8 +47650,8 @@ Object.assign(WikiTextRu, {
         : '<p class="help">' + escape(t("loadingApi")) + '</p>';
       return '<section class="section"><h2>' + heading + '</h2>' + status + '</section>';
     }
-    const target = apiSlug(skin.name);
-    const crates = (apiCatalogs.get("crates") || []).filter(crate =>
+    const target = apiSlug(skin.originalName || skin.name);
+    const crates = currentApiItems("crates").filter(crate =>
       ["contains", "contains_rare"].some(key =>
         apiContents(crate, key).some(item => apiSlug(apiName(item)) === target)
       )
@@ -47377,7 +47664,7 @@ Object.assign(WikiTextRu, {
       '</div></section>';
   }
 
-  function skinPage(skin) {
+  function skinPage(skin, article) {
     if (!skin) return missingPage();
     if (!apiCatalogs.has("crates") && !apiPending.has("crates") && !apiFailures.has("crates")) loadApiCatalog("crates");
     const origin = safeOrigin(route.params.get("origen")) || "#/skins";
@@ -47387,21 +47674,23 @@ Object.assign(WikiTextRu, {
       
       [t("paintIndex"),skin.paint || t("notApplicable")],[t("modelVersion"),t(skin.legacy ? "legacyMesh" : "currentMesh")]];
     return `<article class="page"><a class="back-link" href="${escape(origin)}">${t("toResults")}</a>
-      <div class="page-intro"><h1 id="page-title" tabindex="-1">${escape(skin.name)}</h1></div><div class="skin-detail">
-      <figure class="skin-inspect">${gameImage(skin,"eager")}<figcaption class="help">${t("gameImage")}</figcaption></figure>
-      <div class="reader"><h2>${t("finishDetails")}</h2>${factList(facts)}
+      <div class="page-intro"><h1 id="page-title" tabindex="-1">${escape(skin.name)}</h1><p class="lead">${escape(article[lang].summary)}</p>${detailEditLink(article)}</div><div class="skin-detail">
+      <figure class="skin-inspect">${gameImage(article,"eager")}<figcaption class="help">${/^data:image\//.test(article.image) ? t("uploadedImageCredit") : t("gameImage")}</figcaption></figure>
+      <div class="reader"><h2>${t("finishDetails")}</h2>${factList(facts)}${articleText(article)}
       ${skin.collections.length ? `<h3>${t("collections")}</h3><ul>${skin.collections.map(name=>`<li>${escape(name)}</li>`).join("")}</ul>` : ""}
       ${skinContainerSection(skin)}
       <a class="text-link" href="${skinModelUrl(skin.model)}">${t("seeFinishes")}</a>
       <p class="help">${t("catalogSource")}</p><a class="text-link" href="https://github.com/ByMykel/CSGO-API">CSGO-API · ${t("sourceLinks")}</a></div></div></article>`;
   }
 
+
   function safeOrigin(value) {
-    return typeof value === "string" && /^#\/(?:catalogo|skins|estadisticas)(?:\?|$)/.test(value) ? value : "";
+    return typeof value === "string" && /^#\/(?:admin|catalogo|skins|estadisticas|contenedores|pegatinas|llaveros)(?:\?|$)/.test(value) ? value : "";
   }
 
   function refreshListing() {
-    if (route.page === "catalogo") {
+    if (route.page === "admin") document.getElementById("admin-results").innerHTML = adminResults();
+    else if (route.page === "catalogo") {
       document.getElementById("chips").innerHTML = chipLinks();
       document.getElementById("catalog-results").innerHTML = catalogResults(catalogMatches());
     } else if (route.page === "estadisticas") document.getElementById("stats-results").innerHTML = statsResults();
@@ -47418,26 +47707,35 @@ Object.assign(WikiTextRu, {
   }
 
 
+  function adminResults() {
+    const rows = search(route.cat, route.q).sort((a, b) => a[lang].title.localeCompare(b[lang].title, locale()));
+    return `<h2 class="admin-index" id="result-title" tabindex="-1">${countText(rows.length)}</h2>
+      ${rows.length ? `<div class="admin-list" tabindex="0" role="region" aria-label="${t("panel")}"><table class="admin-table" aria-labelledby="result-title">
+      <thead><tr>${["article","category","lastChange","actions"].map(key => `<th scope="col">${t(key)}</th>`).join("")}</tr></thead>
+      <tbody>${pageSlice(rows, 30).map(a => `<tr><td><a class="table-title" href="${escape(articleHref(a.id, "admin"))}">${escape(a[lang].title)}</a></td>
+        <td>${categories.get(a.category)[lang]}</td><td><time datetime="${escape(a.updated)}">${date(a.updated)}</time></td>
+        <td><div class="inline-actions"><a class="btn btn-plain" href="${escape(editHref(a.id, activeHash))}" aria-label="${escape(t("editNamed", {title:a[lang].title}))}">${icon("edit")}${t("edit")}</a>
+        <button type="button" class="btn btn-plain btn-delete" data-action="delete" data-id="${a.id}" aria-label="${escape(t("delNamed", {title:a[lang].title}))}">${icon("trash")}${t("del")}</button></div></td></tr>`).join("")}
+      </tbody></table></div>${pagination(rows.length, 30)}` : `<div class="empty"><p>${t("noResults")}</p></div>`}`;
+  }
+
   function adminPage() {
-    const rows = [...articles.values()].sort((a, b) => a[lang].title.localeCompare(b[lang].title, locale()));
     return `<section class="page"><div class="admin-heading"><div><h1 id="page-title" tabindex="-1">${t("panel")}</h1>
-      <p class="lead">${t("adminHint")}</p></div><div class="inline-actions">
+      <p class="lead">${t("allAdminHint")}</p></div><div class="inline-actions">
       <a class="btn btn-plain" href="#/">${icon("user")}${t("toHome")}</a>
       <a class="btn btn-primary" href="#/nuevo">${icon("plus")}${t("create")}</a></div></div>
-      <h2 class="admin-index" id="admin-index">${countText(rows.length)}</h2>
-      ${rows.length ? `<div class="admin-list"><table class="admin-table" aria-labelledby="admin-index">
-      <thead><tr>${["article","category","lastChange","actions"].map(key => `<th scope="col">${t(key)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(a => `<tr><td><a class="table-title" href="${escape(articleHref(a.id, "admin"))}">${escape(a[lang].title)}</a></td>
-        <td>${categories.get(a.category)[lang]}</td><td><time datetime="${escape(a.updated)}">${date(a.updated)}</time></td>
-        <td><div class="inline-actions"><a class="btn btn-plain" href="${escape(editHref(a.id, "#/admin"))}" aria-label="${escape(t("editNamed", {title:a[lang].title}))}">${icon("edit")}${t("edit")}</a>
-        <button type="button" class="btn btn-plain btn-delete" data-action="delete" data-id="${a.id}" aria-label="${escape(t("delNamed", {title:a[lang].title}))}">${icon("trash")}${t("del")}</button></div></td></tr>`).join("")}
-      </tbody></table></div>` : `<div class="empty"><p>${t("adminEmpty")}</p></div>`}</section>`;
+      <div class="catalog-tools">${searchForm(route.q)}<div class="catalog-selects">${selectField("cat", t("category"),
+        [...categories.values()].map(c => [c.id, c[lang]]), route.cat, t("all"))}</div></div>
+      <div id="catalog-load-status">${catalogLoadStatus()}</div>
+      <div id="admin-results">${adminResults()}</div></section>`;
   }
 
   function emptyVersion() { return { title: "", summary: "", body: "" }; }
   function makeDraft(article) {
+    const image = article?.image || "";
     return {
       category: article?.category || "", keywords: article?.keywords || "", featured: Boolean(article?.featured),
+      image, imageUrl: /^https:\/\//.test(image) ? image : "", fields: fieldsFor(article),
       es: article ? { ...article.es } : emptyVersion(), en: article ? { ...article.en } : emptyVersion(),
       ru: article ? { ...article.ru } : emptyVersion()
     };
@@ -47452,12 +47750,12 @@ Object.assign(WikiTextRu, {
     editor = {
       id: existing?.id || "", original: existing, value, baseline: JSON.stringify(value),
       revision: existing ? stored(articlePrefix + existing.id) : null,
-      back: validBack(route.params.get("volver")), tried: false, error: ""
+      back: validBack(route.params.get("volver")), tried: false, error: "", imageError: "", uploading: false
     };
     return true;
   }
 
-  function editorIsDirty() { return !!editor && JSON.stringify(editor.value) !== editor.baseline; }
+  function editorIsDirty() { return !!editor && (editor.uploading || JSON.stringify(editor.value) !== editor.baseline); }
 
   function captureEditor() {
     const form = document.getElementById("editor-form");
@@ -47466,16 +47764,89 @@ Object.assign(WikiTextRu, {
     editor.value.category = fields.namedItem("category").value;
     editor.value.keywords = fields.namedItem("keywords").value;
     editor.value.featured = fields.namedItem("featured").checked;
-    for (const code of languages) {
-      for (const key of ["title", "summary", "body"]) {
-        editor.value[code][key] = fields.namedItem(code + "-" + key).value;
-      }
+    const imageUrl = fields.namedItem("image-url").value.trim();
+    if (imageUrl !== editor.value.imageUrl) { editor.value.imageUrl = imageUrl; editor.value.image = imageUrl; }
+    for (const control of form.querySelectorAll("[data-detail]")) editor.value.fields[control.dataset.detail] = control.value;
+    editor.badNumbers = [...form.querySelectorAll('input[type="number"]')].filter(input => input.validity.badInput).map(input => input.id);
+    for (const code of languages) for (const key of ["title", "summary", "body"]) {
+      editor.value[code][key] = fields.namedItem(code + "-" + key).value;
     }
+  }
+
+  function categorySchema(category) {
+    const option = (id, label, options, required = false) => ({ id, label, options, required });
+    const text = (id, label, required = false) => ({ id, label, required });
+    const numeric = (id, label, min = 0, max = 1000000, step = "any") => ({ id, label, type: "number", min, max, step });
+    if (category === "mapas") return [text("mapCode", "fileCode"), option("mapMode", "modeLabel",
+      Object.keys(WikiCatalog.mapModes).map(id => [id,mapModeName(id)]), true),
+      option("mapStatus", "statusLabel", ["current","historical","variant","scene"].map(id => [id,t(id)]), true)];
+    if (category === "armas") return [option("weaponType", "typeLabel", Object.keys(WikiCatalog.types).map(id => [id,typeName(id)]), true),
+      option("team", "teamLabel", [["both",t("bothTeams")],["T",t("teamT")],["CT",t("teamCT")]], true),
+      ...["price","award","damage","armored","armor","head","magazine","reserve","rpm","dps","speed","stand","move","recoil","deploy"].map(key => numeric(key,key))];
+    if (category === "skins") {
+      const format = option("skinFormat", "contentFormat", [["skin",t("finishDetails")],["guide",t("skinGuides")]], true);
+      if (editor?.value.fields.skinFormat === "guide") return [format];
+      return [format, option("skinGroup", "finishGroup", [["weapons",t("weaponsGroup")],["knives",t("knivesGroup")],["gloves",t("glovesGroup")]], true),
+        text("skinModelName", "modelLabel", true), option("skinRarity", "rarityLabel", Object.keys(WikiCatalog.rarities).map(id => [id,rarityName(id)]), true),
+        numeric("skinMin","minimumFloat",0,1,"0.000001"), numeric("skinMax","maximumFloat",0,1,"0.000001"),
+        text("skinPaint","paintIndex"), text("collections","collections")];
+    }
+    if (category === "contenedores") return [option("containerType","objectType",
+      ["Case","Sticker Capsule","Autograph Capsule","Souvenir","Graffiti","Music Kit Box","Pins","Patch Capsule","Terminal"].map(id => [id,apiLocalizedType(id)]),true)];
+    if (["pegatinas","llaveros","objetos"].includes(category)) return [
+      text("objectType","objectType"),text("objectRarity","rarityLabel"),text("effect","effectLabel"),text("family","familyLabel"),text("collections","collections")];
+    return [];
+  }
+
+  function categoryFields() {
+    const value = editor.value;
+    if (!categories.has(value.category)) return `<p class="help">${t("chooseCategoryFirst")}</p>`;
+    const control = field => {
+      const id = "detail-" + field.id, attributes = `id="${id}" name="${id}" data-detail="${field.id}"
+        ${field.required ? "required" : ""} aria-describedby="${id}-error"`;
+      const input = field.options ? `<select ${attributes}>${field.options.map(([key,label]) =>
+        `<option value="${escape(key)}" ${value.fields[field.id] === key ? "selected" : ""}>${escape(label)}</option>`).join("")}</select>` :
+        `<input ${attributes} type="${field.type || "text"}" value="${escape(value.fields[field.id] || "")}"
+        ${field.type === "number" ? `min="${field.min}" max="${field.max}" step="${field.step}"` : ""}
+        ${field.id === "skinModelName" ? 'list="skin-models"' : ""}>`;
+      return `<div class="field"><label for="${id}">${t(field.label)}</label>${input}<span class="field-error" id="${id}-error" hidden></span></div>`;
+    };
+    return `<fieldset class="category-editor"><legend>${t("categoryDetails", {category:categories.get(value.category)[lang]})}</legend>
+      <div class="detail-fields">${categorySchema(value.category).map(control).join("")}</div>
+      ${value.category === "skins" ? `<datalist id="skin-models">${[...new Set(WikiCatalog.skins.map(s => s.modelName))].map(name => `<option value="${escape(name)}"></option>`).join("")}</datalist>` : ""}
+      ${value.category === "mapas" ? `<div class="field"><label for="detail-mapRadars">${t("radarImages")}</label>
+      <textarea id="detail-mapRadars" name="detail-mapRadars" data-detail="mapRadars" rows="3" aria-describedby="radars-help">${escape(value.fields.mapRadars)}</textarea>
+      <p class="help" id="radars-help">${t("radarsHint")}</p><label for="radar-files">${t("uploadRadars")}</label>
+      <input id="radar-files" type="file" accept="image/png,image/jpeg,image/webp" multiple data-upload="radars"></div>` : ""}</fieldset>`;
+  }
+
+  function validEditorImage(value) {
+    if (!value) return true;
+    if (WikiImageSources[value]) return true;
+    if (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value) && value.length < 1100000) return true;
+    try { return new URL(value).protocol === "https:"; } catch { return false; }
   }
 
   function validateDraft(value) {
     const errors = {};
+    for (const id of editor?.badNumbers || []) errors[id] = "invalidNumber";
     if (!categories.has(value.category)) errors.category = "pickCategory";
+    if (!validEditorImage(value.image)) errors["image-url"] = "invalidImage";
+    if (editor?.imageError) errors["image-url"] = editor.imageError;
+    if (editor?.uploading) errors["image-url"] = "imageProcessing";
+    for (const field of categorySchema(value.category)) {
+      const raw = value.fields[field.id] || "";
+      if (field.required && !raw.trim()) errors["detail-" + field.id] = "requiredDetail";
+      else if (field.options && raw && !field.options.some(([id]) => id === raw)) errors["detail-" + field.id] = "requiredDetail";
+      else if (field.type === "number" && raw !== "" && (!Number.isFinite(Number(raw)) || Number(raw) < field.min || Number(raw) > field.max)) {
+        errors["detail-" + field.id] = "invalidNumber";
+      }
+    }
+    if (value.category === "skins" && value.fields.skinMin !== "" && value.fields.skinMax !== "" &&
+        Number(value.fields.skinMin) > Number(value.fields.skinMax)) errors["detail-skinMax"] = "invalidFloatRange";
+    if (value.category === "mapas" && value.fields.mapRadars.split(/\r?\n/).some(image => !validEditorImage(image.trim()))) {
+      errors["image-url"] = "invalidImage";
+    }
     for (const code of languages) {
       if (!value[code].title.trim()) errors[code + "-title"] = "titleError";
       if (!value[code].summary.trim()) errors[code + "-summary"] = "summaryError";
@@ -47485,83 +47856,121 @@ Object.assign(WikiTextRu, {
   }
 
   function versionField(code, key) {
-    const id = code + "-" + key;
-    const value = escape(editor.value[code][key]);
+    const id = code + "-" + key, value = escape(editor.value[code][key]);
     const hint = key === "body" ? `<p class="help" id="${id}-help">${t("bodyHint")}</p>` : "";
     const attrs = `id="${id}" name="${id}" lang="${code}" required aria-describedby="${hint ? id + "-help " : ""}${id}-error"`;
-    const control = key === "title" ? `<input type="text" ${attrs} value="${value}">`
-      : `<textarea ${attrs} rows="${key === "summary" ? 3 : 10}">${value}</textarea>`;
+    const control = key === "title" ? `<input type="text" ${attrs} value="${value}">` :
+      `<textarea ${attrs} rows="${key === "summary" ? 3 : 8}">${value}</textarea>`;
     return `<div class="field"><label for="${id}">${t(key)}</label>${hint}${control}<span class="field-error" id="${id}-error" hidden></span></div>`;
   }
 
+  function imagePreview() {
+    const source = imageUrl(editor.value.image);
+    return source ? `<img src="${escape(source)}" alt="${t("imagePreview")}" decoding="async">
+      <button type="button" class="btn btn-plain" data-action="remove-image">${t("removeImage")}</button>` : `<p class="help">${t("noImageSelected")}</p>`;
+  }
+
   function editorPage() {
-    if (!initEditor()) return missingPage();
+    if (!initEditor()) return apiPending.size ? `<section class="page">${catalogLoadStatus()}</section>` : missingPage();
     const value = editor.value;
-    return `<section class="page"><a class="back-link" href="${escape(editor.back)}">${editor.back === "#/admin" ? t("toAdmin") : t("article")}</a>
-      <div class="page-intro"><h1 id="page-title" tabindex="-1">${t(editor.id ? "editArticle" : "newTitle")}</h1>
-      <p class="lead">${t("editorHint")}</p></div>
-      <form class="editor-panel" id="editor-form" novalidate>
-      <div class="form-message" id="form-message"></div>
+    return `<section class="page"><a class="back-link" href="${escape(editor.back)}">${t("toAdmin")}</a>
+      <div class="page-intro"><h1 id="page-title" tabindex="-1">${t(editor.id ? "editArticle" : "newTitle")}</h1><p class="lead">${t("editorHint")}</p></div>
+      <form class="editor-panel" id="editor-form" novalidate><div class="form-message" id="form-message"></div>
       <div class="editor-top"><div class="field"><label for="category">${t("category")}</label>
       <select id="category" name="category" required aria-describedby="category-error"><option value="">${t("chooseCategory")}</option>
-      ${WikiData.categories.map(c => `<option value="${c.id}" ${value.category === c.id ? "selected" : ""}>${c[lang]}</option>`).join("")}</select><span class="field-error" id="category-error" hidden></span></div>
-      <div class="field"><label for="keywords">${t("keywords")}</label><input id="keywords" name="keywords" value="${escape(value.keywords)}" aria-describedby="keywords-help"><p class="help" id="keywords-help">${t("keywordHint")}</p></div></div>
+      ${[...categories.values()].map(c => `<option value="${c.id}" ${value.category === c.id ? "selected" : ""}>${c[lang]}</option>`).join("")}</select>
+      <span class="field-error" id="category-error" hidden></span></div><div class="field"><label for="keywords">${t("keywords")}</label>
+      <input id="keywords" name="keywords" value="${escape(value.keywords)}" aria-describedby="keywords-help"><p class="help" id="keywords-help">${t("keywordHint")}</p></div></div>
+      <div id="category-fields">${categoryFields()}</div>
+      <fieldset class="image-editor"><legend>${t("articleImage")}</legend><div class="image-editor-grid"><div>
+      <div class="field"><label for="image-file">${t("uploadImage")}</label><input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" data-upload="cover" aria-describedby="image-help">
+      <p class="help" id="image-help">${t("uploadImageHint")}</p></div>
+      <div class="field"><label for="image-url">${t("imageUrlLabel")}</label><input id="image-url" name="image-url" type="url" value="${escape(value.imageUrl)}" aria-describedby="image-url-error">
+      <span class="field-error" id="image-url-error" hidden></span></div></div><div class="image-preview" id="image-preview">${imagePreview()}</div></div>
+      <p class="help">${t("localImagesHint")}</p></fieldset>
       <label class="checkbox-label"><input type="checkbox" name="featured" ${value.featured ? "checked" : ""}>${t("featureArticle")}</label>
-      <div class="language-fields">${languages.map(code => `<fieldset><legend>${t(code + "Fields")}</legend>${["title","summary","body"].map(key => versionField(code, key)).join("")}</fieldset>`).join("")}</div>
-      <div class="inline-actions form-actions"><button class="btn btn-primary" type="submit">${icon("done")}${t(editor.id ? "save" : "createSubmit")}</button>
+      <div class="language-fields">${languages.map(code => `<fieldset><legend>${t(code + "Fields")}</legend>${["title","summary","body"].map(key => versionField(code,key)).join("")}</fieldset>`).join("")}</div>
+      <div class="inline-actions form-actions"><button class="btn btn-primary" type="submit" id="save-article" ${editor.uploading ? "disabled" : ""}>${icon("done")}${t(editor.id ? "save" : "createSubmit")}</button>
       <a class="btn btn-plain" href="${escape(editor.back)}">${t("cancel")}</a></div></form></section>`;
   }
 
   function updateValidation(focusError = false) {
-    if (!editor || !document.getElementById("editor-form")) return;
-    const errors = editor.tried ? validateDraft(editor.value) : {};
     const form = document.getElementById("editor-form");
-    for (const input of form.querySelectorAll("[required]")) {
-      const key = errors[input.id];
+    if (!editor || !form) return;
+    const errors = editor.tried ? validateDraft(editor.value) : editor.imageError ? { "image-url": editor.imageError } : {};
+    for (const input of form.querySelectorAll("[aria-describedby]")) {
       const hint = document.getElementById(input.id + "-error");
+      if (!hint) continue;
+      const key = errors[input.id];
       input.setAttribute("aria-invalid", key ? "true" : "false");
-      hint.hidden = !key;
-      hint.textContent = key ? t(key) : "";
+      hint.hidden = !key; hint.textContent = key ? t(key) : "";
     }
     const message = editor.error || (Object.keys(errors).length ? "errorHeading" : "");
     const box = document.getElementById("form-message");
-    const markup = message ? messageBox(message, true) : "";
     if (box.dataset.message !== message || box.dataset.lang !== lang) {
-      box.innerHTML = markup; box.dataset.message = message; box.dataset.lang = lang;
+      box.innerHTML = message ? messageBox(message,true) : ""; box.dataset.message = message; box.dataset.lang = lang;
     }
-    if (focusError && Object.keys(errors).length) document.getElementById(Object.keys(errors)[0]).focus();
+    const submit = document.getElementById("save-article");
+    if (submit) submit.disabled = editor.uploading;
+    if (focusError && Object.keys(errors).length) document.getElementById(Object.keys(errors)[0])?.focus();
+  }
+
+  async function compressImage(file) {
+    if (!["image/png","image/jpeg","image/webp"].includes(file.type)) throw new Error("invalidImageFile");
+    if (file.size > 10 * 1024 * 1024) throw new Error("imageTooLarge");
+    const url = URL.createObjectURL(file), image = new Image();
+    try {
+      image.src = url; await image.decode();
+      if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 40000000) throw new Error("imageTooLarge");
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 1400 / Math.max(image.naturalWidth,image.naturalHeight));
+      canvas.width = Math.max(1,Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1,Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext("2d"); context.drawImage(image,0,0,canvas.width,canvas.height);
+      let data = canvas.toDataURL("image/webp",0.82);
+      if (data.length > 700000) data = canvas.toDataURL("image/webp",0.6);
+      if (data.length > 1000000) throw new Error("imageTooLarge");
+      return data;
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function uploadEditorImages(input) {
+    if (!editor || editor.uploading || !input.files?.length) return;
+    captureEditor();
+    const current = editor, files = [...input.files], radars = input.dataset.upload === "radars";
+    current.uploading = true; current.imageError = ""; updateValidation();
+    try {
+      const images = [];
+      for (const file of files) images.push(await compressImage(file));
+      if (editor !== current) return;
+      if (radars) current.value.fields.mapRadars = [current.value.fields.mapRadars,...images].filter(Boolean).join("\n");
+      else { current.value.image = images[0]; current.value.imageUrl = ""; }
+      if (radars) document.getElementById("detail-mapRadars").value = current.value.fields.mapRadars;
+      else { document.getElementById("image-url").value = ""; document.getElementById("image-preview").innerHTML = imagePreview(); }
+    } catch (error) {
+      if (editor === current) current.imageError = ["invalidImageFile","imageTooLarge"].includes(error.message) ? error.message : "imageReadError";
+    } finally {
+      if (editor === current) { current.uploading = false; input.value = ""; updateValidation(true); }
+    }
   }
 
   function saveArticle() {
-    if (!isAdministrator() || !editor) return;
-    captureEditor();
-    editor.tried = true;
-    editor.error = "";
-    if (Object.keys(validateDraft(editor.value)).length) {
-      updateValidation(true);
-      return;
-    }
-    const original = editor.original;
+    if (!isAdministrator() || !editor || editor.uploading) return;
+    captureEditor(); editor.tried = true; editor.error = "";
+    if (Object.keys(validateDraft(editor.value)).length) { updateValidation(true); return; }
+    const original = editor.original, value = editor.value;
     const id = editor.id || "art-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2));
-    const value = editor.value;
-    const clean = code => Object.fromEntries(Object.entries(value[code]).map(([key, text]) => [key, text.trim()]));
+    const clean = code => Object.fromEntries(Object.entries(value[code]).map(([key,text]) => [key,text.trim()]));
     const article = {
-      ...original,
-      id, category: value.category, keywords: value.keywords.trim(),
-      featured: value.featured, cover: original?.category === value.category ? original.cover || "" : "",
+      id, category: value.category, keywords: value.keywords.trim(), featured: value.featured, image: value.image,
+      cover: original?.category === value.category ? original.cover || "" : "", fields: { ...value.fields },
+      ...(original?.source ? { source: original.source } : {}),
       es: clean("es"), en: clean("en"), ru: clean("ru"), updated: new Date().toISOString()
     };
-    const error = saveRecord(id, article, editor.revision);
-    if (error) {
-      editor.error = error; updateValidation();
-      const box = document.getElementById("form-message");
-      box.scrollIntoView({ block: "nearest" });
-      return;
-    }
-    const destination = editor.back.startsWith("#/articulo/") ? editor.back : articleHref(id, "admin");
-    nextNotice = { key: original ? "saved" : "created", article };
-    editor = null;
-    navigate(destination);
+    const error = saveRecord(id,article,editor.revision);
+    if (error) { editor.error = error; updateValidation(); document.getElementById("form-message").scrollIntoView({block:"nearest"}); return; }
+    const destination = articleHref(id,"admin");
+    nextNotice = {key:original ? "saved" : "created",article};
+    editor = null; navigate(destination);
   }
 
   function drawDialog() {
@@ -47621,8 +48030,8 @@ Object.assign(WikiTextRu, {
       case "pegatinas": main.innerHTML = apiCatalogPage("stickers", "stickerPageTitle", "stickerPageIntro"); break;
       case "llaveros": main.innerHTML = apiCatalogPage("keychains", "keychainPageTitle", "keychainPageIntro"); break;
       case "objeto": main.innerHTML = apiObjectPage(); break;
-      case "skin": main.innerHTML = skinPage(WikiCatalog.skins.find(item => item.id === route.id)); break;
-      case "articulo": main.innerHTML = articlePage(articles.get(route.id)); break;
+      case "skin": main.innerHTML = entryPage(recordForSource("skins",decodeURIComponent(route.id))); break;
+      case "articulo": main.innerHTML = entryPage(articles.get(route.id)); break;
       case "admin": main.innerHTML = adminPage(); break;
       case "cuenta": main.innerHTML = accountPage(); break;
       case "nuevo":
@@ -47642,7 +48051,7 @@ Object.assign(WikiTextRu, {
       targetSection.scrollIntoView({ block: "start" });
       return;
     }
-    if (focusSearchResults && ["catalogo", "estadisticas", "skins"].includes(route.page)) {
+    if (focusSearchResults && ["catalogo", "estadisticas", "skins", "admin"].includes(route.page)) {
       focusSearchResults = false;
       const title = document.getElementById("result-title");
       title.focus({ preventScroll: true });
@@ -47699,10 +48108,14 @@ Object.assign(WikiTextRu, {
   main.addEventListener("input", event => {
     if (event.target.id === "search-input") {
       if (["contenedores", "pegatinas", "llaveros"].includes(route.page)) updateApiSearch(event.target.value);
-      else if (["catalogo", "estadisticas", "skins"].includes(route.page)) catalogInput(event.target.value);
+      else if (["catalogo", "estadisticas", "skins", "admin"].includes(route.page)) catalogInput(event.target.value);
       else homeQuery = event.target.value;
     } else if (editor && event.target.closest("#editor-form")) {
       captureEditor();
+      if (event.target.id === "image-url") {
+        editor.imageError = "";
+        document.getElementById("image-preview").innerHTML = imagePreview();
+      }
       if (editor.tried) updateValidation();
     }
   });
@@ -47712,6 +48125,10 @@ Object.assign(WikiTextRu, {
     if (event.target.matches("[data-api-filter='group']")) updateApiFilter(event.target.value);
     if (editor && event.target.closest("#editor-form")) {
       captureEditor();
+      if (event.target.matches("[data-upload]")) { void uploadEditorImages(event.target); return; }
+      if (event.target.id === "category" || event.target.id === "detail-skinFormat") {
+        document.getElementById("category-fields").innerHTML = categoryFields();
+      }
       if (editor.tried) updateValidation();
     }
   });
@@ -47724,7 +48141,7 @@ Object.assign(WikiTextRu, {
       if (["contenedores", "pegatinas", "llaveros"].includes(route.page)) {
         updateApiSearch(query);
         document.getElementById("page-title")?.focus({ preventScroll: true });
-      } else if (["catalogo", "estadisticas", "skins"].includes(route.page)) {
+      } else if (["catalogo", "estadisticas", "skins", "admin"].includes(route.page)) {
         document.getElementById("search-input").value = query;
         catalogInput(query);
         focusDestination();
@@ -47769,6 +48186,14 @@ Object.assign(WikiTextRu, {
           drawAuthDialog();
           document.getElementById("auth-username").focus();
           return;
+        case "remove-image":
+          if (!editor) return;
+          captureEditor(); editor.value.image = ""; editor.value.imageUrl = ""; editor.imageError = "";
+          document.getElementById("image-url").value = "";
+          document.getElementById("image-preview").innerHTML = imagePreview(); updateValidation(); return;
+        case "retry-catalog":
+          for (const key of Object.keys(apiFiles)) apiFailures.delete(key);
+          loadAllCatalogs(); refreshRegistryViews(); return;
         case "delete": askDelete(action.dataset.id); return;
         case "dialog-cancel": closeDialog(false); return;
         case "dialog-confirm": closeDialog(true); return;
@@ -47864,8 +48289,10 @@ Object.assign(WikiTextRu, {
     event.preventDefault(); event.returnValue = "";
   });
 
+  seedContentRegistry();
   loadArticles();
   render();
+  loadAllCatalogs();
   void refreshImagesFromApi();
   if (route.page === "articulo" && route.params.has("parte")) focusDestination();
 })();
