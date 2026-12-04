@@ -45723,6 +45723,89 @@ const WikiImageSources = {
   "assets/items/heavyassaultsuit.png": "https://raw.githubusercontent.com/Juknum/counter-strike-icons/main/cs2/panorama/images/icons/equipment/heavy_armor.svg"
 };
 
+/* Acceso de demostración. Las cuentas y las sesiones pertenecen a este navegador. */
+Object.assign(WikiText, {
+  authLogin: ["Iniciar sesión", "Sign in"],
+  authRegister: ["Crear cuenta", "Create account"],
+  authLoginIntro: ["Entra con tu cuenta para acceder a tu espacio en la wiki.", "Sign in to access your account on the wiki."],
+  authRegisterIntro: ["Crea una cuenta de usuario para esta copia de la wiki.", "Create a user account for this copy of the wiki."],
+  authUsername: ["Usuario", "Username"],
+  authUsernameHint: ["Entre 3 y 24 letras, números, puntos, guiones o guiones bajos.", "Use 3–24 letters, numbers, dots, hyphens or underscores."],
+  authPassword: ["Contraseña", "Password"],
+  authPasswordHint: ["Utiliza al menos 6 caracteres. Es una cuenta de demostración.", "Use at least 6 characters. This is a demo account."],
+  authConfirm: ["Repetir contraseña", "Confirm password"],
+  authShowPassword: ["Mostrar contraseña", "Show password"],
+  authNoAccount: ["¿Todavía no tienes cuenta?", "Don't have an account yet?"],
+  authHasAccount: ["¿Ya tienes una cuenta?", "Already have an account?"],
+  authDemo: ["Administrador de prueba", "Demo administrator"],
+  authLocalHint: ["Las cuentas creadas solo están disponibles en este navegador. Utiliza una contraseña de prueba.", "Created accounts are only available in this browser. Use a demo password."],
+  authUsernameRequired: ["Escribe tu nombre de usuario.", "Enter your username."],
+  authUsernameInvalid: ["Utiliza entre 3 y 24 letras de la A a la Z, números, puntos, guiones o guiones bajos.", "Use 3–24 letters A–Z, numbers, dots, hyphens or underscores."],
+  authPasswordRequired: ["Escribe tu contraseña.", "Enter your password."],
+  authPasswordShort: ["La contraseña debe tener al menos 6 caracteres.", "The password must contain at least 6 characters."],
+  authPasswordLong: ["La contraseña no puede superar los 128 caracteres.", "The password cannot exceed 128 characters."],
+  authConfirmRequired: ["Repite la contraseña.", "Confirm your password."],
+  authPasswordMismatch: ["Las contraseñas no coinciden.", "The passwords do not match."],
+  authReserved: ["El nombre admin está reservado para el administrador.", "The name admin is reserved for the administrator."],
+  authDuplicate: ["Ese nombre de usuario ya está registrado en este navegador.", "That username is already registered in this browser."],
+  authInvalid: ["Usuario o contraseña incorrectos. Vuelve a intentarlo.", "Incorrect username or password. Try again."],
+  authStorageError: ["No se ha podido guardar la cuenta. Comprueba los permisos de almacenamiento del navegador.", "The account could not be saved. Check your browser's storage permissions."],
+  authCryptoError: ["No se ha podido procesar la contraseña. Abre la web en un navegador actualizado mediante HTTPS o un servidor local.", "The password could not be processed. Open the site in an up-to-date browser over HTTPS or a local server."],
+  authBusyLogin: ["Entrando…", "Signing in…"],
+  authBusyRegister: ["Creando cuenta…", "Creating account…"],
+  authWelcome: ["Has iniciado sesión como {username}.", "You are signed in as {username}."],
+  authCreated: ["Cuenta creada. Has iniciado sesión como {username}.", "Account created. You are signed in as {username}."],
+  authSignedOut: ["Has cerrado la sesión.", "You have signed out."],
+  authLogout: ["Cerrar sesión", "Sign out"],
+  authMyAccount: ["Mi cuenta", "My account"],
+  authAdministrator: ["Administrador", "Administrator"],
+  authUser: ["Usuario", "User"],
+  authRole: ["Tipo de cuenta", "Account type"],
+  authMemberSince: ["Cuenta creada el", "Account created"],
+  authAccountIntro: ["Tu sesión está activa. Puedes consultar los artículos, mapas, armas y estadísticas de la wiki.", "You are signed in. Browse the wiki's articles, maps, weapons and statistics."],
+  authExplore: ["Explorar la wiki", "Explore the wiki"],
+  authRequired: ["Inicia sesión para continuar", "Sign in to continue"],
+  authAdminRequired: ["Esta sección está reservada a la cuenta de administrador.", "This section is reserved for the administrator account."],
+  authDenied: ["Acceso de administración", "Administrator access"],
+  authDeniedHint: ["Has iniciado sesión como usuario. Para gestionar los artículos, cierra la sesión y entra con la cuenta de administrador.", "You are signed in as a user. To manage articles, sign out and use the administrator account."],
+  authAccountRequired: ["Inicia sesión o crea una cuenta para acceder a tu espacio.", "Sign in or create an account to access your account page."]
+});
+Object.assign(WikiTextRu, {
+  authLogin: "Войти", authRegister: "Создать аккаунт",
+  authLoginIntro: "Войдите в свой аккаунт вики.",
+  authRegisterIntro: "Создайте аккаунт пользователя для этой копии вики.",
+  authUsername: "Имя пользователя",
+  authUsernameHint: "От 3 до 24 латинских букв, цифр, точек, дефисов или символов подчёркивания.",
+  authPassword: "Пароль",
+  authPasswordHint: "Минимум 6 символов. Это демонстрационный аккаунт.",
+  authConfirm: "Повторите пароль", authShowPassword: "Показать пароль",
+  authNoAccount: "Ещё нет аккаунта?", authHasAccount: "Уже есть аккаунт?",
+  authDemo: "Тестовый администратор",
+  authLocalHint: "Созданные аккаунты доступны только в этом браузере. Используйте тестовый пароль.",
+  authUsernameRequired: "Введите имя пользователя.",
+  authUsernameInvalid: "Используйте от 3 до 24 латинских букв, цифр, точек, дефисов или символов подчёркивания.",
+  authPasswordRequired: "Введите пароль.",
+  authPasswordShort: "Пароль должен содержать минимум 6 символов.",
+  authPasswordLong: "Пароль не должен превышать 128 символов.",
+  authConfirmRequired: "Повторите пароль.", authPasswordMismatch: "Пароли не совпадают.",
+  authReserved: "Имя admin зарезервировано для администратора.",
+  authDuplicate: "Пользователь с таким именем уже зарегистрирован в этом браузере.",
+  authInvalid: "Неверное имя пользователя или пароль. Попробуйте ещё раз.",
+  authStorageError: "Не удалось сохранить аккаунт. Проверьте разрешения хранилища браузера.",
+  authCryptoError: "Не удалось обработать пароль. Откройте сайт в современном браузере через HTTPS или локальный сервер.",
+  authBusyLogin: "Вход…", authBusyRegister: "Создание аккаунта…",
+  authWelcome: "Вы вошли как {username}.", authCreated: "Аккаунт создан. Вы вошли как {username}.",
+  authSignedOut: "Вы вышли из аккаунта.", authLogout: "Выйти",
+  authMyAccount: "Мой аккаунт", authAdministrator: "Администратор", authUser: "Пользователь",
+  authRole: "Тип аккаунта", authMemberSince: "Аккаунт создан",
+  authAccountIntro: "Вы вошли в аккаунт. Просматривайте статьи, карты, оружие и статистику вики.",
+  authExplore: "Открыть вики", authRequired: "Войдите, чтобы продолжить",
+  authAdminRequired: "Этот раздел доступен только администратору.",
+  authDenied: "Доступ администратора",
+  authDeniedHint: "Вы вошли как пользователь. Чтобы управлять статьями, выйдите и войдите в аккаунт администратора.",
+  authAccountRequired: "Войдите или создайте аккаунт, чтобы открыть личную страницу."
+});
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -45731,9 +45814,12 @@ const WikiImageSources = {
   const main = document.getElementById("main");
   const language = document.getElementById("language");
   const dialog = document.getElementById("dialog");
+  const authDialog = document.getElementById("auth-dialog");
   const apiImageUrls = new Map();
   const articlePrefix = "ipm.cs2.v1.articulo.";
   const languageKey = "ipm.cs2.v1.idioma";
+  const accountsKey = "ipm.cs2.v1.accounts";
+  const sessionKey = "ipm.cs2.v1.session";
   const categories = new Map(WikiData.categories.map(category => [category.id, category]));
   const languages = ["es", "en", "ru"];
   const escapeCodes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -45752,7 +45838,9 @@ const WikiImageSources = {
   let activeHash = location.hash || "#/";
   let route = readRoute(activeHash);
   let homeQuery = "";
-  let adminMode = false;
+  let authUser = readSession();
+  let adminMode = isAdministrator();
+  let authForm = null;
   let editor = null;
   let notice = null;
   let pendingDialog = null;
@@ -45760,6 +45848,251 @@ const WikiImageSources = {
   const apiCatalogs = new Map();
   const apiPending = new Map();
   const apiFailures = new Map();
+
+  function readAccounts() {
+    try {
+      const saved = JSON.parse(stored(accountsKey) || "[]");
+      if (!Array.isArray(saved)) return [];
+      return saved.filter(user => user && typeof user.id === "string" && user.id.startsWith("user-") &&
+        typeof user.username === "string" && /^[a-zA-Z0-9._-]{3,24}$/.test(user.username) &&
+        user.username.toLowerCase() !== "admin" &&
+        /^[a-f0-9]{32}$/.test(user.salt) && /^[a-f0-9]{64}$/.test(user.hash) &&
+        typeof user.created === "string" && Number.isFinite(Date.parse(user.created)));
+    } catch { return []; }
+  }
+
+  function readSession() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+      if (saved?.id === "builtin-admin" && saved.username === "admin") return { id: "builtin-admin", username: "admin" };
+      const user = readAccounts().find(item => item.id === saved?.id && item.username === saved?.username);
+      return user ? { id: user.id, username: user.username, created: user.created } : null;
+    } catch { return null; }
+  }
+
+  function isAdministrator() {
+    return authUser?.id === "builtin-admin" && authUser.username === "admin";
+  }
+
+  function protectedRoute() { return ["admin", "editar", "nuevo"].includes(route.page); }
+
+  async function passwordHash(password, salt) {
+    if (!globalThis.crypto?.subtle) throw new Error("authCryptoError");
+    const bytes = Uint8Array.from(salt.match(/../g), hex => parseInt(hex, 16));
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes, iterations: 100000, hash: "SHA-256" }, key, 256);
+    return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function captureAuthForm() {
+    const form = document.getElementById("auth-form");
+    if (!authForm || !form) return;
+    authForm.username = form.elements.username.value;
+    authForm.password = form.elements.password.value;
+    authForm.confirm = form.elements.confirm?.value || "";
+    authForm.showPassword = form.elements.showPassword.checked;
+  }
+
+  function authErrors(value) {
+    const errors = {};
+    const username = value.username.trim();
+    if (!username) errors.username = "authUsernameRequired";
+    if (!value.password) errors.password = "authPasswordRequired";
+    else if (value.password.length > 128) errors.password = "authPasswordLong";
+    if (value.mode === "register") {
+      if (username && !/^[a-zA-Z0-9._-]{3,24}$/.test(username)) errors.username = "authUsernameInvalid";
+      else if (username.toLowerCase() === "admin") errors.username = "authReserved";
+      else if (readAccounts().some(user => user.username.toLowerCase() === username.toLowerCase())) errors.username = "authDuplicate";
+      if (value.password && value.password.length < 6) errors.password = "authPasswordShort";
+      if (!value.confirm) errors.confirm = "authConfirmRequired";
+      else if (value.password !== value.confirm) errors.confirm = "authPasswordMismatch";
+    }
+    return errors;
+  }
+
+  function updateAuthValidation(focusError = false) {
+    if (!authForm) return;
+    for (const field of ["username", "password", "confirm"]) {
+      const input = document.getElementById("auth-" + field);
+      if (!input) continue;
+      input.disabled = authForm.busy;
+      const error = authForm.errors[field];
+      input.setAttribute("aria-invalid", error ? "true" : "false");
+      const hint = document.getElementById("auth-" + field + "-error");
+      hint.textContent = error ? t(error) : "";
+      hint.hidden = !error;
+    }
+    const message = document.getElementById("auth-message");
+    message.innerHTML = authForm.message ? messageBox(authForm.message, true) : "";
+    const submit = document.getElementById("auth-submit");
+    submit.disabled = authForm.busy;
+    submit.textContent = t(authForm.busy
+      ? authForm.mode === "register" ? "authBusyRegister" : "authBusyLogin"
+      : authForm.mode === "register" ? "authRegister" : "authLogin");
+    document.getElementById("auth-switch-mode").disabled = authForm.busy;
+    document.getElementById("auth-show-password").disabled = authForm.busy;
+    document.getElementById("auth-form").setAttribute("aria-busy", String(authForm.busy));
+    if (focusError) {
+      const field = Object.keys(authForm.errors)[0];
+      (field ? document.getElementById("auth-" + field) : message).focus();
+    }
+  }
+
+  function drawAuthDialog() {
+    if (!authForm) return;
+    const registering = authForm.mode === "register";
+    const input = (field, label, type, hint = "") => `<div class="field"><label for="auth-${field}">${t(label)}</label>
+      <input id="auth-${field}" name="${field}" type="${type}" required
+        maxlength="${field === "username" ? 24 : 128}" ${field === "username" ? 'autocapitalize="none" spellcheck="false"' : ""}
+        autocomplete="${field === "username" ? "username" : registering ? "new-password" : "current-password"}"
+        aria-describedby="${hint ? "auth-" + field + "-hint " : ""}auth-${field}-error">
+      ${hint ? `<p class="help" id="auth-${field}-hint">${t(hint)}</p>` : ""}
+      <p class="field-error" id="auth-${field}-error" hidden></p></div>`;
+    document.getElementById("auth-dialog-body").innerHTML = `<div class="auth-heading">
+      <div><span class="auth-mark" aria-hidden="true">${icon("user")}</span>
+      <h2 id="auth-title">${t(registering ? "authRegister" : "authLogin")}</h2></div>
+      <div class="auth-dialog-tools"><label class="sr-only" for="auth-language">${t("lang")}</label>
+      <select id="auth-language" class="auth-language">${[["es", "Español"], ["en", "English"], ["ru", "Русский"]].map(([code, label]) =>
+        `<option value="${code}" lang="${code}" ${lang === code ? "selected" : ""}>${label}</option>`).join("")}</select>
+      <button type="button" class="btn btn-plain auth-close" data-action="auth-cancel" aria-label="${t("cancel")}">×</button></div></div>
+      <p id="auth-description">${t(registering ? "authRegisterIntro" : "authLoginIntro")}</p>
+      <form id="auth-form" novalidate>
+        <div id="auth-message" class="auth-message" tabindex="-1"></div>
+        ${input("username", "authUsername", "text", registering ? "authUsernameHint" : "")}
+        ${input("password", "authPassword", authForm.showPassword ? "text" : "password", registering ? "authPasswordHint" : "")}
+        ${registering ? input("confirm", "authConfirm", authForm.showPassword ? "text" : "password") : ""}
+        <label class="checkbox-label auth-password-option"><input id="auth-show-password" name="showPassword" type="checkbox" ${authForm.showPassword ? "checked" : ""}>${t("authShowPassword")}</label>
+        <div class="auth-actions"><button type="submit" class="btn btn-primary" id="auth-submit"></button>
+        <button type="button" class="btn btn-plain" data-action="auth-cancel">${t("cancel")}</button></div>
+      </form>
+      <p class="auth-switch">${t(registering ? "authHasAccount" : "authNoAccount")}
+        <button type="button" class="text-link" id="auth-switch-mode" data-action="auth-switch">${t(registering ? "authLogin" : "authRegister")}</button></p>
+      <p class="auth-demo">${t("authDemo")}: <code>admin / admin</code><br>${t("authLocalHint")}</p>`;
+    document.getElementById("auth-username").value = authForm.username;
+    document.getElementById("auth-password").value = authForm.password;
+    const confirmation = document.getElementById("auth-confirm");
+    if (confirmation) confirmation.value = authForm.confirm;
+    updateAuthValidation();
+  }
+
+  function openAuthDialog(mode = "login", target = "#/admin") {
+    if (authUser || dialog.open || authDialog.open) return;
+    authForm = { mode, target, username: "", password: "", confirm: "", showPassword: false,
+      errors: {}, message: "", busy: false, opener: document.activeElement };
+    drawAuthDialog();
+    authDialog.showModal();
+    document.getElementById("auth-username").focus();
+  }
+
+  function closeAuthDialog() {
+    const opener = authForm?.opener;
+    authForm = null;
+    authDialog.close();
+    document.getElementById("auth-dialog-body").replaceChildren();
+    if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+  }
+
+  async function submitAuthForm() {
+    if (!authForm || authForm.busy) return;
+    captureAuthForm();
+    authForm.errors = authErrors(authForm);
+    authForm.message = "";
+    if (Object.keys(authForm.errors).length) { updateAuthValidation(true); return; }
+    const current = authForm;
+    current.busy = true;
+    updateAuthValidation();
+    const username = current.username.trim();
+    try {
+      let user;
+      if (current.mode === "register") {
+        if (!globalThis.crypto?.subtle) throw new Error("authCryptoError");
+        const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+        const hash = await passwordHash(current.password, salt);
+        if (authForm !== current) return;
+        const users = readAccounts();
+        if (users.some(item => item.username.toLowerCase() === username.toLowerCase())) {
+          current.errors.username = "authDuplicate";
+          return;
+        }
+        const account = { id: "user-" + (crypto.randomUUID?.() || Date.now().toString(36) + salt),
+          username, salt, hash, created: new Date().toISOString() };
+        try { localStorage.setItem(accountsKey, JSON.stringify([...users, account])); }
+        catch { throw new Error("authStorageError"); }
+        user = { id: account.id, username: account.username, created: account.created };
+      } else if (username.toLowerCase() === "admin" && current.password === "admin") {
+        user = { id: "builtin-admin", username: "admin" };
+      } else {
+        const account = readAccounts().find(item => item.username.toLowerCase() === username.toLowerCase());
+        if (account && await passwordHash(current.password, account.salt) === account.hash) {
+          user = { id: account.id, username: account.username, created: account.created };
+        }
+      }
+      if (authForm !== current) return;
+      if (!user) { current.message = "authInvalid"; return; }
+      authUser = user;
+      adminMode = isAdministrator();
+      try { sessionStorage.setItem(sessionKey, JSON.stringify(user)); } catch { /* La sesión permanece activa en esta página. */ }
+      const target = isAdministrator() && /^#\/(admin$|nuevo$|editar\/[a-z0-9-]+(?:\?|$))/.test(current.target)
+        ? current.target : "#/cuenta";
+      const key = current.mode === "register" ? "authCreated" : "authWelcome";
+      closeAuthDialog();
+      notice = { key, values: { username: user.username } };
+      render();
+      announce(t(key, { username: user.username }));
+      if (target !== activeHash) { nextNotice = notice; navigate(target); }
+      else focusDestination();
+    } catch (error) {
+      if (authForm === current) current.message = ["authStorageError", "authCryptoError"].includes(error.message) ? error.message : "authCryptoError";
+    } finally {
+      if (authForm === current) {
+        current.busy = false;
+        updateAuthValidation(true);
+      }
+    }
+  }
+
+  function requestLogout() {
+    const finish = () => {
+      authUser = null;
+      adminMode = false;
+      editor = null;
+      try { sessionStorage.removeItem(sessionKey); } catch { /* La sesión en memoria también se cierra. */ }
+      notice = { key: "authSignedOut" };
+      if (protectedRoute() || route.page === "cuenta") { nextNotice = notice; navigate("#/"); }
+      else render();
+      announce(t("authSignedOut"));
+    };
+    if (editorIsDirty()) openDialog("discard", finish);
+    else finish();
+  }
+
+  function authRequiredPage() {
+    const denied = !!authUser;
+    return `<section class="page"><div class="account-panel">
+      <span class="auth-mark" aria-hidden="true">${icon("user")}</span>
+      <h1 id="page-title" tabindex="-1">${t(denied ? "authDenied" : "authRequired")}</h1>
+      <p class="lead">${t(denied ? "authDeniedHint" : protectedRoute() ? "authAdminRequired" : "authAccountRequired")}</p>
+      <div class="inline-actions">${denied
+        ? `<a class="btn btn-primary" href="#/cuenta">${t("authMyAccount")}</a><button type="button" class="btn btn-plain" data-action="logout">${t("authLogout")}</button>`
+        : `<button type="button" class="btn btn-primary" data-action="auth-open">${t("authLogin")}</button>
+          <button type="button" class="btn btn-plain" data-action="auth-signup">${t("authRegister")}</button>`}
+      <a class="text-link" href="#/">${t("toHome")}</a></div></div></section>`;
+  }
+
+  function accountPage() {
+    if (!authUser) return authRequiredPage();
+    return `<section class="page"><div class="account-panel">
+      <span class="account-role">${icon("user")}${t(isAdministrator() ? "authAdministrator" : "authUser")}</span>
+      <h1 id="page-title" tabindex="-1">${t("authMyAccount")}</h1><p class="lead">${t("authAccountIntro")}</p>
+      <dl class="account-details"><dt>${t("authUsername")}</dt><dd>${escape(authUser.username)}</dd>
+      <dt>${t("authRole")}</dt><dd>${t(isAdministrator() ? "authAdministrator" : "authUser")}</dd>
+      ${authUser.created ? `<dt>${t("authMemberSince")}</dt><dd>${date(authUser.created)}</dd>` : ""}</dl>
+      <p class="help">${t("authLocalHint")}</p><div class="inline-actions">
+      <a class="btn btn-primary" href="#/catalogo">${t("authExplore")}</a>
+      ${isAdministrator() ? `<a class="btn btn-plain" href="#/admin">${t("panel")}</a>` : ""}
+      <button type="button" class="btn btn-plain" data-action="logout">${icon("logout")}${t("authLogout")}</button></div>
+      </div></section>`;
+  }
 
   function t(key, values = {}) {
     const template = lang === "ru" ? WikiTextRu[key] : WikiText[key][lang === "es" ? 0 : 1];
@@ -45867,6 +46200,7 @@ const WikiImageSources = {
   }
 
   function saveRecord(id, value, expected) {
+    if (!isAdministrator()) return "authAdminRequired";
     try {
       const key = articlePrefix + id;
       if (localStorage.getItem(key) !== expected) return "conflict";
@@ -45961,9 +46295,18 @@ const WikiImageSources = {
     }).join("");
     const adminLink = document.getElementById("admin-link");
     adminLink.classList.toggle("active", adminMode);
-    if (route.page === "admin") adminLink.setAttribute("aria-current", "page");
+    const accountLabel = authUser && !adminMode ? "authMyAccount" : "admin";
+    adminLink.href = authUser && !adminMode ? "#/cuenta" : "#/admin";
+    if (authUser) adminLink.removeAttribute("aria-haspopup");
+    else adminLink.setAttribute("aria-haspopup", "dialog");
+    if ((adminMode && route.page === "admin") || (authUser && !adminMode && route.page === "cuenta")) adminLink.setAttribute("aria-current", "page");
     else adminLink.removeAttribute("aria-current");
-    adminLink.innerHTML = icon("admin") + "<span>" + escape(t("admin")) + "</span>";
+    adminLink.innerHTML = icon(adminMode || !authUser ? "admin" : "user") + `<span class="header-account"><span>${t(accountLabel)}</span>
+      ${authUser ? `<small>${escape(authUser.username)} · ${t(adminMode ? "authAdministrator" : "authUser")}</small>` : ""}</span>`;
+    const logout = document.getElementById("logout-button");
+    logout.hidden = !authUser;
+    logout.setAttribute("aria-label", t("authLogout"));
+    logout.innerHTML = icon("logout") + "<span>" + t("authLogout") + "</span>";
     showNotice();
   }
 
@@ -45974,7 +46317,7 @@ const WikiImageSources = {
 
   function showNotice() {
     document.getElementById("notice").innerHTML = notice
-      ? messageBox(notice.key, !!notice.error, { title: notice.article?.[lang]?.title || "" }) : "";
+      ? messageBox(notice.key, !!notice.error, { title: notice.article?.[lang]?.title || "", ...notice.values }) : "";
   }
 
   function searchForm(value) {
@@ -46685,7 +47028,7 @@ const WikiImageSources = {
     const rows = [...articles.values()].sort((a, b) => a[lang].title.localeCompare(b[lang].title, locale()));
     return `<section class="page"><div class="admin-heading"><div><h1 id="page-title" tabindex="-1">${t("panel")}</h1>
       <p class="lead">${t("adminHint")}</p></div><div class="inline-actions">
-      <a class="btn btn-plain" href="#/" data-action="exit-admin">${icon("user")}${t("exitAdmin")}</a>
+      <a class="btn btn-plain" href="#/">${icon("user")}${t("toHome")}</a>
       <a class="btn btn-primary" href="#/nuevo">${icon("plus")}${t("create")}</a></div></div>
       <h2 class="admin-index" id="admin-index">${countText(rows.length)}</h2>
       ${rows.length ? `<div class="admin-list"><table class="admin-table" aria-labelledby="admin-index">
@@ -46707,6 +47050,7 @@ const WikiImageSources = {
   }
 
   function initEditor() {
+    if (!isAdministrator()) return false;
     if (editor) return true;
     const existing = route.page === "editar" ? articles.get(route.id) : null;
     if (route.page === "editar" && !existing) return false;
@@ -46795,6 +47139,7 @@ const WikiImageSources = {
   }
 
   function saveArticle() {
+    if (!isAdministrator() || !editor) return;
     captureEditor();
     editor.tried = true;
     editor.error = "";
@@ -46870,9 +47215,10 @@ const WikiImageSources = {
   let restoreCardFocus = true;
 
   function render() {
-    if (["admin", "editar", "nuevo"].includes(route.page)) adminMode = true;
+    adminMode = isAdministrator();
     shell();
-    switch (route.page) {
+    if (protectedRoute() && !adminMode) main.innerHTML = authRequiredPage();
+    else switch (route.page) {
       case "": main.innerHTML = homePage(); break;
       case "catalogo": main.innerHTML = catalogPage(); break;
       case "estadisticas": main.innerHTML = statsPage(); break;
@@ -46884,6 +47230,7 @@ const WikiImageSources = {
       case "skin": main.innerHTML = skinPage(WikiCatalog.skins.find(item => item.id === route.id)); break;
       case "articulo": main.innerHTML = articlePage(articles.get(route.id)); break;
       case "admin": main.innerHTML = adminPage(); break;
+      case "cuenta": main.innerHTML = accountPage(); break;
       case "nuevo":
       case "editar":
         main.innerHTML = editorPage(); updateValidation(); break;
@@ -46919,6 +47266,7 @@ const WikiImageSources = {
   function applyRoute(hash) {
     const previous = route;
     if (dialog.open) closeDialog(false);
+    if (authDialog.open) closeAuthDialog();
     editor = null;
     activeHash = hash;
     route = readRoute(hash);
@@ -46996,6 +47344,11 @@ const WikiImageSources = {
 
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("#admin-link") && !authUser) {
+      event.preventDefault();
+      openAuthDialog("login");
+      return;
+    }
     const sortButton = event.target.closest("[data-sort]");
     if (sortButton) {
       const key = sortButton.dataset.sort;
@@ -47006,7 +47359,22 @@ const WikiImageSources = {
     const action = event.target.closest("[data-action]");
     if (action) {
       switch (action.dataset.action) {
-        case "exit-admin": adminMode = false; break;
+        case "logout": event.preventDefault(); requestLogout(); return;
+        case "auth-open": openAuthDialog("login", activeHash); return;
+        case "auth-signup": openAuthDialog("register", activeHash); return;
+        case "auth-cancel": closeAuthDialog(); return;
+        case "auth-switch":
+          if (!authForm || authForm.busy) return;
+          captureAuthForm();
+          authForm.mode = authForm.mode === "login" ? "register" : "login";
+          authForm.password = "";
+          authForm.confirm = "";
+          authForm.errors = {};
+          authForm.message = "";
+          authForm.showPassword = false;
+          drawAuthDialog();
+          document.getElementById("auth-username").focus();
+          return;
         case "delete": askDelete(action.dataset.id); return;
         case "dialog-cancel": closeDialog(false); return;
         case "dialog-confirm": closeDialog(true); return;
@@ -47026,15 +47394,52 @@ const WikiImageSources = {
   });
 
   dialog.addEventListener("cancel", event => { event.preventDefault(); closeDialog(false); });
+  authDialog.addEventListener("cancel", event => { event.preventDefault(); closeAuthDialog(); });
+  authDialog.addEventListener("submit", event => {
+    if (event.target.id !== "auth-form") return;
+    event.preventDefault();
+    void submitAuthForm();
+  });
+  authDialog.addEventListener("input", event => {
+    if (!authForm || !event.target.matches("input")) return;
+    captureAuthForm();
+    if (authForm.errors[event.target.name]) {
+      delete authForm.errors[event.target.name];
+      updateAuthValidation();
+    }
+    if (authForm.message) {
+      authForm.message = "";
+      updateAuthValidation();
+    }
+  });
+  authDialog.addEventListener("change", event => {
+    if (event.target.id === "auth-language") {
+      language.value = event.target.value;
+      language.dispatchEvent(new Event("change"));
+      return;
+    }
+    if (event.target.id !== "auth-show-password") return;
+    captureAuthForm();
+    for (const id of ["auth-password", "auth-confirm"]) {
+      const input = document.getElementById(id);
+      if (input) input.type = authForm.showPassword ? "text" : "password";
+    }
+  });
 
   language.addEventListener("change", () => {
+    const authFocus = authDialog.open ? document.activeElement?.id : "";
     captureEditor();
+    captureAuthForm();
     const oldY = window.scrollY;
     const anchor = [...main.querySelectorAll(".prose-section h2")].filter(h => h.getBoundingClientRect().top <= 100).pop();
     const offset = anchor?.getBoundingClientRect().top;
     lang = ["en", "ru"].includes(language.value) ? language.value : "es";
     try { localStorage.setItem(languageKey, lang); } catch { /* El idioma sigue activo en esta sesión. */ }
     render();
+    if (authDialog.open) {
+      drawAuthDialog();
+      document.getElementById(authFocus)?.focus({ preventScroll: true });
+    }
     const translated = anchor && document.getElementById(anchor.id);
     if (translated) window.scrollBy(0, translated.getBoundingClientRect().top - offset);
     else window.scrollTo(0, oldY);
@@ -47042,6 +47447,12 @@ const WikiImageSources = {
   });
 
   window.addEventListener("storage", event => {
+    if (event.key === accountsKey || event.key === null) {
+      authUser = readSession();
+      adminMode = isAdministrator();
+      if (!adminMode) editor = null;
+      if (!authDialog.open && !dialog.open) render();
+    }
     if (event.key !== null && !event.key.startsWith(articlePrefix)) return;
     captureEditor();
     loadArticles();
@@ -47064,4 +47475,5 @@ const WikiImageSources = {
   void refreshImagesFromApi();
   if (route.page === "articulo" && route.params.has("parte")) focusDestination();
 })();
+
 
