@@ -42969,8 +42969,10 @@ const WikiTextRu = {
   "objectType": "Тип предмета",
   "tournament": "Турнир",
   "team": "Команда",
-  "player": "Игрок"
-};;;;
+  "player": "Игрок",
+  "lootListLabel": "Tabla de botín",
+  "modelPlayer": "Modelo de jugador"
+};;;;;
 Object.assign(WikiText, {
   footer: ["Proyecto académico independiente · Imágenes del juego © Valve y autores de los mapas.", "Independent academic project · Game images © Valve and map creators."],
   statsTitle: ["Estadísticas de las armas", "Weapon statistics"],
@@ -43122,6 +43124,8 @@ Object.assign(WikiText, {
   tournament: ["Torneo","Tournament","Турнир"],
   team: ["Equipo","Team","Команда"],
   player: ["Jugador","Player","Игрок"]
+  lootListLabel: ["Tabla de botín", "Loot table", "Таблица добычи"],
+  modelPlayer: ["Modelo de jugador", "Player model", "Модель персонажа"],
 });
 
 Object.assign(WikiText, { lowerLevel: ["Nivel inferior", "Lower level"], room: ["Sala", "Room"], level: ["Nivel", "Level"] });
@@ -46095,7 +46099,7 @@ const WikiImageSources = {
       const name = typeof ref === "string" ? ref : apiName(ref);
       const id = typeof ref === "object" && ref ? ref.id : "";
       const crates = apiCatalogs.get("crates") || [];
-      const found = crates.find(item => (id && item.id === id) || item.name === name || item.market_hash_name === name);
+      const found = crates.find(item => (id && item.id === id) || item.id === name || item.name === name || item.market_hash_name === name);
       const url = found ? href("contenedores/" + encodeURIComponent(found.id)) : href("contenedores", { q: name });
       return '<a class="chip" href="' + escape(url) + '">' + escape(name) + '</a>';
     });
@@ -46159,7 +46163,7 @@ const WikiImageSources = {
     const normal = apiContents(crate, "contains"), rare = apiContents(crate, "contains_rare");
     const facts = [[t("objectType"), crate.type], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
       [t("firstSaleDate"), crate.first_sale_date ? date(crate.first_sale_date.length === 10 ? crate.first_sale_date + "T12:00:00Z" : crate.first_sale_date) : ""],
-      [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelVersion"), crate.model_player]];
+      [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelPlayer"), crate.model_player], [t("lootListLabel"), typeof crate.loot_list === "string" ? crate.loot_list : crate.loot_list?.name || crate.loot_list?.id || ""]];
     const picture = apiImage(crate);
     const content = (heading, items) => items.length ? '<section class="section"><h2>' + escape(heading) + ' <span class="api-count">(' + number(items.length) + ')</span></h2><div class="api-grid">' +
       items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiName(item)) + '">' +
