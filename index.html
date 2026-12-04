@@ -32,6 +32,7 @@
     <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5m-6-5h11"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
@@ -59,6 +60,7 @@
           <svg class="icon chevron" aria-hidden="true"><use href="#i-chev"></use></svg>
         </div>
         <a id="admin-link" class="btn btn-plain header-admin" href="#/admin"></a>
+        <button id="logout-button" class="btn btn-plain header-logout" type="button" data-action="logout" hidden></button>
       </div>
     </div>
   </header>
@@ -75,5 +77,9 @@
   <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <div class="dialog-body" id="dialog-body"></div>
   </dialog>
+  <dialog id="auth-dialog" aria-labelledby="auth-title" aria-describedby="auth-description">
+    <div class="dialog-body" id="auth-dialog-body"></div>
+  </dialog>
 </body>
 </html>
+
