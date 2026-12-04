@@ -46295,14 +46295,16 @@ Object.assign(WikiTextRu, {
     }).join("");
     const adminLink = document.getElementById("admin-link");
     adminLink.classList.toggle("active", adminMode);
-    const accountLabel = authUser && !adminMode ? "authMyAccount" : "admin";
+    const accountLabel = authUser ? (adminMode ? "admin" : "authMyAccount") : "authLogin";
     adminLink.href = authUser && !adminMode ? "#/cuenta" : "#/admin";
     if (authUser) adminLink.removeAttribute("aria-haspopup");
     else adminLink.setAttribute("aria-haspopup", "dialog");
     if ((adminMode && route.page === "admin") || (authUser && !adminMode && route.page === "cuenta")) adminLink.setAttribute("aria-current", "page");
     else adminLink.removeAttribute("aria-current");
-    adminLink.innerHTML = icon(adminMode || !authUser ? "admin" : "user") + `<span class="header-account"><span>${t(accountLabel)}</span>
-      ${authUser ? `<small>${escape(authUser.username)} · ${t(adminMode ? "authAdministrator" : "authUser")}</small>` : ""}</span>`;
+    const accountDescription = t(accountLabel) + (authUser ? " · " + authUser.username : "");
+    adminLink.setAttribute("aria-label", accountDescription);
+    adminLink.title = accountDescription;
+    adminLink.innerHTML = icon("user");
     const logout = document.getElementById("logout-button");
     logout.hidden = !authUser;
     logout.setAttribute("aria-label", t("authLogout"));
