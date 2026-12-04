@@ -45862,6 +45862,637 @@ Object.assign(WikiTextRu, {
   uploadRadars: "Добавить изображения радара", uploadedImageCredit: "Изображение добавлено в эту копию вики."
 });
 
+
+/* Colecciones de pases: Armería y operaciones. */
+Object.assign(WikiText, {
+  "typePassCollection": [
+    "Colecciones del pase de batalla",
+    "Battle pass collections"
+  ],
+  "passCollectionType": [
+    "Colección del pase de batalla",
+    "Battle pass collection"
+  ],
+  "passProgramLabel": [
+    "Pase de origen",
+    "Originating pass"
+  ],
+  "passCollectionContents": [
+    "Skins de la colección",
+    "Collection skins"
+  ],
+  "passCollectionName": [
+    "Nombre de la colección",
+    "Collection name"
+  ],
+  "passCollectionSummary": [
+    "Colección de skins vinculada a {program}. Incluye contenido actual e histórico de los pases; su disponibilidad puede cambiar.",
+    "Skin collection associated with {program}. Includes current and historical pass content; availability may change."
+  ],
+  "passCollectionHelp": [
+    "Estas skins proceden de colecciones de Armería o de pases de operaciones. No todas siguen disponibles para canjear en el juego.",
+    "These skins belong to Armory or operation pass collections. Some collections are no longer available to redeem in-game."
+  ]
+});
+Object.assign(WikiTextRu, {
+  "typePassCollection": "Коллекции боевого пропуска",
+  "passCollectionType": "Коллекция боевого пропуска",
+  "passProgramLabel": "Исходный пропуск",
+  "passCollectionContents": "Скины коллекции",
+  "passCollectionName": "Название коллекции",
+  "passCollectionSummary": "Коллекция скинов из {program}. Здесь есть актуальные и исторические награды пропусков; доступность может меняться.",
+  "passCollectionHelp": "Эти скины относятся к коллекциям Арсенала и пропусков операций. Некоторые коллекции больше недоступны для получения в игре."
+});
+const WikiPassCollections = [
+  {
+    "id": "collection-set-graphic-design",
+    "name": "The Graphic Design Collection",
+    "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/set_icons/set_graphic_design.svg",
+    "release_date": "2024-10-02",
+    "program": "armory",
+    "skinIds": [
+      "skin-4b8b1ad9100f",
+      "skin-41e01b452fce",
+      "skin-a3b45201bc37",
+      "skin-59233f3c3dcf",
+      "skin-fb94d237b512",
+      "skin-91f502dd8899",
+      "skin-643580f5e594",
+      "skin-67dfc7fef62f",
+      "skin-9527d46c449f",
+      "skin-36f03d5a542f",
+      "skin-d2082b23439a",
+      "skin-efc5c4835241",
+      "skin-b5bc3553f7e1",
+      "skin-544a3d0462c1",
+      "skin-150eda31902a",
+      "skin-1c7cbe2db8f1"
+    ]
+  },
+  {
+    "id": "collection-set-overpass-2024",
+    "name": "The Overpass 2024 Collection",
+    "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/set_icons/set_overpass_2024.svg",
+    "release_date": "2024-10-02",
+    "program": "armory",
+    "skinIds": [
+      "skin-aec4b9b50be0",
+      "skin-d26b2336552f",
+      "skin-d26c8acd0505",
+      "skin-85f1f4db456f",
+      "skin-708b065ba04a",
+      "skin-c5f7f8d41bc2",
+      "skin-0df7ea666c3d",
+      "skin-4d819a5e4be2",
+      "skin-791e6727b6a9",
+      "skin-45d74b83b2a0",
+      "skin-6e1eac6f1a57",
+      "skin-0ac8d26ea3c5",
+      "skin-0e56be318449",
+      "skin-97b0720f09ea",
+      "skin-91147006443a",
+      "skin-16430ed7568b"
+    ]
+  },
+  {
+    "id": "collection-set-realism-camo",
+    "name": "The Sport & Field Collection",
+    "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/set_icons/set_realism_camo.svg",
+    "release_date": "2024-10-02",
+    "program": "armory",
+    "skinIds": [
+      "skin-4f4344a4a0d4",
+      "skin-f4f7b9b303a2",
+      "skin-feb04bb1e0da",
+      "skin-81d44fd69bbd",
+      "skin-578fd8494dd0",
+      "skin-3c001e4d2e36",
+      "skin-6aaf237dc6ae",
+      "skin-c97106696572",
+      "skin-ad8878d8dfca",
+      "skin-7d2a2ccef9f1",
+      "skin-277f6e42830d",
+      "skin-209298d0eb05",
+      "skin-8ea306517618",
+      "skin-12720387d19a",
+      "skin-6e6550613810",
+      "skin-81eee26a1c31"
+    ]
+  },
+  {
+    "id": "collection-set-train-2025",
+    "name": "The Train 2025 Collection",
+    "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/set_icons/set_train_2025.svg",
+    "release_date": "2025-03-31",
+    "program": "armory",
+    "skinIds": [
+      "skin-bf9a7895026e",
+      "skin-324ec12298a8",
+      "skin-0c162dc3dadb",
+      "skin-994bf96d44d4",
+      "skin-6305d7d593bd",
+      "skin-1a861a1ce86e",
+      "skin-d5765bdffe44",
+      "skin-96a9aaa2cbe5",
+      "skin-7976ca00d006",
+      "skin-a57c016a2f7d",
+      "skin-20f06d331186",
+      "skin-9fc289ff7b61",
+      "skin-9446ef74272b",
+      "skin-e7d48237eb0f",
+      "skin-9836cfa060f6",
+      "skin-42c6a7e245d3"
+    ]
+  },
+  {
+    "id": "collection-set-arabesque",
+    "name": "The Arabesque Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_arabesque.3d2ee80f107ddabe862843e7b8097b1fdc98a917.png",
+    "release_date": "2026-07-08",
+    "program": "armory",
+    "skinIds": [
+      "skin-597120dcc9dc",
+      "skin-ba6bf5572bb9",
+      "skin-4ab74eebe0c0",
+      "skin-c624b6694da0",
+      "skin-4390d95df013",
+      "skin-5fdbc79e9391",
+      "skin-4f033a7badb4",
+      "skin-a7894cfa1ec1",
+      "skin-d23df8a148c2",
+      "skin-814d19013b18",
+      "skin-8c086e8406f0",
+      "skin-17a447e64559",
+      "skin-9f80f7a57fce",
+      "skin-febc497c7cf2",
+      "skin-ba6fb75e8368",
+      "skin-6e5532fe3b91",
+      "skin-651edfe9a99a"
+    ]
+  },
+  {
+    "id": "collection-set-spy-tech",
+    "name": "The Spy Tech Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_spy_tech.441f3fa962400c425c38ece97953d4322afe1706.png",
+    "release_date": "2026-07-08",
+    "program": "armory",
+    "skinIds": [
+      "skin-ffce7ece69a0",
+      "skin-cae293d76ade",
+      "skin-9cfeaf972aa7",
+      "skin-57bff25c9e87",
+      "skin-6a9f594a5d3c",
+      "skin-3e29c2ccb9d9",
+      "skin-68f3c97df6fb",
+      "skin-898c79236bd1",
+      "skin-d79f18bbf38c",
+      "skin-9a04113a9d7b",
+      "skin-0b4117bef059",
+      "skin-a559f10a1997",
+      "skin-fb4c997d4376",
+      "skin-ef8a4654c567",
+      "skin-1372e31792c1",
+      "skin-6370d1af59f7",
+      "skin-59c755307d22"
+    ]
+  },
+  {
+    "id": "collection-set-xpshop-wpn-01",
+    "name": "Limited Edition Item",
+    "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/set_icons/set_xpshop_wpn_01.svg",
+    "release_date": null,
+    "program": "armory",
+    "skinIds": [
+      "skin-ddb5a78135bd",
+      "skin-a5b8f726cf2c",
+      "skin-fc8f37597f72",
+      "skin-9197715f9f3f"
+    ]
+  },
+  {
+    "id": "collection-set-cobblestone",
+    "name": "The Cobblestone Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_cobblestone.7f470f4ad76920182d29cafc4a7fcbbb5de0e3ec.png",
+    "release_date": "2014-11-12",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-85ab23cdb7f5",
+      "skin-ed03b471eb9e",
+      "skin-ef6a97d9de03",
+      "skin-747c96cb8106",
+      "skin-f4c898d70fd2",
+      "skin-175c48cc6d6b",
+      "skin-5b9f03255b9d",
+      "skin-fffd8c3e6f34",
+      "skin-94f35854b787",
+      "skin-994f496c1e81",
+      "skin-bb430e7deeba",
+      "skin-eb5c3a076134",
+      "skin-dcb95b6f2246",
+      "skin-7678cc4af1fb",
+      "skin-4f8d99d09ded"
+    ]
+  },
+  {
+    "id": "collection-set-cache",
+    "name": "The Cache Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_cache.1bdc24f9fbd7532a2eb3e26d6ac33e52fc4a0efc.png",
+    "release_date": "2015-05-28",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-41ff22a15914",
+      "skin-33383206120a",
+      "skin-93c8fbff4fb5",
+      "skin-43f438fc1f11",
+      "skin-0804d7a596cd",
+      "skin-88a540df0ba6",
+      "skin-c35e4824fa14",
+      "skin-f93016c04c3b",
+      "skin-46ba27249a98",
+      "skin-9f0f8f333aaa",
+      "skin-e7703810e2d0",
+      "skin-91ecab26594d",
+      "skin-81dd750d8bc9"
+    ]
+  },
+  {
+    "id": "collection-set-overpass",
+    "name": "The Overpass Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_overpass.3b85a46ee2d4424367831a3f5994bf59f19f08bd.png",
+    "release_date": "2014-11-12",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-524093d4fd9e",
+      "skin-ca46865ea5de",
+      "skin-65e7edddd8b7",
+      "skin-358cc1547e49",
+      "skin-ea40d0b778e0",
+      "skin-4883733d994a",
+      "skin-c97d7ecf1434",
+      "skin-7da83ba004c9",
+      "skin-4f77cef2d122",
+      "skin-3a57219a9579",
+      "skin-993020f09ddf",
+      "skin-11ddb95a9bd7",
+      "skin-665b5d16532c",
+      "skin-d7d145b204a5",
+      "skin-5e983b2fc436"
+    ]
+  },
+  {
+    "id": "collection-set-gods-and-monsters",
+    "name": "The Gods and Monsters Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_gods_and_monsters.c66f30b18e90e05e6a727c5cda23912ffe49ffaf.png",
+    "release_date": "2015-05-28",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-172ec6f4e94b",
+      "skin-bcf0f362fd01",
+      "skin-21943029cea7",
+      "skin-5e46ad75cd2f",
+      "skin-4c5471d1c87c",
+      "skin-5b448c150b37",
+      "skin-be9ae71d9e43",
+      "skin-7dfb8d58c579",
+      "skin-db0becc8452a",
+      "skin-df8f2056f525",
+      "skin-89ea65b63946",
+      "skin-68c8a5bf2c2a",
+      "skin-ad324799f97c",
+      "skin-8af685c49feb"
+    ]
+  },
+  {
+    "id": "collection-set-chopshop",
+    "name": "The Chop Shop Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_chopshop.b6ed206d7164f48594212559a70312123a12f9b5.png",
+    "release_date": "2015-05-28",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-51c3ca06a247",
+      "skin-0e1e6b491759",
+      "skin-ee71937714b6",
+      "skin-5e738163a3b5",
+      "skin-07884f77d452",
+      "skin-ee7b966c7ea7",
+      "skin-78d3855fd66e",
+      "skin-ee40f2adf026",
+      "skin-2be72384c68f",
+      "skin-7eec94171de3",
+      "skin-b40e5d3bf2ff",
+      "skin-5f1ca8e9f44f",
+      "skin-4a300bc642bc",
+      "skin-195edfb272ee",
+      "skin-0926fb5dddc9",
+      "skin-7562e4bd91c7"
+    ]
+  },
+  {
+    "id": "collection-set-kimono",
+    "name": "The Rising Sun Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_kimono.eec9d131eed8efec7910f137cf0cadb710e576c8.png",
+    "release_date": "2015-05-28",
+    "program": "bloodhound",
+    "skinIds": [
+      "skin-768cf60065ba",
+      "skin-a6b38e973280",
+      "skin-83ecd0dc05ee",
+      "skin-8b4266a941a2",
+      "skin-571b0073d590",
+      "skin-c1e0896c334b",
+      "skin-369bc4160c35",
+      "skin-6dc36be1c90e",
+      "skin-74686c262656",
+      "skin-c097b349041f",
+      "skin-bbc154da8876",
+      "skin-aaeb9db13c75",
+      "skin-dff5f10fed23",
+      "skin-695797b5acd6",
+      "skin-cde9a27f0dd5",
+      "skin-6f4ba747e1a4"
+    ]
+  },
+  {
+    "id": "collection-set-stmarc",
+    "name": "The St. Marc Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_stmarc.00c570e3e140452c95e68bfa4868c9ce1c5dc1c4.png",
+    "release_date": "2019-11-19",
+    "program": "shattered",
+    "skinIds": [
+      "skin-985b9e77b38c",
+      "skin-adc9de003296",
+      "skin-d1fdc1f566f3",
+      "skin-cec820187789",
+      "skin-7c123868ae50",
+      "skin-b0cfd706f37d",
+      "skin-2da1ee3a50e4",
+      "skin-846a8107f0ed",
+      "skin-f7f3908427ad",
+      "skin-5a552bf64f59",
+      "skin-4644eea45e85",
+      "skin-99182adaafd6",
+      "skin-5b9bb3d791e6",
+      "skin-7684f58afc31",
+      "skin-f78ee5dc6e7e",
+      "skin-05b6726350df",
+      "skin-b85595a826a7",
+      "skin-921a5a81c48a"
+    ]
+  },
+  {
+    "id": "collection-set-canals",
+    "name": "The Canals Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_canals.56ae4549ece13ec63d017e7fa24dc0283572670f.png",
+    "release_date": "2019-11-19",
+    "program": "shattered",
+    "skinIds": [
+      "skin-0ddb388d79ff",
+      "skin-1330cf5c16fb",
+      "skin-25aa38f069d3",
+      "skin-e907b9590c86",
+      "skin-acb49d115a3c",
+      "skin-bce540e2b4f3",
+      "skin-61876cf2790d",
+      "skin-7ee19dac7dab",
+      "skin-08dc4d50ca84",
+      "skin-5eb6229ab854",
+      "skin-148a2a524ba9",
+      "skin-077ca0be4b1f",
+      "skin-13d1c82e4d8d",
+      "skin-895e721a640e",
+      "skin-ed43fbef2a5f",
+      "skin-ee24d57e2f5d",
+      "skin-3146353a788f",
+      "skin-549330dac6c0"
+    ]
+  },
+  {
+    "id": "collection-set-norse",
+    "name": "The Norse Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_norse.d91172d71b95efb4e334d194cf6b0a5ab9621e8c.png",
+    "release_date": "2019-11-19",
+    "program": "shattered",
+    "skinIds": [
+      "skin-65a22d035a31",
+      "skin-233856ab2e43",
+      "skin-8ea40600a277",
+      "skin-65ff7f979388",
+      "skin-c89faba1f03b",
+      "skin-da38a63696ab",
+      "skin-c164eb99de39",
+      "skin-a52d5df8a85b",
+      "skin-b7fcc2dc0ddc",
+      "skin-80d93cecc826",
+      "skin-f489d119026b",
+      "skin-1322679348a3",
+      "skin-4c2dd0cc0324",
+      "skin-24b4ae2fefde",
+      "skin-3efd2f4af3ac",
+      "skin-791ee8bfc7fa",
+      "skin-fe643065d84b",
+      "skin-2b99573c887b"
+    ]
+  },
+  {
+    "id": "collection-set-op10-ct",
+    "name": "The Control Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_op10_ct.aaf2dd57a339a610de6f4514a76eb1e846647cc0.png",
+    "release_date": "2020-12-03",
+    "program": "broken",
+    "skinIds": [
+      "skin-0b88a07fadd8",
+      "skin-06a633fd8293",
+      "skin-5eda44447880",
+      "skin-955770cf5844",
+      "skin-883ea18cffea",
+      "skin-953912490f9b",
+      "skin-eb4eeaac0039",
+      "skin-9a6d2fd4886e",
+      "skin-c58461846f85",
+      "skin-bb64064419aa",
+      "skin-1bd56f994f59",
+      "skin-6e56f8710eff",
+      "skin-433c273a49c2",
+      "skin-d73f5bc23efd",
+      "skin-72c4240d9c33",
+      "skin-cbc1eac9444c",
+      "skin-fa4306cae873",
+      "skin-144ddd95becd",
+      "skin-8fbcba8495ae"
+    ]
+  },
+  {
+    "id": "collection-set-op10-t",
+    "name": "The Havoc Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_op10_t.18b6dd49906d15a5f44f1477ca6139c7ab491197.png",
+    "release_date": "2020-12-03",
+    "program": "broken",
+    "skinIds": [
+      "skin-9fa2b66165fd",
+      "skin-0963c34fee78",
+      "skin-cbf2a44a9320",
+      "skin-62468d9ff61f",
+      "skin-927dacf99b7b",
+      "skin-e62ed52e566d",
+      "skin-460eb201131c",
+      "skin-53e224af9282",
+      "skin-47702d0bd406",
+      "skin-e63e9d7401f5",
+      "skin-3190df4f462d",
+      "skin-2c61427e2101",
+      "skin-62bb5a38a96d",
+      "skin-10a21c802ec1",
+      "skin-4be502157e9f",
+      "skin-028e0476ad38",
+      "skin-584e1dbd3391",
+      "skin-97cabeaedccd",
+      "skin-354b68a4149b"
+    ]
+  },
+  {
+    "id": "collection-set-op10-ancient",
+    "name": "The Ancient Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_op10_ancient.e90a2018381216be882d96c9e6c314d99f5097fa.png",
+    "release_date": "2020-12-03",
+    "program": "broken",
+    "skinIds": [
+      "skin-1350d58db761",
+      "skin-a1cba4e82b7b",
+      "skin-119597cef326",
+      "skin-18c09d09603b",
+      "skin-2367a9c28a7f",
+      "skin-47cc7c043d3d",
+      "skin-bb21a91fe207",
+      "skin-c9fe23913c83",
+      "skin-c34dd8de2279",
+      "skin-41f176a064d2",
+      "skin-07b30f648b35",
+      "skin-4f5a5aa33496",
+      "skin-2d48a6eb741e",
+      "skin-e95b5ddb7a37",
+      "skin-b21f4fbf965a",
+      "skin-c682eedb501e",
+      "skin-1dd39fb89c94",
+      "skin-2faa35fd1c44",
+      "skin-f448735cd1c2"
+    ]
+  },
+  {
+    "id": "collection-set-dust-2-2021",
+    "name": "The 2021 Dust 2 Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_dust_2_2021.318944ebb9e3dae51cd87d38b5d3584a2fa9425f.png",
+    "release_date": "2021-09-22",
+    "program": "riptide",
+    "skinIds": [
+      "skin-60c7eb4fb624",
+      "skin-d44eab1a62a7",
+      "skin-8ed983542769",
+      "skin-a063f92abc42",
+      "skin-8a48b06ac368",
+      "skin-54693187ad0f",
+      "skin-348f142a19ac",
+      "skin-64f26cedec6c",
+      "skin-9397611af549",
+      "skin-8d6ad2c220f9",
+      "skin-38eda175bd2a",
+      "skin-844716d091ce",
+      "skin-dc1a0332945f",
+      "skin-c14e09c62ca0",
+      "skin-294fc9bca944",
+      "skin-af29d4349bcd",
+      "skin-f0ba928c4c15",
+      "skin-8610195a9f7f",
+      "skin-58267df1cb9f"
+    ]
+  },
+  {
+    "id": "collection-set-mirage-2021",
+    "name": "The 2021 Mirage Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_mirage_2021.f1c9b5169b9fb9d6e0933baba0514dd34d6c9e19.png",
+    "release_date": "2021-09-22",
+    "program": "riptide",
+    "skinIds": [
+      "skin-68baaaf8fc40",
+      "skin-9ee3bd1dc597",
+      "skin-3033f9235a6c",
+      "skin-62d86c75d355",
+      "skin-2471c784d52a",
+      "skin-9ae29431fe9d",
+      "skin-05b6323df391",
+      "skin-6dbbf1e46f10",
+      "skin-f3a4c195cc1e",
+      "skin-08730cd85d09",
+      "skin-f9bef4ddaca3",
+      "skin-a67615da8679",
+      "skin-7f4d0f478610",
+      "skin-bd7cf4e7165b",
+      "skin-838f75720b22",
+      "skin-a848a7d8862e",
+      "skin-169fc42e8d8a",
+      "skin-4d9b6a2f7a10",
+      "skin-6c02d562ff70"
+    ]
+  },
+  {
+    "id": "collection-set-train-2021",
+    "name": "The 2021 Train Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_train_2021.a000b6d4ae1978aeced8ec31aa8ef5a0014dae29.png",
+    "release_date": "2021-09-22",
+    "program": "riptide",
+    "skinIds": [
+      "skin-be36aa1159cb",
+      "skin-d89f3dc16ecd",
+      "skin-4214342c6e7b",
+      "skin-dfbb0ed38678",
+      "skin-5168e8b91374",
+      "skin-f74957f8857b",
+      "skin-6cccc7b762e4",
+      "skin-4984403ab0c0",
+      "skin-4775500ef0bb",
+      "skin-a1675608a64c",
+      "skin-af317ab7f2af",
+      "skin-fefcd20ccc3b",
+      "skin-072c06d710fc",
+      "skin-ff4f93793484",
+      "skin-47bca40182d8",
+      "skin-b1ff8720cf58",
+      "skin-0fc89d8cca2d",
+      "skin-2479da1a5f04",
+      "skin-45d3638f698c",
+      "skin-a841a452bb30",
+      "skin-95749d3887bc"
+    ]
+  },
+  {
+    "id": "collection-set-vertigo-2021",
+    "name": "The 2021 Vertigo Collection",
+    "image": "https://cdn.steamstatic.com/apps/730/icons/econ/set_icons/set_vertigo_2021.611413bf4d18e0c888054707dff98c612049f097.png",
+    "release_date": "2021-09-22",
+    "program": "riptide",
+    "skinIds": [
+      "skin-543aa962d655",
+      "skin-fb1c2c16ef09",
+      "skin-f0c79680cd26",
+      "skin-56ddbaec8869",
+      "skin-8ec2f49d34a9",
+      "skin-9dde6c99ee79",
+      "skin-50ccad9f2ecc",
+      "skin-a50a85fe3050",
+      "skin-95436efce4d8",
+      "skin-f4a679a04e0b",
+      "skin-560a56662f2d",
+      "skin-8ef9f19f48fd",
+      "skin-58ad413e99d2",
+      "skin-807c0ef26d8e",
+      "skin-4d690457f5c0",
+      "skin-3f9b068b6276",
+      "skin-7ee34568efd6",
+      "skin-d67bf60c0699",
+      "skin-5b5a4da33e83"
+    ]
+  }
+];
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -45909,7 +46540,7 @@ Object.assign(WikiTextRu, {
   const catalogSearchIndex = new Map();
   const skinNames = new Map(WikiCatalog.skins.map(item => [apiSlug(item.name), item]));
   const skinsById = new Map(WikiCatalog.skins.map(item => [item.id,item]));
-  const apiCategories = { crates: "contenedores", stickers: "pegatinas", keychains: "llaveros", loot: "objetos" };
+  const apiCategories = { collections: "contenedores", crates: "contenedores", stickers: "pegatinas", keychains: "llaveros", loot: "objetos" };
 
   function inventoryId(kind, value) {
     const raw = String(value);
@@ -45942,6 +46573,90 @@ Object.assign(WikiTextRu, {
     };
   }
 
+
+  const passPrograms = {
+  "armory": {
+    "es": "Pase de Armería",
+    "en": "Armory Pass",
+    "ru": "Пропуск Арсенала",
+    "url": "https://store.steampowered.com/sale/armory"
+  },
+  "bloodhound": {
+    "es": "Pase de la Operación Bloodhound",
+    "en": "Operation Bloodhound Pass",
+    "ru": "Пропуск операции «Бладхаунд»",
+    "url": "https://www.counter-strike.net/operationbloodhound"
+  },
+  "shattered": {
+    "es": "Pase de la Operación Shattered Web",
+    "en": "Operation Shattered Web Pass",
+    "ru": "Пропуск операции «Расколотая сеть»",
+    "url": "https://www.counter-strike.net/shatteredweb"
+  },
+  "broken": {
+    "es": "Pase de la Operación Broken Fang",
+    "en": "Operation Broken Fang Pass",
+    "ru": "Пропуск операции «Сломанный клык»",
+    "url": "https://www.counter-strike.net/brokenfang"
+  },
+  "riptide": {
+    "es": "Pase de la Operación Riptide",
+    "en": "Operation Riptide Pass",
+    "ru": "Пропуск операции «Хищные воды»",
+    "url": "https://www.counter-strike.net/riptide"
+  }
+};
+
+  function passProgramName(id) {
+    return passPrograms[id]?.[lang] || "";
+  }
+
+  function passCollectionTitle(name) {
+    const base = String(name || "").replace(/^The /, "").replace(/ Collection$/, "");
+    if (name === "Limited Edition Item") return lang === "es" ? "Colección de edición limitada" :
+      lang === "ru" ? "Коллекция ограниченного выпуска" : "Limited Edition Collection";
+    return lang === "es" ? "Colección " + base : lang === "ru" ? "Коллекция " + base : name;
+  }
+
+  function seedPassCollections() {
+    for (const collection of WikiPassCollections) {
+      const item = {
+        id: collection.id, name: collection.name, image: collection.image, type: "Pass Collection",
+        collection_name: collection.name, collections: [collection.name], pass_program: collection.program,
+        release_date: collection.release_date, contains_rare: [],
+        contains: collection.skinIds.map(id => ({ id, name: skinsById.get(id)?.name || id })),
+        special_notes: [{ text: passPrograms[collection.program].en, url: passPrograms[collection.program].url }]
+      };
+      const record = importedArticle(item, "collections");
+      for (const code of languages) record[code] = inLanguage(code, () => {
+        const summary = t("passCollectionSummary", { program: passProgramName(collection.program) });
+        return { title: passCollectionTitle(collection.name), summary, body: summary };
+      });
+      record.keywords += ", battle pass, pase de batalla, armería, armory, operación, operation, коллекция, " +
+        collection.name + ", " + languages.map(code => passPrograms[collection.program][code]).join(", ");
+      sourceArticles.set(record.id, record);
+    }
+  }
+
+  function passCollectionContents(container) {
+    const names = new Set((container.collections?.length ? container.collections :
+      [container.collection_name || apiName(container)]).map(value => normalize(typeof value === "string" ? value : apiName(value))));
+    const members = [...articles.values()].filter(record => record.category === "skins" && record.kind === "skin" &&
+      record.fields.collections.split(",").some(name => names.has(normalize(name))));
+    const byId = new Map(members.map(record => [record.source?.id || record.inventory?.id || record.id, record]));
+    const ordered = [], seen = new Set();
+    const include = record => {
+      if (!record || seen.has(record.id)) return;
+      seen.add(record.id);
+      const skin = skinData(record);
+      ordered.push({ id: record.source?.id || record.inventory?.id || record.id, __recordId: record.id,
+        name: skin.name, image: skin.image, rarity: rarityName(skin.rarity), type: skin.modelName });
+    };
+    for (const item of apiContents(container, "contains")) include(byId.get(apiId(item)));
+    for (const record of members) include(record);
+    return ordered;
+  }
+
   function seedContentRegistry() {
     for (const article of WikiData.articles) sourceArticles.set(article.id, { ...article });
     for (const article of WikiCatalog.articles) {
@@ -45952,10 +46667,11 @@ Object.assign(WikiTextRu, {
       const record = importedArticle(skin, "skins");
       sourceArticles.set(record.id, record);
     }
+    seedPassCollections();
   }
 
   function lootIdentity(item) {
-    const skin = skinNames.get(apiSlug(apiName(item))) || skinsById.get(apiId(item));
+    const skin = skinsById.get(apiId(item)) || skinNames.get(apiSlug(apiName(item)));
     if (skin) return { kind: "skins", id: skin.id };
     const raw = apiId(item);
     return { kind: /^sticker-/i.test(raw) ? "stickers" : /^keychain-/i.test(raw) ? "keychains" : "loot", id: raw };
@@ -45977,6 +46693,8 @@ Object.assign(WikiTextRu, {
   }
 
   function recordForLoot(item) {
+    const direct = articles.get(item.__recordId || apiId(item));
+    if (direct) return direct;
     const identity = lootIdentity(item);
     return articles.get(inventoryId(identity.kind, identity.id));
   }
@@ -46803,6 +47521,7 @@ Object.assign(WikiTextRu, {
   function apiImage(item) { return imageUrl(item?.image || item?.original?.image || ""); }
 
   function apiLocalizedType(value) {
+    if (value === "Pass Collection") return t("passCollectionType");
     const es = {"Case":"Caja","Souvenir":"Paquete souvenir","Sticker Capsule":"Cápsula de pegatinas","Autograph Capsule":"Cápsula de autógrafos","Graffiti":"Grafiti","Pins":"Insignias","Music Kit Box":"Caja de kits de música","Patch Capsule":"Cápsula de parches","Souvenir Highlight":"Destacado souvenir"};
     const ru = {"Case":"Кейс","Souvenir":"Сувенирный набор","Sticker Capsule":"Капсула с наклейками","Autograph Capsule":"Капсула с автографами","Graffiti":"Граффити","Pins":"Значки","Music Kit Box":"Коробка с музыкальными наборами","Patch Capsule":"Капсула с нашивками","Souvenir Highlight":"Сувенирный хайлайт"};
     const key = String(value || "");
@@ -47248,6 +47967,7 @@ Object.assign(WikiTextRu, {
   }
 
   function containerGroup(item) {
+    if (item?.type === "Pass Collection") return "pass";
     const value = (String(item?.type || "") + " " + apiName(item)).toLowerCase();
     if (/terminal/.test(value)) return "terminal";
     if (/capsule|sticker pack/.test(value)) return "capsule";
@@ -47259,7 +47979,7 @@ Object.assign(WikiTextRu, {
   }
 
   function apiCollectionLink(item, key) {
-    if (item.__recordId) return articleHref(item.__recordId);
+    if (item.__recordId) return articleHref(item.__recordId, route.page);
     if (key === "crates") return href("contenedores/" + encodeURIComponent(apiId(item)));
     return href("objeto/" + encodeURIComponent(apiId(item)), { tipo: key === "stickers" ? "sticker" : "keychain" });
   }
@@ -47321,7 +48041,7 @@ Object.assign(WikiTextRu, {
   }
 
   function apiListResults(key) {
-    const status = apiStatus(key);
+    const status = key === "crates" && route.params.get("group") === "pass" ? "" : apiStatus(key);
     let rows = currentApiItems(key);
     const query = normalize(route.q);
     if (key === "crates") {
@@ -47349,20 +48069,25 @@ Object.assign(WikiTextRu, {
 
   function apiCatalogPage(key, titleKey, introKey) {
     const filter = key === "crates" ? '<div class="field api-filter"><label for="container-kind">' + t("filterContainerType") + '</label><select id="container-kind" data-api-filter="group"><option value="">' + t("allContainerTypes") + '</option>' +
-      [["case","typeCase"],["capsule","typeCapsule"],["terminal","typeTerminal"],["souvenir","typeSouvenir"],["graffiti","typeGraffitiBox"],["music","typeMusicBox"],["other","typeOtherContainer"]].map(([v,k]) => '<option value="' + v + '"' + (route.params.get("group") === v ? " selected" : "") + '>' + t(k) + '</option>').join("") + '</select></div>' : '';
+      [["case","typeCase"],["pass","typePassCollection"],["capsule","typeCapsule"],["terminal","typeTerminal"],["souvenir","typeSouvenir"],["graffiti","typeGraffitiBox"],["music","typeMusicBox"],["other","typeOtherContainer"]].map(([v,k]) => '<option value="' + v + '"' + (route.params.get("group") === v ? " selected" : "") + '>' + t(k) + '</option>').join("") + '</select></div>' : '';
     return '<section class="page"><div class="page-intro"><h1 id="page-title" tabindex="-1">' + t(titleKey) + '</h1><p class="lead">' + t(introKey) + '</p></div>' +
       '<div class="catalog-tools">' + searchForm(route.q) + filter + '</div><div id="api-results">' + apiListResults(key) + '</div>' +
       '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></section>';
   }
 
   function apiContainerPage(article = null) {
-    const status = apiStatus("crates");
-    article = article || recordForSource("crates",decodeURIComponent(route.id));
+    article = article || recordForSource("crates",decodeURIComponent(route.id)) || recordForSource("collections",decodeURIComponent(route.id));
+    const isPass = article?.category === "contenedores" && article.fields.containerType === "Pass Collection";
+    const status = isPass ? "" : apiStatus("crates");
     if (!article) return status ? '<section class="page">' + status + '</section>' : missingPage();
     if (article.category !== "contenedores") return entryPage(article);
     const crate = effectiveApi(article);
-    const normal = apiContents(crate,"contains").filter(item => recordForLoot(item)), rare = apiContents(crate,"contains_rare").filter(item => recordForLoot(item));
-    const facts = [[t("objectType"), apiLocalizedType(crate.type)], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
+    const normal = isPass ? passCollectionContents(crate) : apiContents(crate,"contains").filter(item => recordForLoot(item));
+    const rare = isPass ? [] : apiContents(crate,"contains_rare").filter(item => recordForLoot(item));
+    const facts = [[t("objectType"), apiLocalizedType(crate.type)],
+      ...(isPass ? [[t("passProgramLabel"), passProgramName(crate.pass_program)],
+        [t("firstSaleDate"), crate.release_date ? date(crate.release_date + "T12:00:00Z") : ""]] : []),
+      [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
       [t("firstSaleDate"), crate.first_sale_date ? date(crate.first_sale_date.length === 10 ? crate.first_sale_date + "T12:00:00Z" : crate.first_sale_date) : ""],
       [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelPlayer"), crate.model_player], [t("lootListLabel"), typeof crate.loot_list === "string" ? crate.loot_list : crate.loot_list?.name || crate.loot_list?.id || ""]];
     const picture = apiImage(crate);
@@ -47370,12 +48095,13 @@ Object.assign(WikiTextRu, {
       items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiLocalizedName(apiName(item))) + '">' +
         '<div class="api-card-image">' + (apiImage(item) ? '<img src="' + escape(apiImage(item)) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
         '<div class="api-card-body"><span class="api-card-meta">' + escape(apiRarity(item) || apiLocalizedType(item.type) || "") + '</span><h3>' + escape(apiLocalizedName(apiName(item))) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>').join("") + '</div></section>' : '';
-    return '<article class="page api-detail"><a class="back-link" href="#/contenedores">' + t("toResults") + '</a><div class="api-detail-head">' +
+    const back = safeOrigin(route.params.get("origen")) || href("contenedores", { group: isPass ? "pass" : "" });
+    return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
       (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiLocalizedName(apiName(crate))) + '" decoding="async">' : '') +
       '<div><span class="eyebrow">' + escape(apiLocalizedType(crate.type) || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
       (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) + status +
-      content(t("crateContents"), normal) + content(t("rareContents"), rare) +
-      (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t("unknownDropRates")) + '</p>') +
+      content(t(isPass ? "passCollectionContents" : "crateContents"), normal) + content(t("rareContents"), rare) +
+      (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t(isPass ? "passCollectionHelp" : "unknownDropRates")) + '</p>') +
       apiNotes(crate.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
   }
 
@@ -47694,24 +48420,28 @@ Object.assign(WikiTextRu, {
 
   function skinContainerSection(skin) {
     const heading = escape(t("containedInLabel"));
-    if (!apiCatalogs.has("crates")) {
-      const status = apiFailures.has("crates")
-        ? '<p class="help">' + escape(t("apiError")) + '</p><button class="btn btn-plain" type="button" data-action="retry-api" data-api="crates">' + t("retryApi") + '</button>'
-        : '<p class="help">' + escape(t("loadingApi")) + '</p>';
-      return '<section class="section"><h2>' + heading + '</h2>' + status + '</section>';
-    }
+    const record = recordForSource("skins", skin.__recordId || skin.id);
     const target = apiSlug(skin.originalName || skin.name);
-    const crates = currentApiItems("crates").filter(crate =>
-      ["contains", "contains_rare"].some(key =>
-        apiContents(crate, key).some(item => apiSlug(apiName(item)) === target)
-      )
-    );
-    if (!crates.length) {
-      return '<section class="section"><h2>' + heading + '</h2><p class="help">' + escape(t("skinNoContainers")) + '</p></section>';
-    }
-    return '<section class="section"><h2>' + heading + '</h2><div class="chip-list">' +
-      crates.map(crate => '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(crate.id))) + '">' + escape(apiLocalizedName(apiName(crate))) + '</a>').join("") +
-      '</div></section>';
+    const memberNames = new Set((skin.collections || []).map(value =>
+      normalize(typeof value === "string" ? value : apiName(value))));
+    const crates = currentApiItems("crates").filter(crate => {
+      if (crate.type === "Pass Collection") return (crate.collections?.length ? crate.collections :
+        [crate.collection_name || apiName(crate)]).some(value =>
+          memberNames.has(normalize(typeof value === "string" ? value : apiName(value))));
+      return ["contains", "contains_rare"].some(key => apiContents(crate, key).some(item => {
+        const member = recordForLoot(item);
+        return record ? member?.id === record.id : apiSlug(apiName(item)) === target;
+      }));
+    });
+    const pending = !apiCatalogs.has("crates");
+    const status = !pending ? "" : apiFailures.has("crates")
+      ? '<p class="help">' + escape(t("apiError")) + '</p><button class="btn btn-plain" type="button" data-action="retry-api" data-api="crates">' + t("retryApi") + '</button>'
+      : '<p class="help">' + escape(t("loadingApi")) + '</p>';
+    return '<section class="section"><h2>' + heading + '</h2>' +
+      (crates.length ? '<div class="chip-list">' +
+        crates.map(crate => '<a class="chip" href="' + escape(apiCollectionLink(crate, "crates")) + '">' +
+          escape(apiLocalizedName(apiName(crate))) + '</a>').join("") + '</div>' :
+        !pending ? '<p class="help">' + escape(t("skinNoContainers")) + '</p>' : "") + status + '</section>';
   }
 
   function skinPage(skin, article) {
@@ -47842,7 +48572,8 @@ Object.assign(WikiTextRu, {
         text("skinPaint","paintIndex"), text("collections","collections")];
     }
     if (category === "contenedores") return [option("containerType","objectType",
-      ["Case","Sticker Capsule","Autograph Capsule","Souvenir","Graffiti","Music Kit Box","Pins","Patch Capsule","Terminal"].map(id => [id,apiLocalizedType(id)]),true)];
+      ["Case","Pass Collection","Sticker Capsule","Autograph Capsule","Souvenir","Graffiti","Music Kit Box","Pins","Patch Capsule","Terminal"].map(id => [id,apiLocalizedType(id)]),true),
+      ...(editor?.value.fields.containerType === "Pass Collection" ? [text("collections","passCollectionName",true)] : [])];
     if (["pegatinas","llaveros","objetos"].includes(category)) return [
       text("objectType","objectType"),text("objectRarity","rarityLabel"),text("effect","effectLabel"),text("family","familyLabel"),text("collections","collections")];
     return [];
@@ -48176,7 +48907,7 @@ Object.assign(WikiTextRu, {
     if (editor && event.target.closest("#editor-form")) {
       captureEditor();
       if (event.target.matches("[data-upload]")) { void uploadEditorImages(event.target); return; }
-      if (event.target.id === "category" || event.target.id === "detail-skinFormat") {
+      if (event.target.id === "category" || event.target.id === "detail-skinFormat" || event.target.id === "detail-containerType") {
         document.getElementById("category-fields").innerHTML = categoryFields();
       }
       if (editor.tried) updateValidation();
