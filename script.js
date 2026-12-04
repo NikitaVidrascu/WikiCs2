@@ -43123,7 +43123,7 @@ Object.assign(WikiText, {
   objectType: ["Tipo de objeto","Item type","Тип предмета"],
   tournament: ["Torneo","Tournament","Турнир"],
   team: ["Equipo","Team","Команда"],
-  player: ["Jugador","Player","Игрок"]
+  player: ["Jugador","Player","Игрок"],
   lootListLabel: ["Tabla de botín", "Loot table", "Таблица добычи"],
   modelPlayer: ["Modelo de jugador", "Player model", "Модель персонажа"],
 });
