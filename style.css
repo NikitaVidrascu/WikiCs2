@@ -447,3 +447,34 @@ img.failed { visibility: hidden; }
   .stats-table tbody th a { flex-direction: column; align-items: flex-start; gap: .2rem; }
   .stats-table tbody th small { margin-left: 0; }
 }
+
+/* Catálogos conectados a CSGO-API */
+.api-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap: 1rem; }
+.api-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.api-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px #1d241a12; }
+.api-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.api-card-image { display: grid; place-items: center; aspect-ratio: 1.55; overflow: hidden; background: #eef0eb; color: #70756a; font-weight: 700; }
+.api-card-image img { display: block; width: 100%; height: 100%; padding: .7rem; object-fit: contain; }
+.api-card-body { padding: .9rem 1rem 1rem; }
+.api-card-meta, .api-detail .eyebrow { display: inline-block; margin-bottom: .45rem; color: #636a5e; font-size: .8rem; font-weight: 700; letter-spacing: .025em; }
+.api-card-body h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+.api-card-body p { margin: .55rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.api-detail-head { display: grid; grid-template-columns: minmax(10rem,17rem) minmax(0,1fr); align-items: start; gap: clamp(1.25rem,3vw,2.5rem); margin: 1.5rem 0 2rem; }
+.api-detail-image { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: #eef0eb; }
+.api-detail-head h1 { margin-top: 0; }
+.api-detail-head .fact-grid { margin-top: 1.25rem; }
+.api-detail .section { margin-top: 2rem; }
+.api-detail .section h2 { display: flex; align-items: baseline; gap: .5rem; }
+.api-count { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.api-loot-card .card-link { display: inline-block; margin-top: .65rem; font-size: .85rem; font-weight: 700; }
+.api-filter { min-width: min(100%,13rem); }
+.api-notes { padding-left: 1.25rem; }
+.api-notes li + li { margin-top: .65rem; }
+.api-status { min-height: 13rem; }
+@media (max-width: 50rem) {
+  .api-detail-head { grid-template-columns: minmax(0,1fr); }
+  .api-detail-image { width: min(100%,18rem); max-height: 18rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .api-card { transition: none; }
+}
