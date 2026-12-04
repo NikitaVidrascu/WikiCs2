@@ -326,9 +326,9 @@ dialog::backdrop { background: rgba(19,24,20,.63); }
 
 /* ilustraciones.css */
 /* Imágenes originales del juego, incluidas en la descarga. */
-.visual-hero, .visual-mirage { --photo: url("assets/maps/de_mirage.webp"); }
-.visual-economy { --photo: url("assets/maps/de_cache.webp"); }
-.visual-finish { --photo: url("assets/skins/skin-e757fd7191f9.webp"); }
+.visual-hero, .visual-mirage { --photo: url("https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_png.png"); }
+.visual-economy { --photo: url("https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_png.png"); }
+.visual-finish { --photo: url("https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu4vx603vRA_Olpfu-TVJ7uK9V6xsLvSEHGaA_u13ve5WSDu2jCIrujqNjsH_InuUaQQmDJd2Fu4NshO7kIGyYeu24Affg98UxCX_iXhJ5i465bwHT-N7rXbV3WG0"); }
 
 
 /* catalogo.css */
