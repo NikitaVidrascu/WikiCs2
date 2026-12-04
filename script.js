@@ -84,11 +84,11 @@ Fuentes por imagen en fuentes.json.
 
 const WikiData = (() => {
   const categories = [
-    { id: "mapas", icon: "map", es: "Mapas", en: "Maps" },
-    { id: "armas", icon: "weapons", es: "Armas", en: "Weapons" },
-    { id: "skins", icon: "skins", es: "Skins", en: "Skins" },
-    { id: "estrategias", icon: "strategy", es: "Estrategias", en: "Strategies" },
-    { id: "conceptos", icon: "book", es: "Conceptos", en: "Concepts" }
+    { id: "mapas", icon: "map", es: "Mapas", en: "Maps", ru: "Карты" },
+    { id: "armas", icon: "weapons", es: "Armas", en: "Weapons", ru: "Оружие" },
+    { id: "skins", icon: "skins", es: "Skins", en: "Skins", ru: "Скины" },
+    { id: "estrategias", icon: "strategy", es: "Estrategias", en: "Strategies", ru: "Тактика" },
+    { id: "conceptos", icon: "book", es: "Conceptos", en: "Concepts", ru: "Термины" }
   ];
 
   function text(title, summary, sections) {
@@ -97,6 +97,50 @@ const WikiData = (() => {
     ).join("\n\n");
     return { title, summary, body };
   }
+
+  const russianArticleText = {
+    "mirage": text("Mirage","Изучите обе точки и научитесь находить мид, коннектор и маркет.",[
+["Карта вкратце","На карте Mirage в CS2 есть две точки: A и B. Центральную область игроки обычно называют «мид»; она помогает ориентироваться между точками. В тренировочном матче пройдите все три зоны, не закрывая радар."],
+["Позиции","Найдите точку A на радаре и отыщите коннектор — проход между мидом и зоной A. Затем пройдите к точке B и загляните на маркет. Повторите маршрут в обратном направлении, чтобы запомнить места с другой стороны."],
+["Командная тактика","Заранее договоритесь о названиях позиций. Если один игрок говорит «мид», а другой использует другое название, отметьте одно и то же место на радаре. Общие обозначения помогают быстрее понимать команды."]]),
+    "economia": text("Экономика команды","Решайте, когда копить, а когда закупаться, учитывая баланс товарищей.",[
+["Меню покупки","В начале раунда откройте меню покупки и посмотрите, что уже есть у товарищей. Перед тем как решить, сколько потратить, проверьте, сохранилось ли у вас снаряжение с прошлого раунда."],
+["Общая закупка","Представьте, что у вас $12500 игровых денег и вы откладываете $4500 на следующий раунд. На текущую закупку остаётся $8000. Это пример на два раунда. Цены предметов проверяйте в игровом меню покупки."],
+["Договоритесь о раунде","«Эко» — раунд, в котором команда экономит. «Фулл-бай» означает, что денег хватает на снаряжение. Решите это до покупки, чтобы игроки с небольшим балансом могли сообщить, что у них осталось. Если купили предмет случайно, проверьте, можно ли вернуть его на этапе закупки."]]),
+    "acabados": text("Варианты отделки и износ","Отличайте рисунок скина от следов износа, которые видны при осмотре.",[
+["Что такое отделка","Отделка — это рисунок на предмете из инвентаря. У двух предметов с одинаковым названием могут быть заметные различия. Сравнивайте их при похожем освещении."],
+["Состояние предмета","В карточке указано состояние внешнего вида. Например, «Прямо с завода» и «Закалённое в боях» — противоположные края шкалы износа. Поворачивайте модель при осмотре и смотрите, где проступает основной материал."],
+["Сравнение предметов","Сначала убедитесь, что совпадают модель и название отделки. Затем отдельно сравните расположение рисунка и следы износа. Так будет проще объяснить, в чём разница."]]),
+    "inferno": text("Inferno","Найдите «Банан», апартаменты и ориентиры, которые называют игроки.",[
+["Ориентирование","Узкие улицы Inferno огибают две точки. В тренировочном матче сначала найдите A и B на радаре, а затем запоминайте отдельные названия."],
+["Позиции","«Банан» — изогнутая улица, ведущая к точке B. «Апартаменты» — внутренняя зона со стороны A. Запомните по одному заметному ориентиру в каждой зоне и найдите его на радаре."]]),
+    "nuke": text("Nuke","Научитесь различать верхний и нижний уровни на радаре карты.",[
+["Два уровня","Действие на Nuke происходит на территории электростанции с пространствами на разных этажах. Точка A находится наверху, а B — внизу. Два значка рядом на радаре могут показывать игроков на разных этажах."],
+["Уточняйте высоту","Исследуйте оба уровня в тренировочном матче. Если возможна путаница, называйте этаж вместе с позицией. «На B, внизу» сообщает больше, чем указание без высоты."]]),
+    "ak-47": text("AK-47","Найдите винтовку за сторону террористов и откройте её карточку в игре.",[
+["Карточка в инвентаре","В CS2 AK-47 находится среди винтовок стороны террористов. На экране снаряжения выберите эту сторону и откройте категорию винтовок, чтобы узнать значок."],
+["В матче","В меню покупки указаны текущая цена и ваш игровой баланс. Если у вас есть разные варианты отделки этой модели, выберите нужный на экране снаряжения перед следующим матчем."]]),
+    "awp": text("AWP","Найдите её в снаряжении и проверьте стоимость в меню покупки.",[
+["В снаряжении","AWP доступна в снаряжении обеих сторон. Осмотрите модель в инвентаре и отдельно проверьте, какая отделка выбрана."],
+["Бюджет раунда","Откройте меню покупки в тренировочном матче и сравните цену с балансом на экране. Эта стоимость входит в бюджет команды на раунд."]]),
+    "m4a1-s": text("M4A1-S","Найдите винтовку за сторону спецназа и отличите модель от выбранной отделки.",[
+["За сторону спецназа","На экране снаряжения выберите сторону спецназа и откройте категорию винтовок. Название M4A1-S используется и в инвентаре, и в меню покупки."],
+["Модель и отделка","В карточке скина указаны модель и название отделки. Чтобы найти нужный вариант в инвентаре, используйте оба названия."]]),
+    "comunicacion": text("Командная связь","Используйте короткие команды и названия позиций, понятные вашей команде по радару.",[
+["Позиции","В тренировочном матче попросите товарища отметить позицию на радаре. Назовите её и проверьте, что вы говорите об одном и том же месте. Если вы играете в международной группе, добавьте английское название."],
+["Гранаты и снаряжение","В CS2 слово «утилита» часто означает гранаты, например дымовые и световые. На этапе покупки называйте конкретный предмет, чтобы товарищи поняли, какой значок вы имеете в виду."],
+["Проверьте команду","После раунда вспомните команду, которую поняли по-разному. Обсудите, что каждый имел в виду, и договоритесь о короткой формулировке на будущее."]]),
+    "patrones": text("Узоры и варианты","Сравните, как рисунок расположен на двух предметах из инвентаря.",[
+["Расположение узора","В некоторых вариантах отделки используется текстура, которая может по-разному располагаться на модели. Поэтому два предмета с одинаковой отделкой могут выглядеть по-разному."],
+["Сравнение внешнего вида","Откройте осмотр каждого предмета и поверните их под похожим углом. Найдите заметную деталь и сравните её расположение. Повторите с другой деталью, чтобы отличить узор от износа."]]),
+    "radar": text("Радар","Разберитесь в обозначениях точек, значках игроков и направлении на мини-карте CS2.",[
+["Чтение интерфейса","Радар показывает упрощённую карту. Найдите свой значок, значки товарищей и буквы точек. Сопоставьте элемент на экране с ориентиром перед вами."],
+["Настройка вида","В настройках игры можно изменить масштаб и поворот радара. Меняйте по одному параметру за раз в тренировочном матче и проходите один маршрут, чтобы заметить разницу."]]),
+    "glosario": text("Словарь игровых терминов","Узнайте, что означают «коллаут», «эко» и «дроп» в командном чате.",[
+["Коллаут","Название позиции на карте, которым пользуется команда. Например, коннектор на Mirage. Если слово непонятно, попросите товарища отметить место на радаре."],
+["Эко","Раунд, в котором команда решает потратить меньше денег, чтобы сохранить баланс на следующие раунды. Обычно об этом договариваются на этапе покупки."],
+["Дроп","В командном чате просьба о «дропе» обычно означает, что товарищ должен передать вам игровой предмет. В контексте инвентаря это слово также может означать награду."]])
+  };
 
   const articles = [
     {
@@ -244,7 +288,7 @@ const WikiData = (() => {
         ["Drop", "In team chat, asking for a drop usually means asking a teammate to pass you an in-game item. In an inventory context, the same word can also refer to a reward."]
       ])
     }
-  ].map(article => ({ cover: "", featured: false, updated: "2026-12-02T12:00:00Z", ...article }));
+  ].map(article => ({ cover: "", featured: false, updated: "2026-12-02T12:00:00Z", ...article, ru: russianArticleText[article.id] }));
 
   return { categories, articles };
 })();
@@ -42671,6 +42715,117 @@ const WikiText = {
   buySource: ["Novedades de Valve sobre el menú de compra", "Valve’s update on the buy menu"],
   interfaceChanged: ["Idioma cambiado a español.", "Language changed to English."]
 };
+const WikiTextRu = {
+  "description": "Вики Counter-Strike 2. Карты, снаряжение, скины и игровые руководства.",
+  "skip": "Перейти к содержимому",
+  "nav": "Главная навигация",
+  "home": "Главная",
+  "lang": "Язык вики",
+  "admin": "Управление",
+  "footer": "Независимый учебный проект · Иллюстрации по мотивам игры.",
+  "catalog": "Все статьи",
+  "hero": "Полевой справочник",
+  "heroSub": "Карты, снаряжение и тактика для следующего матча.",
+  "searchLabel": "Поиск по вики",
+  "searchHint": "Например: Mirage, экономика или скины",
+  "search": "Искать",
+  "categories": "Категории",
+  "featured": "Избранные статьи",
+  "oneArticle": "{n} статья",
+  "fewArticle": "{n} статьи",
+  "manyArticles": "{n} статей",
+  "seeAll": "Все статьи",
+  "read": "Читать статью",
+  "readingTime": "{n} мин. чтения",
+  "filters": "Фильтр по категории",
+  "all": "Все",
+  "oneMatch": "{n} результат",
+  "fewMatch": "{n} результата",
+  "manyMatches": "{n} результатов",
+  "matchesFor": "{count}: «{query}»",
+  "noResults": "Ничего не найдено",
+  "noResultsHint": "Попробуйте другой запрос или откройте полный список статей.",
+  "clear": "Сбросить фильтры и поиск",
+  "noFeatured": "Откройте список, чтобы увидеть доступные статьи.",
+  "toResults": "К результатам",
+  "toHome": "На главную",
+  "toAdmin": "К панели управления",
+  "onThisPage": "В этой статье",
+  "articleBody": "Содержание",
+  "updated": "Обновлено: {date}",
+  "articleList": "Список статей",
+  "panel": "Панель управления",
+  "adminHint": "Создавайте и редактируйте статьи этой копии сайта. Изменения сохраняются в браузере.",
+  "exitAdmin": "Вернуться к просмотру",
+  "create": "Создать статью",
+  "edit": "Изменить",
+  "editArticle": "Редактировать статью",
+  "del": "Удалить",
+  "editNamed": "Изменить «{title}»",
+  "delNamed": "Удалить «{title}»",
+  "category": "Категория",
+  "article": "Статья",
+  "lastChange": "Последнее изменение",
+  "actions": "Действия",
+  "adminEmpty": "Статей пока нет. Создайте первую, чтобы она появилась в вики.",
+  "newTitle": "Новая статья",
+  "editorHint": "Заполните заголовок, краткое описание и текст статьи на каждом языке.",
+  "chooseCategory": "Выберите категорию",
+  "keywords": "Ключевые слова (необязательно)",
+  "keywordHint": "Разделяйте слова запятыми.",
+  "featureArticle": "Показывать на главной",
+  "esFields": "Испанская версия",
+  "enFields": "Английская версия",
+  "title": "Заголовок",
+  "summary": "Краткое описание",
+  "body": "Текст статьи",
+  "bodyHint": "Чтобы создать раздел, начните строку с ##. Разделяйте абзацы пустой строкой.",
+  "save": "Сохранить изменения",
+  "cancel": "Отмена",
+  "createSubmit": "Сохранить статью",
+  "pickCategory": "Выберите категорию статьи.",
+  "titleError": "Введите заголовок этой версии.",
+  "summaryError": "Добавьте краткое описание для карточки.",
+  "bodyError": "Добавьте хотя бы один абзац текста.",
+  "errorHeading": "Исправьте отмеченные поля.",
+  "saved": "Изменения в статье «{title}» сохранены.",
+  "created": "Создана статья «{title}».",
+  "deleted": "Статья «{title}» удалена.",
+  "storageError": "Браузеру не удалось сохранить изменения. Проверьте доступное место и разрешения хранилища и попробуйте ещё раз.",
+  "conflict": "Статья изменилась в другой вкладке. Черновик сохранён здесь. Скопируйте нужный текст и откройте актуальную версию.",
+  "deleteConflict": "Статья изменилась после открытия подтверждения. Проверьте актуальную версию перед удалением.",
+  "confirmDelete": "Удалить «{title}»?",
+  "deleteHint": "Статья исчезнет из поиска и этой копии вики. Действие необратимо в этом браузере.",
+  "confirmDiscard": "Отменить изменения?",
+  "discardHint": "Есть несохранённый черновик. Можно продолжить редактирование или выйти и удалить изменения.",
+  "continueEditing": "Продолжить редактирование",
+  "discard": "Отменить изменения",
+  "missing": "Статья недоступна",
+  "missingHint": "Возможно, она удалена в этом браузере. Откройте список доступных статей.",
+  "unknownPage": "Страница не найдена",
+  "source": "Источник",
+  "finishesSource": "Руководство Valve по окраске оружия",
+  "buySource": "Обновление Valve о меню покупки",
+  "interfaceChanged": "Язык изменён на русский.",
+  "statistics": "Статистика",
+  "skinCatalogue": "Каталог скинов",
+  "weapons": "Оружие",
+  "maps": "Карты",
+  "strategies": "Тактика",
+  "concepts": "Термины",
+  "imageOf": "Изображение: {name}",
+  "radarAlt": "Радар карты {map}, уровень {level}",
+  "skins": "Скины",
+  "seeFinishes": "Все варианты отделки",
+  "catalogSource": "Данные каталога предоставлены",
+  "sourceLinks": "ссылки на источники",
+  "oneSkin": "{n} скин",
+  "manySkins": "{n} скинов",
+  "oneWeapon": "{n} предмет",
+  "manyWeapons": "{n} предметов",
+  "noSkins": "В этой категории скинов нет.",
+  "noWeapons": "Предметы не найдены."
+};
 Object.assign(WikiText, {
   footer: ["Proyecto académico independiente · Imágenes del juego © Valve y autores de los mapas.", "Independent academic project · Game images © Valve and map creators."],
   statsTitle: ["Estadísticas de las armas", "Weapon statistics"],
@@ -45255,7 +45410,7 @@ const WikiImageSources = {
     catch { return null; }
   }
 
-  let lang = stored(languageKey) === "en" ? "en" : "es";
+  let lang = ["en", "ru"].includes(stored(languageKey)) ? stored(languageKey) : "es";
   let articles = new Map();
   let activeHash = location.hash || "#/";
   let route = readRoute(activeHash);
@@ -45267,10 +45422,11 @@ const WikiImageSources = {
   let announceTimer;
 
   function t(key, values = {}) {
-    return WikiText[key][lang === "es" ? 0 : 1].replace(/\{(\w+)\}/g, (_, field) => String(values[field] ?? ""));
+    const template = lang === "ru" ? WikiTextRu[key] : WikiText[key][lang === "es" ? 0 : 1];
+    return template.replace(/\{(\w+)\}/g, (_, field) => String(values[field] ?? ""));
   }
 
-  function locale() { return lang === "es" ? "es-ES" : "en-US"; }
+  function locale() { return lang === "es" ? "es-ES" : lang === "ru" ? "ru-RU" : "en-US"; }
   function number(value) { return new Intl.NumberFormat(locale()).format(value); }
   function date(value) {
     return new Intl.DateTimeFormat(locale(), { dateStyle: "long" }).format(new Date(value));
@@ -45356,7 +45512,11 @@ const WikiImageSources = {
         try {
           const record = JSON.parse(localStorage.getItem(key));
           if (record?.deleted === true) result.delete(id);
-          else if (validArticle(record, id)) result.set(id, { ...result.get(id), ...record });
+          else if (validArticle(record, id)) {
+            const merged = { ...result.get(id), ...record };
+            if (!merged.ru) merged.ru = merged.en;
+            result.set(id, merged);
+          }
         } catch { /* Una ficha dañada no impide abrir las demás. */ }
       }
     } catch { /* La lectura del catálogo inicial también funciona sin almacenamiento. */ }
@@ -45385,7 +45545,7 @@ const WikiImageSources = {
       if (cat && article.category !== cat) continue;
       const category = categories.get(article.category);
       const titles = [normalize(article[lang].title), normalize(article[lang === "es" ? "en" : "es"].title)];
-      const terms = normalize([article.keywords, article.es.summary, article.en.summary, category.es, category.en].join(" "));
+      const terms = normalize([article.keywords, article.es.summary, article.en.summary, article.ru?.summary || "", category.es, category.en, category.ru].join(" "));
       const haystack = titles.join(" ") + " " + terms;
       if (!tokens.every(token => haystack.includes(token))) continue;
       const rank = !needle ? 0 : titles.includes(needle) ? 3 : titles.some(title => title.includes(needle)) ? 2 : 1;
@@ -46058,7 +46218,7 @@ const WikiImageSources = {
       ...original,
       id, category: value.category, keywords: value.keywords.trim(),
       featured: value.featured, cover: original?.category === value.category ? original.cover || "" : "",
-      es: clean("es"), en: clean("en"), updated: new Date().toISOString()
+      es: clean("es"), en: clean("en"), ru: original?.ru || clean("en"), updated: new Date().toISOString()
     };
     const error = saveRecord(id, article, editor.revision);
     if (error) {
@@ -46270,7 +46430,7 @@ const WikiImageSources = {
     const oldY = window.scrollY;
     const anchor = [...main.querySelectorAll(".prose-section h2")].filter(h => h.getBoundingClientRect().top <= 100).pop();
     const offset = anchor?.getBoundingClientRect().top;
-    lang = language.value === "en" ? "en" : "es";
+    lang = ["en", "ru"].includes(language.value) ? language.value : "es";
     try { localStorage.setItem(languageKey, lang); } catch { /* El idioma sigue activo en esta sesión. */ }
     render();
     const translated = anchor && document.getElementById(anchor.id);
