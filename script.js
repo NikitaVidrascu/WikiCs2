@@ -42924,8 +42924,53 @@ const WikiTextRu = {
   "rarityContraband": "Контрабандное",
   "rarityExtraordinary": "Экстраординарное",
   "rarityDefault": "Стандартное",
-  "ruFields": "Русская версия"
-};;;
+  "ruFields": "Русская версия",
+  "containerNav": "Кейсы и капсулы",
+  "stickerNav": "Наклейки",
+  "keychainNav": "Брелоки",
+  "containerTitle": "Кейсы, капсулы и терминалы",
+  "containerIntro": "Просматривайте контейнеры CS2 и все предметы, которые могут из них выпасть.",
+  "stickerPageTitle": "Наклейки",
+  "stickerPageIntro": "Каталог наклеек: редкость, эффект, турнир и контейнеры, из которых они выпадают.",
+  "keychainPageTitle": "Брелоки",
+  "keychainPageIntro": "Каталог брелоков: редкость, коллекция и семейство предмета.",
+  "loadingApi": "Загрузка данных API CS2…",
+  "apiError": "Не удалось загрузить каталог CS2.",
+  "retryApi": "Повторить",
+  "allContainerTypes": "Все типы",
+  "filterContainerType": "Тип контейнера",
+  "typeCase": "Оружейные кейсы",
+  "typeCapsule": "Капсулы с наклейками",
+  "typeTerminal": "Терминалы",
+  "typeSouvenir": "Сувенирные наборы",
+  "typeGraffitiBox": "Коробки с граффити",
+  "typeMusicBox": "Наборы музыки",
+  "typeOtherContainer": "Другие контейнеры",
+  "itemDetails": "Сведения о предмете",
+  "crateContents": "Возможное содержимое",
+  "rareContents": "Особые предметы",
+  "itemDescription": "Описание",
+  "definitionIndex": "Индекс определения",
+  "marketHashName": "Название на торговой площадке",
+  "firstSaleDate": "Первая продажа",
+  "rentalLabel": "Аренда",
+  "effectLabel": "Эффект",
+  "familyLabel": "Семейство",
+  "collectionsLabel": "Коллекции",
+  "containedInLabel": "Можно получить из",
+  "containsItemLabel": "Открыть статью о предмете",
+  "unknownDropRates": "API перечисляет возможные предметы, но не указывает вероятность их выпадения.",
+  "apiCredit": "Источник данных каталога: CSGO-API — неофициальный API сообщества Counter-Strike 2.",
+  "marketableLabel": "Можно продать на рынке",
+  "contentsUnavailable": "API не содержит списка предметов для этого контейнера.",
+  "noApiResults": "По запросу ничего не найдено.",
+  "sourceApi": "Открыть API",
+  "collectibles": "Коллекционные предметы",
+  "objectType": "Тип предмета",
+  "tournament": "Турнир",
+  "team": "Команда",
+  "player": "Игрок"
+};;;;
 Object.assign(WikiText, {
   footer: ["Proyecto académico independiente · Imágenes del juego © Valve y autores de los mapas.", "Independent academic project · Game images © Valve and map creators."],
   statsTitle: ["Estadísticas de las armas", "Weapon statistics"],
@@ -43031,6 +43076,52 @@ Object.assign(WikiText, {
   rarityContraband: ["Contrabando", "Contraband"],
   rarityExtraordinary: ["Extraordinario", "Extraordinary"],
   rarityDefault: ["De serie", "Default"]
+,
+  containerNav: ["Cajas y cápsulas","Cases & capsules","Кейсы и капсулы"],
+  stickerNav: ["Pegatinas","Stickers","Наклейки"],
+  keychainNav: ["Llaveros","Charms","Брелоки"],
+  containerTitle: ["Cajas, cápsulas y terminales","Cases, capsules and terminals","Кейсы, капсулы и терминалы"],
+  containerIntro: ["Explora los contenedores de CS2 y consulta todos los objetos que pueden salir de cada uno.","Browse CS2 containers and see every item that can drop from each one.","Просматривайте контейнеры CS2 и все предметы, которые могут из них выпасть."],
+  stickerPageTitle: ["Pegatinas","Stickers","Наклейки"],
+  stickerPageIntro: ["Catálogo de pegatinas con rareza, acabado, torneo y contenedores de origen.","Sticker catalogue with rarity, finish, tournament and source containers.","Каталог наклеек: редкость, эффект, турнир и контейнеры, из которых они выпадают."],
+  keychainPageTitle: ["Llaveros","Weapon charms","Брелоки"],
+  keychainPageIntro: ["Catálogo de llaveros con rareza, colección y familia del objeto.","Charm catalogue with rarity, collection and item family.","Каталог брелоков: редкость, коллекция и семейство предмета."],
+  loadingApi: ["Cargando datos de la API de CS2…","Loading CS2 API data…","Загрузка данных API CS2…"],
+  apiError: ["No se pudo cargar el catálogo de CS2.","Could not load the CS2 catalogue.","Не удалось загрузить каталог CS2."],
+  retryApi: ["Volver a intentar","Try again","Повторить"],
+  allContainerTypes: ["Todos los tipos","All types","Все типы"],
+  filterContainerType: ["Tipo de contenedor","Container type","Тип контейнера"],
+  typeCase: ["Cajas de armas","Weapon cases","Оружейные кейсы"],
+  typeCapsule: ["Cápsulas de pegatinas","Sticker capsules","Капсулы с наклейками"],
+  typeTerminal: ["Terminales","Terminals","Терминалы"],
+  typeSouvenir: ["Paquetes souvenir","Souvenir packages","Сувенирные наборы"],
+  typeGraffitiBox: ["Cajas de grafitis","Graffiti boxes","Коробки с граффити"],
+  typeMusicBox: ["Cajas de música","Music kit boxes","Наборы музыки"],
+  typeOtherContainer: ["Otros contenedores","Other containers","Другие контейнеры"],
+  itemDetails: ["Detalles del objeto","Item details","Сведения о предмете"],
+  crateContents: ["Contenido posible","Possible contents","Возможное содержимое"],
+  rareContents: ["Objetos especiales","Rare items","Особые предметы"],
+  itemDescription: ["Descripción","Description","Описание"],
+  definitionIndex: ["Índice de definición","Definition index","Индекс определения"],
+  marketHashName: ["Nombre del mercado","Market hash name","Название на торговой площадке"],
+  firstSaleDate: ["Primera venta","First sale","Первая продажа"],
+  rentalLabel: ["Alquiler","Rental","Аренда"],
+  effectLabel: ["Efecto","Effect","Эффект"],
+  familyLabel: ["Familia","Family","Семейство"],
+  collectionsLabel: ["Colecciones","Collections","Коллекции"],
+  containedInLabel: ["Se puede obtener en","Available from","Можно получить из"],
+  containsItemLabel: ["Abrir ficha del objeto","Open item article","Открыть статью о предмете"],
+  unknownDropRates: ["La API enumera los objetos posibles, pero no proporciona probabilidades de obtención.","The API lists possible items but does not provide drop probabilities.","API перечисляет возможные предметы, но не указывает вероятность их выпадения."],
+  apiCredit: ["Datos del catálogo: CSGO-API, API comunitaria no oficial de Counter-Strike 2.","Catalogue data: CSGO-API, an unofficial community API for Counter-Strike 2.","Источник данных каталога: CSGO-API — неофициальный API сообщества Counter-Strike 2."],
+  marketableLabel: ["Intercambiable en el mercado","Marketable","Можно продать на рынке"],
+  contentsUnavailable: ["La API no incluye una lista de objetos para este contenedor.","The API does not include a contents list for this container.","API не содержит списка предметов для этого контейнера."],
+  noApiResults: ["No hay objetos que coincidan con la búsqueda.","No items match your search.","По запросу ничего не найдено."],
+  sourceApi: ["Ver API de origen","View source API","Открыть API"],
+  collectibles: ["Coleccionables","Collectibles","Коллекционные предметы"],
+  objectType: ["Tipo de objeto","Item type","Тип предмета"],
+  tournament: ["Torneo","Tournament","Турнир"],
+  team: ["Equipo","Team","Команда"],
+  player: ["Jugador","Player","Игрок"]
 });
 
 Object.assign(WikiText, { lowerLevel: ["Nivel inferior", "Lower level"], room: ["Sala", "Room"], level: ["Nivel", "Level"] });
@@ -45520,6 +45611,9 @@ const WikiImageSources = {
   let notice = null;
   let pendingDialog = null;
   let announceTimer;
+  const apiCatalogs = new Map();
+  const apiPending = new Map();
+  const apiFailures = new Map();
 
   function t(key, values = {}) {
     const template = lang === "ru" ? WikiTextRu[key] : WikiText[key][lang === "es" ? 0 : 1];
@@ -45712,7 +45806,9 @@ const WikiImageSources = {
     const nav = document.getElementById("navigation");
     nav.setAttribute("aria-label", t("nav"));
     const navLinks = [["", t("home"), "#/"], ["mapas", categories.get("mapas")[lang], catalogHref("mapas")],
-      ["armas", categories.get("armas")[lang], catalogHref("armas")], ["skins", "Skins", "#/skins"], ["estadisticas", t("statistics"), "#/estadisticas"]];
+      ["armas", categories.get("armas")[lang], catalogHref("armas")], ["skins", "Skins", "#/skins"],
+      ["contenedores", t("containerNav"), "#/contenedores"], ["pegatinas", t("stickerNav"), "#/pegatinas"],
+      ["llaveros", t("keychainNav"), "#/llaveros"], ["estadisticas", t("statistics"), "#/estadisticas"]];
     nav.innerHTML = navLinks.map(([id, label, url]) => {
       const active = id ? (route.page === "catalogo" && route.cat === id) || route.page === id : route.page === "";
       return `<a ${active ? 'class="active" aria-current="page"' : ""} href="${escape(url)}">${escape(label)}</a>`;
@@ -45766,6 +45862,10 @@ const WikiImageSources = {
         <span class="tile-icon">${icon(cat.icon)}</span><span class="tile-text"><span class="tile-title">${cat[lang]}</span>
         <span class="tile-count">${cat.id === "skins" ? t("skinCount", {n:number(WikiCatalog.skins.length)}) : countText([...articles.values()].filter(article => article.category === cat.id).length)}</span></span></a>`).join("")}</div></section>
       <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
+      <section class="section" aria-labelledby="collectibles-title"><div class="section-heading"><h2 id="collectibles-title">${t("collectibles")}</h2></div>
+      <div class="category-grid"><a class="category-tile" href="#/contenedores"><span class="tile-icon">${icon("archive")}</span><span class="tile-text"><span class="tile-title">${t("containerNav")}</span><span class="tile-count">${t("containerIntro")}</span></span></a>
+      <a class="category-tile" href="#/pegatinas"><span class="tile-icon">${icon("skins")}</span><span class="tile-text"><span class="tile-title">${t("stickerNav")}</span><span class="tile-count">${t("stickerPageIntro")}</span></span></a>
+      <a class="category-tile" href="#/llaveros"><span class="tile-icon">${icon("weapons")}</span><span class="tile-text"><span class="tile-title">${t("keychainNav")}</span><span class="tile-count">${t("keychainPageIntro")}</span></span></a></div></section>
       <section class="section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">${t("featured")}</h2>
       <a class="text-link" href="#/catalogo">${icon("archive")}${t("seeAll")}</a></div>
       ${featured.length ? `<div class="card-grid">${featured.map(article => articleCard(article)).join("")}</div>` : `<p>${t("noFeatured")}</p>`}</section>`;
@@ -45910,7 +46010,223 @@ const WikiImageSources = {
     } finally { clearTimeout(timeout); }
   }
 
-  async function refreshImagesFromApi() {
+  const apiRoot = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/";
+  const apiFiles = { crates: "crates.json", stickers: "stickers.json", keychains: "keychains.json" };
+
+  function loadApiCatalog(key) {
+    if (apiCatalogs.has(key) || apiPending.has(key) || !apiFiles[key]) return;
+    apiFailures.delete(key);
+    const pending = fetch(apiRoot + apiFiles[key]).then(response => {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(data => {
+      if (!Array.isArray(data)) throw new Error("Invalid API response");
+      apiCatalogs.set(key, data);
+    }).catch(error => {
+      apiFailures.set(key, String(error?.message || error));
+    }).finally(() => {
+      apiPending.delete(key);
+      if (["contenedores", "pegatinas", "llaveros", "objeto"].includes(route.page)) render();
+    });
+    apiPending.set(key, pending);
+  }
+
+  function apiStatus(key) {
+    if (apiCatalogs.has(key)) return "";
+    loadApiCatalog(key);
+    if (apiFailures.has(key)) return '<div class="empty api-status"><p>' + t("apiError") + '</p><button class="btn btn-plain" type="button" data-action="retry-api" data-api="' + escape(key) + '">' + t("retryApi") + '</button></div>';
+    return '<div class="empty api-status" aria-live="polite"><p>' + t("loadingApi") + '</p><span class="loader" aria-hidden="true"></span></div>';
+  }
+
+  function apiName(item) { return String(item?.name || item?.market_hash_name || item?.original?.name || item?.id || "—"); }
+  function apiId(item) { return String(item?.id || item?.market_hash_name || apiName(item)); }
+  function apiSlug(value) { return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function apiImage(item) {
+    try { const url = new URL(item?.image || item?.original?.image || ""); return url.protocol === "https:" ? url.href : ""; }
+    catch { return ""; }
+  }
+  function apiText(value) { return String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").trim(); }
+  function apiRarity(item) { return typeof item?.rarity === "string" ? item.rarity : String(item?.rarity?.name || item?.rarity?.id || ""); }
+
+  function containerGroup(item) {
+    const value = (String(item?.type || "") + " " + apiName(item)).toLowerCase();
+    if (/terminal/.test(value)) return "terminal";
+    if (/capsule|sticker pack/.test(value)) return "capsule";
+    if (/souvenir/.test(value)) return "souvenir";
+    if (/graffiti/.test(value)) return "graffiti";
+    if (/music kit|music box/.test(value)) return "music";
+    if (/case|weapon case/.test(value)) return "case";
+    return "other";
+  }
+
+  function apiCollectionLink(item, key) {
+    if (key === "crates") return href("contenedores/" + encodeURIComponent(apiId(item)));
+    return href("objeto/" + encodeURIComponent(apiId(item)), { tipo: key === "stickers" ? "sticker" : "keychain" });
+  }
+
+  function apiCard(item, key) {
+    const image = apiImage(item), name = apiName(item);
+    const meta = key === "crates" ? (item.type || t("typeOtherContainer")) : apiRarity(item);
+    return '<a class="api-card" href="' + escape(apiCollectionLink(item, key)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + name) + '">' +
+      '<div class="api-card-image">' + (image ? '<img src="' + escape(image) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
+      '<div class="api-card-body"><span class="api-card-meta">' + escape(meta || "CS2") + '</span><h3>' + escape(name) + '</h3>' +
+      (item.description ? '<p>' + escape(apiText(item.description)) + '</p>' : '') + '</div></a>';
+  }
+
+  function apiEntry(value) {
+    if (typeof value === "string") return { id: value, name: value };
+    if (value?.item && typeof value.item === "object") return { ...value.item, ...value };
+    if (value?.skin && typeof value.skin === "object") return { ...value.skin, ...value };
+    return value || {};
+  }
+  function apiContents(crate, property) {
+    const value = crate?.[property];
+    if (Array.isArray(value)) return value.map(apiEntry);
+    if (value && typeof value === "object") return Object.values(value).flatMap(part => Array.isArray(part) ? part.map(apiEntry) : [apiEntry(part)]);
+    return [];
+  }
+  function apiContainsLink(item, crate) {
+    return href("objeto/" + encodeURIComponent(apiId(item)), { tipo: "loot", via: crate.id || "" });
+  }
+
+  function apiContainerRefs(refs) {
+    if (!Array.isArray(refs)) return [];
+    return refs.map(ref => {
+      const name = typeof ref === "string" ? ref : apiName(ref);
+      const id = typeof ref === "object" && ref ? ref.id : "";
+      const crates = apiCatalogs.get("crates") || [];
+      const found = crates.find(item => (id && item.id === id) || item.name === name || item.market_hash_name === name);
+      const url = found ? href("contenedores/" + encodeURIComponent(found.id)) : href("contenedores", { q: name });
+      return '<a class="chip" href="' + escape(url) + '">' + escape(name) + '</a>';
+    });
+  }
+
+  function apiFacts(rows) {
+    const facts = rows.filter(([, value]) => value !== undefined && value !== null && value !== "");
+    return facts.length ? factList(facts.map(([key, value]) => [key, typeof value === "boolean" ? t(value ? "yes" : "no") : String(value)])) : "";
+  }
+  function apiNotes(notes) {
+    if (!Array.isArray(notes) || !notes.length) return "";
+    return '<section class="section"><h2>' + escape(t("sourceLinks")) + '</h2><ul class="api-notes">' + notes.map(note => {
+      const label = typeof note === "string" ? note : String(note.text || note.name || note.description || "");
+      const raw = typeof note === "object" ? note.url || note.source || "" : "";
+      let url = ""; try { const parsed = new URL(raw); if (parsed.protocol === "https:") url = parsed.href; } catch {}
+      return '<li>' + escape(apiText(label)) + (url ? ' <a href="' + escape(url) + '" target="_blank" rel="noopener">' + escape(t("source")) + '</a>' : '') + '</li>';
+    }).join("") + '</ul></section>';
+  }
+
+  function apiListResults(key) {
+    const status = apiStatus(key);
+    if (status) return status;
+    let rows = apiCatalogs.get(key) || [];
+    const query = normalize(route.q);
+    if (key === "crates") {
+      const group = route.params.get("group") || "";
+      rows = rows.filter(item => (!group || containerGroup(item) === group) &&
+        (!query || normalize([apiName(item), item.type || "", item.description || "", item.def_index || ""].join(" ")).includes(query)));
+    } else {
+      rows = rows.filter(item => !query || normalize([apiName(item), item.description || "", apiRarity(item), item.effect || "", item.icon_base || "",
+        ...(item.collections || []).map(v => typeof v === "string" ? v : apiName(v))].join(" ")).includes(query));
+    }
+    rows = [...rows].sort((a,b) => apiName(a).localeCompare(apiName(b), locale()));
+    const total = rows.length, perPage = 48, pages = Math.max(1, Math.ceil(total / perPage));
+    const page = Math.min(Math.max(1, Number(route.params.get("p")) || 1), pages);
+    const visible = rows.slice((page - 1) * perPage, page * perPage);
+    if (!total) return '<div class="empty"><h2>' + escape(t("noResults")) + '</h2><p>' + t("noApiResults") + '</p></div>';
+    const group = route.params.get("group") || "";
+    const pager = pages > 1 ? '<nav class="pagination" aria-label="' + escape(t("pageLabel")) + '">' +
+      (page > 1 ? '<a class="btn btn-plain" href="' + escape(href(route.page, { q: route.q, group, p: page - 1 })) + '">' + t("previousPage") + '</a>' : '') +
+      '<span>' + escape(t("pageCount", { page: number(page), total: number(pages) })) + '</span>' +
+      (page < pages ? '<a class="btn btn-plain" href="' + escape(href(route.page, { q: route.q, group, p: page + 1 })) + '">' + t("nextPage") + '</a>' : '') + '</nav>' : '';
+    return '<p class="help">' + escape(t(total === 1 ? "oneRow" : "manyRows", { n: number(total) })) + '</p><div class="api-grid">' +
+      visible.map(item => apiCard(item, key)).join("") + '</div>' + pager;
+  }
+
+  function apiCatalogPage(key, titleKey, introKey) {
+    const filter = key === "crates" ? '<div class="field api-filter"><label for="container-kind">' + t("filterContainerType") + '</label><select id="container-kind" data-api-filter="group"><option value="">' + t("allContainerTypes") + '</option>' +
+      [["case","typeCase"],["capsule","typeCapsule"],["terminal","typeTerminal"],["souvenir","typeSouvenir"],["graffiti","typeGraffitiBox"],["music","typeMusicBox"],["other","typeOtherContainer"]].map(([v,k]) => '<option value="' + v + '"' + (route.params.get("group") === v ? " selected" : "") + '>' + t(k) + '</option>').join("") + '</select></div>' : '';
+    return '<section class="page"><div class="page-intro"><h1 id="page-title" tabindex="-1">' + t(titleKey) + '</h1><p class="lead">' + t(introKey) + '</p></div>' +
+      '<div class="catalog-tools">' + searchForm(route.q) + filter + '</div><div id="api-results">' + apiListResults(key) + '</div>' +
+      '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></section>';
+  }
+
+  function apiContainerPage() {
+    const status = apiStatus("crates");
+    if (status) return '<section class="page">' + status + '</section>';
+    const id = decodeURIComponent(route.id);
+    const crate = (apiCatalogs.get("crates") || []).find(item => item.id === id);
+    if (!crate) return missingPage();
+    const normal = apiContents(crate, "contains"), rare = apiContents(crate, "contains_rare");
+    const facts = [[t("objectType"), crate.type], [t("definitionIndex"), crate.def_index], [t("rarityLabel"), apiRarity(crate)],
+      [t("firstSaleDate"), crate.first_sale_date ? date(crate.first_sale_date.length === 10 ? crate.first_sale_date + "T12:00:00Z" : crate.first_sale_date) : ""],
+      [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelVersion"), crate.model_player]];
+    const picture = apiImage(crate);
+    const content = (heading, items) => items.length ? '<section class="section"><h2>' + escape(heading) + ' <span class="api-count">(' + number(items.length) + ')</span></h2><div class="api-grid">' +
+      items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiName(item)) + '">' +
+        '<div class="api-card-image">' + (apiImage(item) ? '<img src="' + escape(apiImage(item)) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
+        '<div class="api-card-body"><span class="api-card-meta">' + escape(apiRarity(item) || item.type || "") + '</span><h3>' + escape(apiName(item)) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>').join("") + '</div></section>' : '';
+    return '<article class="page api-detail"><a class="back-link" href="#/contenedores">' + t("toResults") + '</a><div class="api-detail-head">' +
+      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiName(crate)) + '" decoding="async">' : '') +
+      '<div><span class="eyebrow">' + escape(crate.type || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
+      (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
+      content(t("crateContents"), normal) + content(t("rareContents"), rare) +
+      (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t("unknownDropRates")) + '</p>') +
+      apiNotes(crate.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
+  }
+
+  function findLoot(id, via) {
+    const crates = apiCatalogs.get("crates") || [], selected = via ? crates.filter(crate => crate.id === via) : crates;
+    for (const crate of selected) for (const key of ["contains", "contains_rare"]) {
+      for (const entry of apiContents(crate, key)) if (apiId(entry) === id || apiSlug(apiName(entry)) === id) return { item: entry, crate };
+    }
+    return null;
+  }
+
+  function apiObjectPage() {
+    const type = route.params.get("tipo");
+    const key = type === "sticker" ? "stickers" : type === "keychain" ? "keychains" : "crates";
+    const status = apiStatus(key);
+    if (status) return '<section class="page">' + status + '</section>';
+    const id = decodeURIComponent(route.id);
+    let item, parent = null;
+    if (type === "loot") { const match = findLoot(id, route.params.get("via")); item = match?.item; parent = match?.crate || null; }
+    else item = (apiCatalogs.get(key) || []).find(entry => apiId(entry) === id || apiSlug(apiName(entry)) === id);
+    if (!item) return missingPage();
+    const name = apiName(item), picture = apiImage(item), collections = Array.isArray(item.collections) ? item.collections : [];
+    const refs = apiContainerRefs(item.crates);
+    const facts = [[t("objectType"), item.type], [t("rarityLabel"), apiRarity(item)], [t("effectLabel"), item.effect],
+      [t("definitionIndex"), item.def_index], [t("marketHashName"), item.market_hash_name], [t("familyLabel"), item.icon_base],
+      [t("modelLabel"), item.weapon?.name || item.category?.name], [t("floatRange"), item.min_float == null ? "" : item.min_float + " – " + (item.max_float ?? "")],
+      [t("tournament"), item.tournament?.name], [t("team"), item.team?.name || item.team?.code], [t("player"), item.player?.name],
+      [t("marketableLabel"), item.marketable]];
+    const parentChip = parent ? '<a class="chip" href="' + escape(href("contenedores/" + encodeURIComponent(parent.id))) + '">' + escape(apiName(parent)) + '</a>' : '';
+    const availableIn = parent ? parentChip : refs.join("");
+    const back = parent ? href("contenedores/" + encodeURIComponent(parent.id)) : type === "keychain" ? "#/llaveros" : type === "sticker" ? "#/pegatinas" : "#/contenedores";
+    return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
+      (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(name) + '" decoding="async">' : '') +
+      '<div><span class="eyebrow">' + escape(apiRarity(item) || item.type || "CS2") + '</span><h1 id="page-title" tabindex="-1">' + escape(name) + '</h1>' +
+      (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + apiFacts(facts) + '</div></div>' +
+      (collections.length ? '<section class="section"><h2>' + escape(t("collectionsLabel")) + '</h2><div class="chip-list">' + collections.map(value => '<span class="chip">' + escape(typeof value === "string" ? value : apiName(value)) + '</span>').join("") + '</div></section>' : '') +
+      (availableIn ? '<section class="section"><h2>' + escape(t("containedInLabel")) + '</h2><div class="chip-list">' + availableIn + '</div></section>' : '') +
+      apiNotes(item.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
+  }
+
+  function updateApiResults() {
+    const el = document.getElementById("api-results");
+    if (!el) return;
+    const key = route.page === "contenedores" ? "crates" : route.page === "pegatinas" ? "stickers" : "keychains";
+    el.innerHTML = apiListResults(key);
+  }
+  function updateApiSearch(query) {
+    const hash = href(route.page, { q: query, group: route.params.get("group"), p: "" });
+    history.replaceState(null, "", hash); activeHash = hash; route = readRoute(hash); updateApiResults();
+  }
+  function updateApiFilter(group) {
+    const hash = href(route.page, { q: route.q, group, p: "" });
+    history.replaceState(null, "", hash); activeHash = hash; route = readRoute(hash); updateApiResults();
+  }
+
+    async function refreshImagesFromApi() {
     await Promise.allSettled([
       readImageApi("https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/base_weapons.json", acceptBaseImages),
       readImageApi("https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json", acceptSkinImages),
@@ -46389,6 +46705,10 @@ const WikiImageSources = {
       case "catalogo": main.innerHTML = catalogPage(); break;
       case "estadisticas": main.innerHTML = statsPage(); break;
       case "skins": main.innerHTML = skinsPage(); break;
+      case "contenedores": main.innerHTML = route.id ? apiContainerPage() : apiCatalogPage("crates", "containerTitle", "containerIntro"); break;
+      case "pegatinas": main.innerHTML = apiCatalogPage("stickers", "stickerPageTitle", "stickerPageIntro"); break;
+      case "llaveros": main.innerHTML = apiCatalogPage("keychains", "keychainPageTitle", "keychainPageIntro"); break;
+      case "objeto": main.innerHTML = apiObjectPage(); break;
       case "skin": main.innerHTML = skinPage(WikiCatalog.skins.find(item => item.id === route.id)); break;
       case "articulo": main.innerHTML = articlePage(articles.get(route.id)); break;
       case "admin": main.innerHTML = adminPage(); break;
@@ -46464,7 +46784,8 @@ const WikiImageSources = {
 
   main.addEventListener("input", event => {
     if (event.target.id === "search-input") {
-      if (["catalogo", "estadisticas", "skins"].includes(route.page)) catalogInput(event.target.value);
+      if (["contenedores", "pegatinas", "llaveros"].includes(route.page)) updateApiSearch(event.target.value);
+      else if (["catalogo", "estadisticas", "skins"].includes(route.page)) catalogInput(event.target.value);
       else homeQuery = event.target.value;
     } else if (editor && event.target.closest("#editor-form")) {
       captureEditor();
@@ -46474,6 +46795,7 @@ const WikiImageSources = {
 
   main.addEventListener("change", event => {
     if (event.target.matches("[data-filter]")) updateListing({ [event.target.dataset.filter]: event.target.value, p: "" });
+    if (event.target.matches("[data-api-filter='group']")) updateApiFilter(event.target.value);
     if (editor && event.target.closest("#editor-form")) {
       captureEditor();
       if (editor.tried) updateValidation();
@@ -46485,7 +46807,10 @@ const WikiImageSources = {
       event.preventDefault();
       const query = document.getElementById("search-input").value.trim();
       focusSearchResults = true;
-      if (["catalogo", "estadisticas", "skins"].includes(route.page)) {
+      if (["contenedores", "pegatinas", "llaveros"].includes(route.page)) {
+        updateApiSearch(query);
+        document.getElementById("page-title")?.focus({ preventScroll: true });
+      } else if (["catalogo", "estadisticas", "skins"].includes(route.page)) {
         document.getElementById("search-input").value = query;
         catalogInput(query);
         focusDestination();
@@ -46513,6 +46838,7 @@ const WikiImageSources = {
         case "delete": askDelete(action.dataset.id); return;
         case "dialog-cancel": closeDialog(false); return;
         case "dialog-confirm": closeDialog(true); return;
+        case "retry-api": apiFailures.delete(action.dataset.api); loadApiCatalog(action.dataset.api); render(); return;
       }
     }
     const link = event.target.closest("a[href]");
