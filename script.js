@@ -46607,7 +46607,7 @@ Object.assign(WikiTextRu, {
   }
 
   function apiLocalizedDescription(value) {
-    let text = String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").trim();
+    let text = String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").replace(/\\+"/g, '"').trim();
     if (lang === "en" || !text) return text;
     let match = text.match(/This capsule contains a single (.+?) participant(?:\s+(.+?))? sticker\./);
     if (match) {
@@ -46658,6 +46658,140 @@ Object.assign(WikiTextRu, {
         ? "Este paquete contiene un parche bordado para participantes del evento " + [event.remainder, finish.remainder].filter(Boolean).join(" ").trim() + (qualities.length ? ", de acabado " + apiJoin(qualities) : "") + "."
         : "В наборе находится вышитая нашивка для участников турнира " + [event.remainder, finish.remainder].filter(Boolean).join(" ").trim() + (qualities.length ? ", уровня " + apiJoin(qualities) : "") + ".");
     }
+    function localizedReleaseDate(value) {
+      const match = String(value || "").match(/^([A-Za-z]+)\s+(\d{4})$/);
+      if (!match) return value;
+      const months = {
+        January:["enero","январе"], February:["febrero","феврале"], March:["marzo","марте"],
+        April:["abril","апреле"], May:["mayo","мае"], June:["junio","июне"],
+        July:["julio","июле"], August:["agosto","августе"], September:["septiembre","сентябре"],
+        October:["octubre","октябре"], November:["noviembre","ноябре"], December:["diciembre","декабре"]
+      };
+      const month = months[match[1]];
+      return month ? (lang === "es" ? month[0] + " de " + match[2] : month[1] + " " + match[2] + " года") : value;
+    }
+
+    match = text.match(/^This box contains a variety of (StatTrak™ )?music kits from ["“]?(.+?)["”]? artists\.$/);
+    if (match) text = lang === "es"
+      ? "Esta caja contiene varios kits de música " + (match[1] || "") + "de los artistas de «" + match[2] + "»."
+      : "В этой коробке собраны музыкальные наборы " + (match[1] || "") + "авторов «" + match[2] + "».";
+
+    match = text.match(/^This box contains (StatTrak™ )?music kits from various artists and was released in (.+?)\.$/);
+    if (match) {
+      const when = localizedReleaseDate(match[2]);
+      text = lang === "es"
+        ? "Esta caja contiene kits de música " + (match[1] || "") + "de varios artistas y se publicó en " + when + "."
+        : "В этой коробке собраны музыкальные наборы " + (match[1] || "") + "разных авторов; она вышла в " + when + ".";
+    }
+
+    match = text.match(/^This capsule contains a variety of stickers from community artists (.+?)\.$/);
+    if (match) {
+      const artists = match[1].replace(/, and /g, lang === "es" ? " y " : " и ");
+      text = lang === "es"
+        ? "Esta cápsula reúne pegatinas creadas por artistas de la comunidad: " + artists + "."
+        : "В этой капсуле собраны наклейки художников сообщества: " + artists + ".";
+    }
+
+    match = text.match(/^This capsule contains a variety of stickers from Steam Workshop artists(?: and was released in (.+?))?\.$/);
+    if (match) {
+      const released = match[1] ? (lang === "es" ? " Se publicó en " + localizedReleaseDate(match[1]) + "." : " Выпущена в " + localizedReleaseDate(match[1]) + ".") : "";
+      text = (lang === "es"
+        ? "Esta cápsula reúne pegatinas de artistas del Steam Workshop."
+        : "В этой капсуле собраны наклейки авторов из Steam Workshop.") + released;
+    }
+
+    match = text.match(/^This capsule contains a variety of stickers from the community Workshop\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne varias pegatinas del Workshop de la comunidad."
+      : "В этой капсуле собраны наклейки из мастерской сообщества.";
+
+    match = text.match(/^This capsule contains a variety of stickers from (343 Industries|Electronic Arts)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne varias pegatinas de " + match[1] + "."
+      : "В этой капсуле собраны наклейки от " + match[1] + ".";
+
+    match = text.match(/^This capsule contains a variety of stickers from the Warhammer 40,000 series\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne pegatinas de la serie Warhammer 40,000."
+      : "В этой капсуле собраны наклейки из серии Warhammer 40,000.";
+
+    match = text.match(/^This collection contains a variety of stickers celebrating (.+?)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta colección reúne varias pegatinas para celebrar " + match[1] + "."
+      : "В этой коллекции собраны наклейки в честь события: " + match[1] + ".";
+
+    match = text.match(/^This capsule contains a variety of stickers celebrating (.+?) and was released in (.+?)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne varias pegatinas para celebrar " + match[1] + ". Se publicó en " + localizedReleaseDate(match[2]) + "."
+      : "В этой капсуле собраны наклейки в честь события: " + match[1] + ". Выпущена в " + localizedReleaseDate(match[2]) + ".";
+
+    match = text.match(/^This capsule contains a variety of poorly drawn stickers from community artists (.+?)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne pegatinas de estilo desenfadado creadas por los artistas de la comunidad " + match[1] + "."
+      : "В этой капсуле собраны забавно нарисованные наклейки авторов сообщества " + match[1] + ".";
+
+    match = text.match(/^This capsule contains a single community-designed sticker\. A portion of the proceeds is shared equally among the included creators\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula contiene una pegatina creada por la comunidad. Una parte de los ingresos se reparte a partes iguales entre los creadores incluidos."
+      : "В этой капсуле находится наклейка, созданная сообществом. Часть выручки поровну распределяется между участвующими авторами.";
+
+    match = text.match(/^This capsule contains a variety of stickers from (.+?) to commemorate the launch of Counter-Strike: Global Offensive in mainland China\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne pegatinas de " + match[1] + " para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."
+      : "В этой капсуле собраны наклейки " + match[1] + " в честь запуска Counter-Strike: Global Offensive в материковом Китае.";
+
+    match = text.match(/^This capsule contains a variety of graffiti from (.+?) to commemorate the launch of Counter-Strike: Global Offensive in mainland China\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne grafitis de " + match[1] + " para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."
+      : "В этой капсуле собраны граффити " + match[1] + " в честь запуска Counter-Strike: Global Offensive в материковом Китае.";
+
+    match = text.match(/^This capsule contains a variety of stickers from (.+?) to commemorate the launch of Counter-Strike: Global Offensive in mainland China\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne pegatinas de " + match[1] + " para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."
+      : "В этой капсуле собраны наклейки " + match[1] + " в честь запуска Counter-Strike: Global Offensive в материковом Китае.";
+
+    match = text.match(/^This capsule contains a variety of stickers from (.+?)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne varias pegatinas de " + match[1] + "."
+      : "В этой капсуле собраны наклейки от " + match[1] + ".";
+
+    match = text.match(/^This capsule contains a variety of graffiti from (.+?)\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne varios grafitis de " + match[1] + "."
+      : "В этой капсуле собраны граффити от " + match[1] + ".";
+
+    match = text.match(/^Celebrating the (\d+)(?:st|nd|rd|th) Anniversary of Counter-Strike, this (weapon case|capsule) contains a variety of (weapon finishes|stickers) from Steam Community Workshop(?: and features the Classic Knife as the rare special item, a classic of the Counter-Strike series)?\.$/);
+    if (match) {
+      const anniversary = match[1] + (lang === "es" ? ".º aniversario de Counter-Strike" : "-летие Counter-Strike");
+      const container = match[2] === "weapon case" ? (lang === "es" ? "caja de armas" : "оружейный кейс") : (lang === "es" ? "cápsula" : "капсула");
+      const contents = match[3] === "weapon finishes" ? (lang === "es" ? "acabados de armas" : "варианты отделки оружия") : (lang === "es" ? "pegatinas" : "наклейки");
+      const rare = /features the Classic Knife/.test(text)
+        ? (lang === "es" ? " Incluye el Classic Knife como objeto especial raro, un clásico de la serie." : " В качестве редкого особого предмета входит Classic Knife — классика серии.")
+        : "";
+      text = lang === "es"
+        ? "Para celebrar el " + anniversary + ", esta " + container + " reúne " + contents + " del Steam Community Workshop." + rare
+        : "В честь события " + anniversary + " в этом контейнере собраны " + contents + " из Steam Community Workshop." + rare;
+      if (match[2] === "weapon case" && lang === "ru") text = text.replace("в этом контейнере", "в этом оружейном кейсе");
+    }
+
+    match = text.match(/^This package contains a single custom painted P250 showing its internals with an X-Ray\. P250 is a low-recoil firearm with a high rate of fire, which is a relatively inexpensive choice against armored opponents\.$/);
+    if (match) text = lang === "es"
+      ? "Este paquete contiene una P250 con un acabado personalizado de rayos X que muestra su interior. La P250 tiene poco retroceso y una cadencia de disparo alta; es una opción relativamente económica contra rivales con blindaje."
+      : "В набор входит P250 с авторским рентгеновским оформлением, показывающим внутреннее устройство. У P250 низкая отдача и высокая скорострельность; это сравнительно недорогой вариант против бронированных противников.";
+
+    match = text.match(/^This capsule contains a variety of stickers commemorating Half-Life: Alyx, Valve's VR return to the Half-Life series\.$/);
+    if (match) text = lang === "es"
+      ? "Esta cápsula reúne pegatinas conmemorativas de Half-Life: Alyx, el regreso de Valve a la realidad virtual dentro de la serie Half-Life."
+      : "В этой капсуле собраны памятные наклейки Half-Life: Alyx — возвращения Valve к виртуальной реальности во вселенной Half-Life.";
+
+    const warhammer = {
+      "Embrace Chaos with the Warhammer 40,000 Traitor Astartes Sticker Capsule, released in May 2025.":["Celebra el Caos con la cápsula de pegatinas de los Astartes Traidores de Warhammer 40,000, publicada en mayo de 2025.","Войди в хаос вместе с капсулой наклеек «Предатели-Астартес» из Warhammer 40,000, выпущенной в мае 2025 года."],
+      "Unleash the might of the Emperor's finest with the Warhammer 40,000 Adeptus Astartes Sticker Capsule, released in May 2025.":["Desata el poder de los mejores guerreros del Emperador con la cápsula de pegatinas de los Adeptus Astartes de Warhammer 40,000, publicada en mayo de 2025.","Открой силу лучших воинов Императора с капсулой наклеек Adeptus Astartes из Warhammer 40,000, выпущенной в мае 2025 года."],
+      "Stand resolute with the Emperor's faithful with the Forces of the Warhammer 40,000 Imperium Sticker Capsule, released in May 2025.":["Mantente firme junto a los fieles del Emperador con la cápsula de pegatinas de las fuerzas del Imperio de Warhammer 40,000, publicada en mayo de 2025.","Встань рядом с верными Императору в капсуле наклеек сил Империума Warhammer 40,000, выпущенной в мае 2025 года."],
+      "Bring forth the terror of the Xenos with the Warhammer 40,000 Xenos Sticker Capsule, released in May 2025.":["Desata el terror de los xenos con la cápsula de pegatinas de Xenos de Warhammer 40,000, publicada en mayo de 2025.","Обрушь ужас ксеносов с капсулой наклеек Xenos из Warhammer 40,000, выпущенной в мае 2025 года."]
+    };
+    if (warhammer[text]) text = warhammer[text][lang === "es" ? 0 : 1];
+
     const phrases = lang === "es" ? [
       ["This capsule contains a single community-designed sticker.","Esta cápsula contiene una pegatina creada por la comunidad."],
       ["This capsule contains a variety of stickers from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","Esta cápsula reúne varias pegatinas de Perfect World para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."],
