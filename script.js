@@ -46536,8 +46536,8 @@ Object.assign(WikiTextRu, {
     catch { return ""; }
   }
   function apiLocalizedType(value) {
-    const es = {"Case":"Caja","Souvenir":"Souvenir","Sticker Capsule":"Cápsula de pegatinas","Autograph Capsule":"Cápsula de autógrafos","Graffiti":"Grafiti","Pins":"Insignias","Music Kit Box":"Caja de kits de música","Patch Capsule":"Cápsula de parches","Souvenir Highlight":"Destacado souvenir"};
-    const ru = {"Case":"Кейс","Souvenir":"Сувенир","Sticker Capsule":"Капсула с наклейками","Autograph Capsule":"Капсула с автографами","Graffiti":"Граффити","Pins":"Значки","Music Kit Box":"Коробка с музыкальными наборами","Patch Capsule":"Капсула с нашивками","Souvenir Highlight":"Сувенирный хайлайт"};
+    const es = {"Case":"Caja","Souvenir":"Paquete souvenir","Sticker Capsule":"Cápsula de pegatinas","Autograph Capsule":"Cápsula de autógrafos","Graffiti":"Grafiti","Pins":"Insignias","Music Kit Box":"Caja de kits de música","Patch Capsule":"Cápsula de parches","Souvenir Highlight":"Destacado souvenir"};
+    const ru = {"Case":"Кейс","Souvenir":"Сувенирный набор","Sticker Capsule":"Капсула с наклейками","Autograph Capsule":"Капсула с автографами","Graffiti":"Граффити","Pins":"Значки","Music Kit Box":"Коробка с музыкальными наборами","Patch Capsule":"Капсула с нашивками","Souvenir Highlight":"Сувенирный хайлайт"};
     const key = String(value || "");
     return (lang === "es" ? es : lang === "ru" ? ru : {})[key] || key;
   }
@@ -46647,17 +46647,18 @@ Object.assign(WikiTextRu, {
   }
 
   function apiQualityParts(value) {
-    let remainder = String(value || ""), found = [];
-    const terms = [["High Grade","grado alto","высокого уровня"],["Holographic","holográfica","голографическая"],["Holo","holográfica","голографическая"],["Foil","foil","фольгированная"],["Paper","de papel","бумажная"],["Gold","dorada","золотая"]];
+    const original = String(value || "");
+    let remainder = original;
+    const found = [];
+    const terms = [["High Grade","de grado alto","высокого уровня"],["Holographic","holográfica","голографическая"],["Embroidered","bordada","вышитая"],["Glitter","con purpurina","с блёстками"],["Holo","holográfica","голографическая"],["Foil","foil","фольгированная"],["Paper","de papel","бумажная"],["Gold","dorada","золотая"]];
     for (const [source, es, ru] of terms) {
       const pattern = new RegExp("\\b" + source.replace(" ", "\\s+") + "\\b", "gi");
-      if (pattern.test(remainder)) {
-        remainder = remainder.replace(pattern, " ");
-        found.push(lang === "ru" ? ru : es);
-      }
+      for (const match of original.matchAll(pattern)) found.push({ index: match.index, value: lang === "ru" ? ru : es });
+      remainder = remainder.replace(pattern, " ");
     }
     remainder = remainder.replace(/\b(or|and)\b/gi, " ").replace(/[,\s]+/g, " ").trim();
-    return { remainder, found };
+    found.sort((a, b) => a.index - b.index);
+    return { remainder, found: found.map(item => item.value) };
   }
 
   function apiJoin(values) {
@@ -46680,13 +46681,22 @@ Object.assign(WikiTextRu, {
         : "В капсуле находится наклейка для участников" + eventLabel + qualityLabel + ".";
       text = text.replace(match[0], sentence);
     }
-    match = text.match(/This capsule contains a single (.*?) sticker autographed by one of the players from (.+?) at (.+?)\./);
+    match = text.match(/This capsule contains a single(?: (.*?))? sticker autographed by one of the (?:players from )?(.+?)(?: players)? at (.+?)(?::[\s\S]*?)?\.(?=\\n|$)/);
     if (match) {
-      const finish = apiQualityParts(match[1]);
+      const finish = apiQualityParts(match[1] || "");
       const quality = finish.found.length ? (lang === "es" ? " " + apiJoin(finish.found) : " (" + apiJoin(finish.found) + ")") : "";
-      const group = match[2].match(/^(Challengers|Contenders|Legends|Champions) teams$/i);
-      const team = apiLocalizedName(group ? group[1] : match[2]), event = match[3];
-      const teamContext = group
+      const groupName = match[2].replace(/\s+teams?$/i, "").trim();
+      const category = groupName.match(/^(?:Group ([A-D])|(?:(Returning|Minor)\s+)?(Challengers|Contenders|Legends|Champions|Finalists)(?:\s+with\s+(.+))?)$/i);
+      let team = apiLocalizedName(groupName);
+      if (category && category[1]) team = lang === "es" ? "Grupo " + category[1].toUpperCase() : "Группа " + category[1].toUpperCase();
+      else if (category) {
+        team = apiLocalizedName(category[3]);
+        if (category[2] && category[2].toLowerCase() === "returning") team = lang === "es" ? team + " que regresan" : "Вернувшиеся " + team.toLowerCase();
+        if (category[2] && category[2].toLowerCase() === "minor") team = lang === "es" ? team + " de las clasificatorias menores" : "Претенденты малого отборочного этапа";
+        if (category[4]) team += lang === "es" ? " con " + category[4] : " с " + category[4];
+      }
+      const event = match[3];
+      const teamContext = category
         ? (lang === "es" ? "de la categoría " + team : "из категории «" + team + "»")
         : (lang === "es" ? "de " + team : "команды " + team);
       const sentence = lang === "es"
@@ -46855,6 +46865,13 @@ Object.assign(WikiTextRu, {
 
     const phrases = lang === "es" ? [
       ["This capsule contains a single community-designed sticker.","Esta cápsula contiene una pegatina creada por la comunidad."],
+      ["This pack contains a variety of embroidered patches.","Este paquete contiene varios parches bordados."],
+      ["This patch collection contains a variety of embroidered patches.","Esta colección contiene varios parches bordados."],
+      ["This pack contains a variety of embroidered patches commemorating Half-Life: Alyx, Valve's VR return to the Half-Life series.","Este paquete contiene varios parches bordados que conmemoran Half-Life: Alyx, el regreso de Valve a la realidad virtual dentro de la serie Half-Life."],
+      ["This patch collection contains a variety of embroidered patches commemorating Operation Riptide.","Esta colección contiene varios parches bordados que conmemoran la Operación Riptide."],
+      ["This capsule contains a single collectible pin commemorating Half-Life: Alyx, Valve's VR return to the Half-Life series.","Esta cápsula contiene una insignia coleccionable que conmemora Half-Life: Alyx, el regreso de Valve a la realidad virtual dentro de la serie Half-Life."],
+      ["This is a Storage Unit containing every Paper player autograph and every Paper sticker commemorating IEM Rio 2022 CS:GO Major Championship.","Esta unidad de almacenamiento incluye todos los autógrafos de jugadores en papel y todas las pegatinas de papel que conmemoran el Major de CS:GO de IEM Rio 2022."],
+      ["This is a Storage Unit containing every Glitter player autograph and every Glitter sticker commemorating IEM Rio 2022 CS:GO Major Championship.","Esta unidad de almacenamiento incluye todos los autógrafos de jugadores con purpurina y todas las pegatinas con purpurina que conmemoran el Major de CS:GO de IEM Rio 2022."],
       ["This capsule contains a variety of stickers from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","Esta cápsula reúne varias pegatinas de Perfect World para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."],
       ["This capsule contains a variety of graffiti from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","Esta cápsula reúne varios grafitis de Perfect World para conmemorar el lanzamiento de Counter-Strike: Global Offensive en China continental."],
       ["This box contains a variety of StatTrak™ music kits from various composers.","Esta caja contiene varios kits de música StatTrak™ de distintos compositores."],
@@ -46876,6 +46893,13 @@ Object.assign(WikiTextRu, {
       ["When used, up to 25 viewers watching your match will get a random item as a gift from you.","Al usarlo, hasta 25 espectadores de tu partida recibirán un objeto aleatorio como regalo tuyo."]
     ] : [
       ["This capsule contains a single community-designed sticker.","В этой капсуле находится наклейка, созданная сообществом."],
+      ["This pack contains a variety of embroidered patches.","В набор входят вышитые нашивки."],
+      ["This patch collection contains a variety of embroidered patches.","В коллекции собраны вышитые нашивки."],
+      ["This pack contains a variety of embroidered patches commemorating Half-Life: Alyx, Valve's VR return to the Half-Life series.","В набор входят вышитые нашивки в память о Half-Life: Alyx — возвращении Valve к виртуальной реальности во вселенной Half-Life."],
+      ["This patch collection contains a variety of embroidered patches commemorating Operation Riptide.","В коллекции собраны вышитые нашивки в честь операции «Riptide»."],
+      ["This capsule contains a single collectible pin commemorating Half-Life: Alyx, Valve's VR return to the Half-Life series.","В этой капсуле находится коллекционный значок в память о Half-Life: Alyx — возвращении Valve к виртуальной реальности во вселенной Half-Life."],
+      ["This is a Storage Unit containing every Paper player autograph and every Paper sticker commemorating IEM Rio 2022 CS:GO Major Championship.","В этой ячейке хранения собраны все автографы игроков на бумаге и все бумажные наклейки, посвящённые турниру IEM Rio 2022 по CS:GO."],
+      ["This is a Storage Unit containing every Glitter player autograph and every Glitter sticker commemorating IEM Rio 2022 CS:GO Major Championship.","В этой ячейке хранения собраны все автографы игроков с блёстками и все наклейки с блёстками, посвящённые турниру IEM Rio 2022 по CS:GO."],
       ["This capsule contains a variety of stickers from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","В этой капсуле собраны наклейки Perfect World в честь запуска Counter-Strike: Global Offensive в материковом Китае."],
       ["This capsule contains a variety of graffiti from Perfect World to commemorate the launch of Counter-Strike: Global Offensive in mainland China.","В этой капсуле собраны граффити Perfect World в честь запуска Counter-Strike: Global Offensive в материковом Китае."],
       ["This box contains a variety of StatTrak™ music kits from various composers.","В этой коробке собраны музыкальные наборы StatTrak™ разных авторов."],
