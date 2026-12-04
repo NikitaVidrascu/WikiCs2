@@ -46819,6 +46819,10 @@ Object.assign(WikiTextRu, {
   function apiLocalizedName(value) {
     let name = String(value || "");
     if (lang === "en") return name;
+    const stickerFinish = lang === "es"
+      ? { glitter: "Purpurina", gold: "Dorada", holo: "Holográfica", foil: "Metalizada" }
+      : { glitter: "С блёстками", gold: "Золотая", holo: "Голографическая", foil: "Фольгированная" };
+    name = name.replace(/\(([^()]*)\)/g, (_, finishList) => "(" + finishList.replace(/\b(Glitter|Gold|Holo|Foil)\b/gi, finish => stickerFinish[finish.toLowerCase()] || finish) + ")");
     const anniversary = name.match(/^(\d+)\s+Year Birthday Sticker Capsule$/i);
     if (anniversary) return lang === "es"
       ? "Cápsula de pegatinas del " + anniversary[1] + ".º aniversario"
@@ -46933,10 +46937,46 @@ Object.assign(WikiTextRu, {
     return values.slice(0, -1).join(", ") + (lang === "ru" ? " или " : " o ") + values[values.length - 1];
   }
 
+  function apiLocalizedStickerEvent(value) {
+    const original = String(value || "").trim();
+    const gameLabel = value => /^cs2$/i.test(value) ? "CS2" : "CS:GO";
+    const regional = original.match(/^(\d{4})\s+(CS:GO|CS2)\s+Regional Major Rankings$/i);
+    if (regional) {
+      const game = gameLabel(regional[2]);
+      return lang === "es"
+        ? "la clasificación regional para los Majors de " + game + " de " + regional[1]
+        : "региональному рейтингу Major-турниров по " + game + " за " + regional[1] + " год";
+    }
+    const championship = original.match(/^(.+?)\s+(CS:GO|CS2)\s+(Major\s+)?Championship$/i);
+    if (championship) {
+      const tournament = championship[1].replace(/^(\d{4})\s+(.+)$/, "$2 $1");
+      const game = gameLabel(championship[2]);
+      const major = !!championship[3];
+      return lang === "es"
+        ? major ? "el Major de " + game + " de " + tournament : "el campeonato " + tournament + " de " + game
+        : major ? "Major-турниру " + tournament + " по " + game : "чемпионату " + tournament + " по " + game;
+    }
+    return lang === "es" ? "el evento " + original : "событию «" + original + "»";
+  }
+
   function apiLocalizedDescription(value) {
     let text = String(value || "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]*>/g, "").replace(/\\+"/g, '"').trim();
     if (lang === "en" || !text) return text;
-    let match = text.match(/This capsule contains a single (.+?) participant(?:\s+(.+?))? sticker\./);
+    let match = text.match(/^This item commemorates (?:the )?(.+?)\.(?=\s|$)/i);
+    if (match) {
+      const event = apiLocalizedStickerEvent(match[1]);
+      text = text.replace(match[0], lang === "es"
+        ? "Esta pegatina conmemora " + event + "."
+        : "Эта наклейка посвящена " + event + ".");
+    }
+    match = text.match(/^This sticker commemorates (?:the )?(.+?)\.(?=\s|$)/i);
+    if (match) {
+      const event = apiLocalizedStickerEvent(match[1]);
+      text = text.replace(match[0], lang === "es"
+        ? "Esta pegatina conmemora " + event + "."
+        : "Эта наклейка посвящена " + event + ".");
+    }
+    match = text.match(/This capsule contains a single (.+?) participant(?:\s+(.+?))? sticker\./);
     if (match) {
       const event = apiQualityParts(match[1]), finish = apiQualityParts(match[2] || "");
       const eventName = apiLocalizedName([event.remainder, finish.remainder].filter(Boolean).join(" ").trim());
