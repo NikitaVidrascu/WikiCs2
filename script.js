@@ -2830,6 +2830,8 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       <p class="auth-switch">${t(registering ? "authHasAccount" : "authNoAccount")}
         <button type="button" class="text-link" id="auth-switch-mode" data-action="auth-switch">${t(registering ? "authLogin" : "authRegister")}</button></p>
       <p class="auth-demo">${t("authDemo")}: <code>admin / admin</code><br>${t("authLocalHint")}</p>`;
+    authDialog.setAttribute("aria-labelledby", "auth-title");
+    authDialog.setAttribute("aria-describedby", "auth-description");
     document.getElementById("auth-username").value = authForm.username;
     document.getElementById("auth-password").value = authForm.password;
     const confirmation = document.getElementById("auth-confirm");
@@ -2850,6 +2852,8 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     const opener = authForm?.opener;
     authForm = null;
     authDialog.close();
+    authDialog.removeAttribute("aria-labelledby");
+    authDialog.removeAttribute("aria-describedby");
     document.getElementById("auth-dialog-body").replaceChildren();
     if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
   }
@@ -4666,6 +4670,8 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       <h2 id="dialog-title">${escape(title)}</h2><p id="dialog-description">${t(removing ? "deleteHint" : "discardHint")}</p>
       <div class="inline-actions"><button type="button" class="btn btn-plain" id="dialog-cancel" data-action="dialog-cancel" autofocus>${t(removing ? "cancel" : "continueEditing")}</button>
       <button type="button" class="btn btn-danger" data-action="dialog-confirm">${t(removing ? "del" : "discard")}</button></div>`;
+    dialog.setAttribute("aria-labelledby", "dialog-title");
+    dialog.setAttribute("aria-describedby", "dialog-description");
   }
 
   function openDialog(type, onConfirm, article = null) {
@@ -4681,6 +4687,8 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     if (!current) return;
     pendingDialog = null;
     dialog.close();
+    dialog.removeAttribute("aria-labelledby");
+    dialog.removeAttribute("aria-describedby");
     if (current.opener instanceof HTMLElement && current.opener.isConnected) current.opener.focus({ preventScroll: true });
     if (confirmed) current.onConfirm();
   }
