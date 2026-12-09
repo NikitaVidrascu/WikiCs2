@@ -89,6 +89,7 @@ const WikiData = (() => {
     { id: "skins", icon: "skins", es: "Skins", en: "Skins", ru: "Скины" },
     { id: "estrategias", icon: "strategy", es: "Estrategias", en: "Strategies", ru: "Тактика" },
     { id: "conceptos", icon: "book", es: "Conceptos", en: "Concepts", ru: "Термины" },
+    { id: "competitivo", icon: "trophy", es: "Competitivo", en: "Competitive", ru: "Киберспорт" },
     { id: "contenedores", icon: "archive", es: "Cajas, cápsulas y terminales", en: "Cases, capsules and terminals", ru: "Кейсы, капсулы и терминалы" },
     { id: "pegatinas", icon: "skins", es: "Pegatinas", en: "Stickers", ru: "Наклейки" },
     { id: "llaveros", icon: "weapons", es: "Llaveros", en: "Keychains", ru: "Брелоки" },
@@ -2543,6 +2544,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       sourceArticles.set(record.id, record);
     }
     for (const agent of WikiAgents) { const record=importedArticle(agent,"agents"); sourceArticles.set(record.id,record); }
+    if (typeof WikiCompetitive !== "undefined") for (const record of WikiCompetitive.records()) sourceArticles.set(record.id,record);
     seedPassCollections();
   }
 
@@ -2621,7 +2623,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
         }
       } else {
         delete article.stats; delete article.type; delete article.team;
-        article.kind = article.category === "skins" ? value.skinFormat === "agent" ? "agent" : value.skinFormat === "guide" ? "article" : "skin" : "article";
+        article.kind = article.category === "competitivo" && article.competition ? "competition" : article.category === "skins" ? value.skinFormat === "agent" ? "agent" : value.skinFormat === "guide" ? "article" : "skin" : "article";
       }
     }
     return article;
@@ -2675,10 +2677,11 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     const status = document.getElementById("catalog-load-status");
     if (status) status.innerHTML = catalogLoadStatus();
     for (const count of document.querySelectorAll("[data-category-count]")) {
-      count.textContent = countText([...articles.values()].filter(article => article.category === count.dataset.categoryCount &&
-        (article.category !== "skins" || ["skin","agent"].includes(article.kind))).length);
+      const total=[...articles.values()].filter(article => article.category === count.dataset.categoryCount &&
+        (article.category !== "skins" || ["skin","agent"].includes(article.kind))).length;
+      count.textContent = count.dataset.categoryCount === "competitivo" && typeof WikiCompetitive !== "undefined" ? WikiCompetitive.tr("tournaments",lang,{n:number(total)}) : countText(total);
     }
-    if (["mapas", "armas", "estrategias", "conceptos", "admin", "skins", "estadisticas"].includes(route.page)) refreshListing();
+    if (["mapas", "armas", "estrategias", "conceptos", "admin", "skins", "estadisticas", "competitivo"].includes(route.page)) refreshListing();
     else if (["contenedores", "pegatinas", "llaveros", "objetos"].includes(route.page) && !route.id) updateApiResults();
     else if (["contenedores", "objeto", "skin", "articulo", "editar"].includes(route.page)) {
       const top = window.scrollY; render(); window.scrollTo(0, top);
@@ -2699,6 +2702,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
 
   function entryPage(article) {
     if (!article) return missingPage();
+    if (article.kind === "competition") return WikiCompetitive.detail(article,competitiveContext(article));
     if (article.kind === "agent") return apiObjectPage(article);
     if (article.kind === "skin") return skinPage(skinData(article), article);
     if (article.category === "contenedores") return apiContainerPage(article);
@@ -3007,9 +3011,9 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
 
   function articleHref(id, from = "", cat = "", q = "", part = "") {
     const article = articles.get(id);
-    const origin = from && ["","mapas","armas","estrategias","conceptos","estadisticas","skins","admin","contenedores","pegatinas","llaveros","objetos"].includes(route.page)
+    const origin = from && ["","mapas","armas","estrategias","conceptos","competitivo","estadisticas","skins","admin","contenedores","pegatinas","llaveros","objetos"].includes(route.page)
       ? activeHash : safeOrigin(route.params.get("origen"));
-    const path = article?.kind === "agent" ? "agente/" : article?.kind === "skin" ? "skin/" : article?.category === "contenedores" ? "contenedores/" :
+    const path = article?.kind === "competition" ? "competitivo/" : article?.kind === "agent" ? "agente/" : article?.kind === "skin" ? "skin/" : article?.category === "contenedores" ? "contenedores/" :
       ["pegatinas","llaveros","objetos"].includes(article?.category) ? "objeto/" : "articulo/";
     const type = article?.category === "pegatinas" ? "sticker" : article?.category === "llaveros" ? "keychain" : article?.category === "objetos" ? "loot" : "";
     return href(path + id,{desde:from,cat,q,parte:part,origen:origin,tipo:type,via:article?.source?.via});
@@ -3018,7 +3022,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   function editHref(id, back) { return href("editar/" + id, { volver: back }); }
 
   function validBack(hash) {
-    return typeof hash === "string" && /^#\/(?:admin(?:\?|$)|(?:articulo|skin|agente|contenedores|objeto)\/[a-zA-Z0-9%._-]+(?:\?|$))/.test(hash) ? hash : "#/admin";
+    return typeof hash === "string" && /^#\/(?:admin(?:\?|$)|(?:articulo|skin|agente|competitivo|contenedores|objeto)\/[a-zA-Z0-9%._-]+(?:\?|$))/.test(hash) ? hash : "#/admin";
   }
 
   function returnLink() {
@@ -3199,6 +3203,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   }
 
   function articleCard(article, from = "", cat = "", q = "") {
+    if (article.kind === "competition") return WikiCompetitive.card(article,competitiveContext());
     const data = article[lang];
     const card = `<a class="article-card" href="${escape(articleHref(article.id, from, cat, q))}" aria-labelledby="card-${article.id}">
       <div class="cover card-cover ${coverClass(article)}">${gameImage(article)}${categoryTag(article)}
@@ -3223,7 +3228,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
         const target = ["skins","contenedores","pegatinas","llaveros"].includes(cat.id) ? "#/"+cat.id : categoryHref(cat.id);
         const count = [...articles.values()].filter(article => article.category === cat.id && (cat.id !== "skins" || ["skin","agent"].includes(article.kind))).length;
         return `<a class="category-tile t-${cat.id}" href="${target}"><span class="tile-icon">${icon(cat.icon)}</span>
-          <span class="tile-text"><span class="tile-title">${cat[lang]}</span><span class="tile-count" data-category-count="${cat.id}">${countText(count)}</span></span></a>`;
+          <span class="tile-text"><span class="tile-title">${cat[lang]}</span><span class="tile-count" data-category-count="${cat.id}">${cat.id === "competitivo" && typeof WikiCompetitive !== "undefined" ? WikiCompetitive.tr("tournaments",lang,{n:number(count)}) : countText(count)}</span></span></a>`;
       }).join("")}</div></section>
       <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
       <section class="section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">${t("featured")}</h2>
@@ -4352,7 +4357,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   function safeOrigin(value) {
     if (typeof value !== "string") return "";
     const normalized = canonicalRouteHash(value);
-    return /^#\/(?:admin|mapas|armas|estrategias|conceptos|skins|estadisticas|contenedores|pegatinas|llaveros|objetos)?(?:\?|$)/.test(normalized) ? normalized : "";
+    return /^#\/(?:admin|mapas|armas|estrategias|conceptos|competitivo|skins|estadisticas|contenedores|pegatinas|llaveros|objetos)?(?:\?|$)/.test(normalized) ? normalized : "";
   }
 
   function refreshListing() {
@@ -4360,6 +4365,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     else if (["mapas","armas","estrategias","conceptos"].includes(route.page)) document.getElementById("category-results").innerHTML = categoryResults(categoryMatches());
     else if (route.page === "estadisticas") document.getElementById("stats-results").innerHTML = statsResults();
     else if (route.page === "skins") document.getElementById("skin-results").innerHTML = skinResults();
+    else if (route.page === "competitivo" && !route.id) document.getElementById("competitive-results").innerHTML = WikiCompetitive.results(competitiveContext());
     announce(document.getElementById("result-title")?.textContent || "");
     updateMarketPrices();
   }
@@ -4696,6 +4702,16 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   let focusSearchResults = false;
   let restoreCardFocus = true;
 
+  function competitiveContext(article) {
+    const currentId=article?.id;
+    const origin=safeOrigin(route.params.get("origen"));
+    return {lang,route,records:search("competitivo",route.q),searchForm,pageUrl,articleHref,
+      articleCard:record=>articleCard(record,"competitivo"),back:origin || "#/competitivo",
+      backLabel:origin ? t(origin.startsWith("#/admin")?"toAdmin":"toResults") : "",
+      editUrl:article && adminMode ? editHref(article.id,activeHash) : "",
+      onReady:()=>{if(currentId && ["competitivo","articulo"].includes(route.page) && route.id===currentId)render();}};
+  }
+
   function render() {
     adminMode = isAdministrator();
     shell();
@@ -4706,6 +4722,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       case "armas":
       case "estrategias":
       case "conceptos": main.innerHTML = categoryPage(); break;
+      case "competitivo": main.innerHTML = route.id ? entryPage(articles.get(route.id)) : WikiCompetitive.listing(competitiveContext()); break;
       case "objetos": main.innerHTML = apiCatalogPage("loot","otherPageTitle","otherIntro"); break;
       case "estadisticas": main.innerHTML = statsPage(); break;
       case "skins": main.innerHTML = skinsPage(); break;
@@ -4729,6 +4746,10 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   }
 
   function focusDestination(previous) {
+    if (restoreCardFocus && previous?.page === "competitivo" && previous.id && route.page === "competitivo" && !route.id) {
+      const card=document.getElementById("competition-"+previous.id)?.closest("a");
+      if(card){card.focus({preventScroll:true});card.scrollIntoView({block:"nearest"});return;}
+    }
     const part = route.page === "articulo" ? Number(route.params.get("parte")) : 0;
     const targetSection = part > 0 && document.getElementById("part-" + part);
     if (targetSection) {
@@ -4737,7 +4758,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       return;
     }
     if (focusSearchResults && route.page === "") { focusSearchResults=false; document.getElementById("home-results-title")?.focus({preventScroll:true}); return; }
-    if (focusSearchResults && ["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin"].includes(route.page)) {
+    if (focusSearchResults && ["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin", "competitivo"].includes(route.page)) {
       focusSearchResults = false;
       const title = document.getElementById("result-title");
       title.focus({ preventScroll: true });
@@ -4795,10 +4816,17 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     updateListing({ q: value, p: "" });
   }
 
+  main.addEventListener("click",event=>{
+    const jump=event.target.closest("[data-comp-jump]");
+    if(!jump)return;
+    const target=document.getElementById(jump.dataset.compJump);
+    if(target){event.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:"start",behavior:"smooth"});}
+  });
+
   main.addEventListener("input", event => {
     if (event.target.id === "search-input") {
       if (["contenedores", "pegatinas", "llaveros", "objetos"].includes(route.page)) updateApiSearch(event.target.value);
-      else if (["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin"].includes(route.page)) categoryInput(event.target.value);
+      else if (["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin", "competitivo"].includes(route.page)) categoryInput(event.target.value);
       else homeQuery = event.target.value;
     } else if (editor && event.target.closest("#editor-form")) {
       captureEditor(); updateMarketEditorPreview();
@@ -4837,7 +4865,7 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       if (["contenedores", "pegatinas", "llaveros", "objetos"].includes(route.page)) {
         updateApiSearch(query);
         document.getElementById("page-title")?.focus({ preventScroll: true });
-      } else if (["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin"].includes(route.page)) {
+      } else if (["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin", "competitivo"].includes(route.page)) {
         document.getElementById("search-input").value = query;
         categoryInput(query);
         focusDestination();
@@ -4895,6 +4923,11 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
         case "dialog-cancel": closeDialog(false); return;
         case "dialog-confirm": closeDialog(true); return;
         case "retry-api": apiFailures.delete(action.dataset.api); loadApiCatalog(action.dataset.api); render(); return;
+        case "competitive-retry": {
+          const current=activeHash;
+          const refresh=()=>{if(activeHash===current)render();};
+          WikiCompetitive.retry(action.dataset.year).then(refresh,refresh);render();return;
+        }
       }
     }
     const link = event.target.closest("a[href]");
