@@ -443,7 +443,7 @@ button:disabled { cursor: wait; opacity: .7; }
 .stats-table tbody tr:hover, .stats-table tbody tr:hover th { background: #fff3dc; }
 .alternate { color: #59614f; }
 .rarity-dot { display: flex; align-items: center; gap: .4rem; margin-bottom: .45rem; font-size: .875rem; color: #4a5143; }
-.rarity-dot::before { content: ''; width: .65rem; height: .65rem; border-radius: 50%; background: var(--rarity); box-shadow: 0 0 0 1px #0002; }
+.rarity-dot::before { content: ''; flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--rarity); box-shadow: 0 0 0 1px #0002; }
 .skin-card .card-cover { aspect-ratio: 1.9; }
 .skin-card .game-image { padding: .8rem; }
 .skin-card .card-content h3 { font-size: 1.125rem; line-height: 1.3; }
@@ -525,3 +525,33 @@ img.failed { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .api-card { transition: none; }
 }
+
+/* Comparación de armas, rareza y resultados por categoría. */
+.weapon-comparison { padding: 1.25rem; margin-bottom: 2rem; border: 1px solid #bdc9b8; border-radius: 8px; background: #eef2eb; }
+.weapon-comparison .section-heading { margin: 0 0 .4rem; }
+.comparison-controls { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; margin-top: 1rem; }
+.comparison-controls .filter-field { min-width: 0; }
+.comparison-controls select { max-width: 100%; }
+.comparison-empty { margin: 1rem 0 0; padding: .8rem 1rem; background: white; border: 1px dashed #adb8a8; border-radius: 5px; }
+.comparison-scroll { max-height: none; margin-top: 1.2rem; }
+.comparison-table { min-width: 36rem; width: 100%; }
+.comparison-table th, .comparison-table td { min-width: 10rem; }
+.comparison-table thead th { padding: .8rem; vertical-align: bottom; }
+.comparison-table thead a { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; text-decoration: none; }
+.comparison-table thead a:hover { text-decoration: underline; }
+.comparison-table thead img { display: block; width: 5rem; height: 3rem; object-fit: contain; }
+.comparison-table tbody th { min-width: 10rem; max-width: 14rem; font-size: .875rem; }
+.comparison-table td { text-align: center; padding: .7rem; }
+.api-card-body .rarity-dot, .api-detail-head .rarity-dot { margin: 0 0 .45rem; }
+.api-filter { min-width: min(100%,15rem); flex: 1; }
+@media (max-width: 68rem) {
+  .comparison-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 45rem) {
+  .weapon-comparison { padding: 1rem; }
+  .comparison-controls { grid-template-columns: 1fr; }
+}
+
+#home-search-results:empty { display: none; }
+.home-result-group + .home-result-group { margin-top: 2rem; }
+.skin-guides { padding-top: 1.5rem; border-top: 1px solid var(--line); }
