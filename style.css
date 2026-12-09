@@ -583,3 +583,8 @@ img.failed { visibility: hidden; }
   .market-mini .market-actions { flex-direction: column; }
   .market-panel { padding: .85rem; }
 }
+
+.market-editor { padding: 1.1rem; margin: 0 0 1.4rem; border: 1px solid var(--line); border-radius: 6px; background: #f7f8f4; }
+.market-editor legend { padding-inline: .35rem; font-weight: 700; }
+.market-editor .detail-fields { margin-top: .9rem; }
+#market-link-preview { margin-top: .9rem; overflow-wrap: anywhere; }

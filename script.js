@@ -1921,6 +1921,11 @@ Object.assign(WikiTextRu,{"marketTitle":"Цена и торговые площа
 Object.assign(WikiText,{"marketAutomatic":["Menor referencia disponible","Lowest available reference"],"marketReferenceNote":["Instantánea de referencias de ventas de Steam, convertidas de dólares a euros. Consulta el precio de compra actual en el mercado.","Snapshot of Steam sale references, converted from US dollars to euros. Check the marketplace for the current purchase price."],"marketSnapshotDate":["Fecha de los datos: {date}.","Data as of: {date}."]});
 Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступная цена","marketReferenceNote":"Снимок справочных цен продаж Steam, переведённых из долларов США в евро. Текущую цену покупки смотрите на торговой площадке.","marketSnapshotDate":"Дата данных: {date}."});
 
+
+/* Enlaces de mercado editables. */
+Object.assign(WikiText,{"marketEditorTitle":["Enlaces de compra (opcional)","Marketplace links (optional)"],"marketEditorName":["Nombre exacto del objeto en Steam","Exact Steam market name"],"marketEditorSteam":["Enlace de Steam (opcional)","Steam link (optional)"],"marketEditorBuff":["Enlace de BUFF Market (opcional)","BUFF Market link (optional)"],"marketEditorHelp":["Los campos vacíos usan los datos del catálogo y generan los enlaces automáticamente. Al pegar una ficha de Steam o BUFF con el nombre del objeto, este se rellena si está vacío. Un enlace manual fija la versión: incluye el desgaste en el nombre cuando corresponda.","Empty fields use the catalogue data and generate links automatically. Pasting a Steam or BUFF item page fills the name if it is empty. A manual link fixes the version: include its exterior in the name where applicable."],"marketPreview":["Vista previa de enlaces","Link preview"],"marketPreviewHint":["Indica el nombre de mercado o pega una ficha del objeto para previsualizar sus enlaces.","Enter the market name or paste an item page to preview its links."],"marketTestSteam":["Probar enlace de Steam","Test Steam link"],"marketTestBuff":["Probar enlace de BUFF Market","Test BUFF Market link"],"marketInvalidSteam":["Usa un enlace HTTPS del Mercado de Steam para CS2 (steamcommunity.com/market).","Use an HTTPS Steam Market link for CS2 (steamcommunity.com/market)."],"marketInvalidBuff":["Usa un enlace HTTPS de BUFF Market (buff.market), no de BUFF163.","Use an HTTPS BUFF Market link (buff.market), rather than BUFF163."],"marketInvalidName":["Escribe el nombre del mercado, con un máximo de 300 caracteres; los enlaces van en sus campos.","Enter the market name, up to 300 characters; put links in their own fields."],"marketNameConflict":["El nombre y los enlaces deben identificar la misma versión del objeto.","The name and links must identify the same item version."]});
+Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговые площадки (необязательно)","marketEditorName":"Точное название предмета в Steam","marketEditorSteam":"Ссылка на Steam (необязательно)","marketEditorBuff":"Ссылка на BUFF Market (необязательно)","marketEditorHelp":"Пустые поля используют данные каталога и автоматические ссылки. При вставке ссылки на предмет Steam или BUFF его название заполняется, если поле пустое. Ручная ссылка фиксирует версию: при необходимости укажите состояние в названии.","marketPreview":"Предпросмотр ссылок","marketPreviewHint":"Укажите название на торговой площадке или вставьте ссылку на предмет для предпросмотра.","marketTestSteam":"Проверить ссылку Steam","marketTestBuff":"Проверить ссылку BUFF Market","marketInvalidSteam":"Укажите HTTPS-ссылку на торговую площадку Steam для CS2 (steamcommunity.com/market).","marketInvalidBuff":"Укажите HTTPS-ссылку BUFF Market (buff.market), а не BUFF163.","marketInvalidName":"Укажите название предмета длиной до 300 символов; для ссылок предусмотрены отдельные поля.","marketNameConflict":"Название и ссылки должны относиться к одной и той же версии предмета."});
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -2280,6 +2285,75 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
     return recordForLoot(value) || null;
   }
 
+  function validMarketLink(value, provider) {
+    if(!value) return "";
+    try {
+      const url = new URL(String(value).trim());
+      if(url.protocol !== "https:" || url.username || url.password || url.port || url.href.length > 2048) return "";
+      if(provider === "steam") {
+        if(!["steamcommunity.com","www.steamcommunity.com"].includes(url.hostname)) return "";
+        if(!/^\/market\/listings\/730\/[^/]+\/?$/.test(url.pathname) &&
+          !(url.pathname.replace(/\/$/,"") === "/market/search" && url.searchParams.get("appid") === "730")) return "";
+      } else {
+        if(!["buff.market","www.buff.market"].includes(url.hostname) || !/^\/(?:market(?:\/|$)|goods(?:\/|$))/.test(url.pathname)) return "";
+      }
+      return url.href;
+    } catch { return ""; }
+  }
+
+  function marketNameFromLink(value, provider) {
+    const link = validMarketLink(value,provider);
+    if(!link) return "";
+    const url = new URL(link), prefix = provider === "steam" ? "/market/listings/730/" : "/market/goods/cs2/";
+    if(!url.pathname.startsWith(prefix)) return "";
+    try { return decodeURIComponent(url.pathname.slice(prefix.length).replace(/\/$/,"")).trim(); }
+    catch { return ""; }
+  }
+
+  function marketEditable(value) {
+    return ["skins","contenedores","pegatinas","llaveros","objetos"].includes(value.category) &&
+      !(value.category === "skins" && value.fields.skinFormat === "guide") &&
+      !(value.category === "contenedores" && value.fields.containerType === "Pass Collection");
+  }
+
+  function marketEditorPreview() {
+    if(!editor || !marketEditable(editor.value)) return "";
+    const record = applyArticleFields({...editor.original,...editor.value,id:editor.id || "market-preview"});
+    const info = marketDescriptor(record);
+    if(!info) return '<p class="help">' + escape(t("marketPreviewHint")) + '</p>';
+    const name = marketChoice(info,true).name, links = marketLinks(name,info);
+    return '<p class="help">' + escape(t("marketPreview")) + ': <strong>' + escape(name) + '</strong></p><div class="market-actions">' +
+      '<a href="' + escape(links.steam) + '" target="_blank" rel="noopener noreferrer">' + escape(t("marketTestSteam")) + '</a>' +
+      '<a href="' + escape(links.buff) + '" target="_blank" rel="noopener noreferrer">' + escape(t("marketTestBuff")) + '</a></div>';
+  }
+
+  function marketEditorFields() {
+    if(!editor || !marketEditable(editor.value)) return "";
+    const field = (id,label,type,limit) => '<div class="field"><label for="detail-' + id + '">' + escape(t(label)) + '</label>' +
+      '<input id="detail-' + id + '" name="detail-' + id + '" data-detail="' + id + '" type="' + type + '" maxlength="' + limit +
+      '" value="' + escape(editor.value.fields[id] || "") + '" aria-describedby="market-editor-help detail-' + id + '-error">' +
+      '<span class="field-error" id="detail-' + id + '-error" hidden></span></div>';
+    return '<fieldset class="market-editor"><legend>' + escape(t("marketEditorTitle")) + '</legend><p class="help" id="market-editor-help">' +
+      escape(t("marketEditorHelp")) + '</p><div class="detail-fields">' + field("marketName","marketEditorName","text",300) +
+      field("steamMarketUrl","marketEditorSteam","url",2048) + field("buffMarketUrl","marketEditorBuff","url",2048) +
+      '</div><div id="market-link-preview">' + marketEditorPreview() + '</div></fieldset>';
+  }
+
+  function autofillMarketName(controlId) {
+    if(!editor || !["detail-steamMarketUrl","detail-buffMarketUrl"].includes(controlId) || editor.value.fields.marketName.trim()) return;
+    const inferred = marketNameFromLink(editor.value.fields.steamMarketUrl,"steam") || marketNameFromLink(editor.value.fields.buffMarketUrl,"buff");
+    if(inferred) {
+      editor.value.fields.marketName=inferred;
+      const input=document.getElementById("detail-marketName"); if(input)input.value=inferred;
+    }
+  }
+
+  function updateMarketEditorPreview() {
+    const preview = document.getElementById("market-link-preview");
+    if(preview && editor) preview.innerHTML = marketEditorPreview();
+  }
+
+
   function marketDescriptor(value) {
     const article = marketRecord(value);
     if(!article || !["skins","contenedores","pegatinas","llaveros","objetos"].includes(article.category)) return null;
@@ -2290,10 +2364,12 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
     const sourceId = raw.id || article.source?.id;
     if(marketPriceState.identities.has(sourceId) && !marketPriceState.identities.get(sourceId)) return null;
     if(Object.hasOwn(raw,"market_hash_name") && raw.market_hash_name === null) return null;
-    const name = String(marketPriceState.identities.get(sourceId) || raw.market_hash_name || raw.name || article.en.title || "").trim();
+    const steamUrl = validMarketLink(article.fields.steamMarketUrl,"steam"), buffUrl = validMarketLink(article.fields.buffMarketUrl,"buff");
+    const name = String(article.fields.marketName || marketNameFromLink(steamUrl,"steam") || marketNameFromLink(buffUrl,"buff") ||
+      marketPriceState.identities.get(sourceId) || raw.market_hash_name || raw.name || article.en.title || "").trim();
     if(!name || name.length > 300) return null;
     const parts = marketNameParts(name);
-    return { id:article.id, name, base:parts.base, parts, skin:article.kind === "skin",
+    return { id:article.id, name, base:parts.base, parts, skin:article.kind === "skin", steamUrl,buffUrl,fixed:!!(steamUrl || buffUrl),
       min:article.fields.skinMin === "" ? null : Number(article.fields.skinMin),
       max:article.fields.skinMax === "" ? null : Number(article.fields.skinMax) };
   }
@@ -2320,7 +2396,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
   }
 
   function marketVariantNames(info) {
-    if(!info.skin || info.parts.wear || info.parts.quality !== "normal") return [info.name];
+    if(info.fixed || !info.skin || info.parts.wear || info.parts.quality !== "normal") return [info.name];
     const names = new Set();
     if(info.min != null && info.max != null && Number.isFinite(info.min) && Number.isFinite(info.max)) {
       for(const [wear,,low,high] of marketWear) {
@@ -2350,10 +2426,10 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
     return { name:pool[0]?.name || variants[0] || info.name, quote:pool[0], multiple:variants.length > 1 };
   }
 
-  function marketLinks(name) {
+  function marketLinks(name, info = {}) {
     const encoded = encodeURIComponent(name).replace(/[!'()*]/g,char=>"%"+char.charCodeAt(0).toString(16).toUpperCase());
-    return { steam:"https://steamcommunity.com/market/listings/730/"+encoded,
-      buff:"https://buff.market/market/goods/cs2/"+encoded };
+    return { steam:validMarketLink(info.steamUrl,"steam") || "https://steamcommunity.com/market/listings/730/"+encoded,
+      buff:validMarketLink(info.buffUrl,"buff") || "https://buff.market/market/goods/cs2/"+encoded };
   }
 
   function marketAmount(value) {
@@ -2361,7 +2437,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
   }
 
   function marketWidgetContent(info, detailed) {
-    const choice = marketChoice(info,detailed), quote = choice.quote, links = marketLinks(choice.name);
+    const choice = marketChoice(info,detailed), quote = choice.quote, links = marketLinks(choice.name,info);
     const periodKey = {last_24h:"marketPeriod24h",last_7d:"marketPeriod7d",last_30d:"marketPeriod30d",last_90d:"marketPeriod90d",last_ever:"marketPeriodEver"};
     const stateLabel = marketPriceState.status === "error" ? t("marketError") : marketPriceState.status === "ready" ? t("marketNoPrice") : t("marketLoading");
     const amount = quote ? (choice.multiple ? t("marketFrom",{price:marketAmount(quote.amount)}) : marketAmount(quote.amount)) : stateLabel;
@@ -2416,6 +2492,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
       note.innerHTML = active ? escape(t("marketReferenceNote")) + ' ' + escape(t("marketDataBy")) +
         ' <a href="https://csgotrader.app/prices/" target="_blank" rel="noopener noreferrer">CSGO Trader</a>. ' + marketSnapshotDate() : '';
     }
+    updateMarketEditorPreview();
   }
 
   function marketSnapshotDate() {
@@ -2429,7 +2506,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
 
   function updateMarketPrices() {
     refreshMarketWidgets();
-    if(document.querySelectorAll("[data-market-record]").length && marketPriceState.status === "idle") void loadMarketPrices();
+    if((document.querySelectorAll("[data-market-record]").length || editor && document.getElementById("market-link-preview")) && marketPriceState.status === "idle") void loadMarketPrices();
   }
 
   async function loadMarketPrices() {
@@ -2517,7 +2594,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
       collections: (skin.collections || api.collections || []).map(value => typeof value === "string" ? value : apiName(value)).join(", "),
       agentTeam: /counter|^ct$/i.test(api.team?.id || api.team?.name || "") ? "CT" : "T",
       containerType: api.type || "Case", objectType: api.type || "", effect: api.effect || "", family: api.icon_base || "",
-      objectRarity: api.rarity?.name || api.rarity || "", ...(article?.fields || {})
+      objectRarity: api.rarity?.name || api.rarity || "", marketName:"", steamMarketUrl:"", buffMarketUrl:"", ...(article?.fields || {})
     };
   }
 
@@ -4410,7 +4487,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
       ${value.category === "mapas" ? `<div class="field"><label for="detail-mapRadars">${t("radarImages")}</label>
       <textarea id="detail-mapRadars" name="detail-mapRadars" data-detail="mapRadars" rows="3" aria-describedby="radars-help">${escape(value.fields.mapRadars)}</textarea>
       <p class="help" id="radars-help">${t("radarsHint")}</p><label for="radar-files">${t("uploadRadars")}</label>
-      <input id="radar-files" type="file" accept="image/png,image/jpeg,image/webp" multiple data-upload="radars"></div>` : ""}</fieldset>`;
+      <input id="radar-files" type="file" accept="image/png,image/jpeg,image/webp" multiple data-upload="radars"></div>` : ""}</fieldset>${marketEditorFields()}`;
   }
 
   function validEditorImage(value) {
@@ -4434,6 +4511,15 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
       else if (field.type === "number" && raw !== "" && (!Number.isFinite(Number(raw)) || Number(raw) < field.min || Number(raw) > field.max)) {
         errors["detail-" + field.id] = "invalidNumber";
       }
+    }
+    if(marketEditable(value)) {
+      const name=(value.fields.marketName || "").trim(), steam=(value.fields.steamMarketUrl || "").trim(), buff=(value.fields.buffMarketUrl || "").trim();
+      if(name.length > 300 || /[\u0000-\u001f]/.test(name) || /^[a-z][a-z0-9+.-]*:\/\//i.test(name)) errors["detail-marketName"]="marketInvalidName";
+      if(steam && !validMarketLink(steam,"steam")) errors["detail-steamMarketUrl"]="marketInvalidSteam";
+      if(buff && !validMarketLink(buff,"buff")) errors["detail-buffMarketUrl"]="marketInvalidBuff";
+      const steamName=marketNameFromLink(steam,"steam"), buffName=marketNameFromLink(buff,"buff");
+      if(steamName && buffName && steamName !== buffName) errors["detail-buffMarketUrl"]="marketNameConflict";
+      if(name && !errors["detail-marketName"] && (steamName && steamName !== name || buffName && buffName !== name)) errors["detail-marketName"]="marketNameConflict";
     }
     if (value.category === "skins" && value.fields.skinMin !== "" && value.fields.skinMax !== "" &&
         Number(value.fields.skinMin) > Number(value.fields.skinMax)) errors["detail-skinMax"] = "invalidFloatRange";
@@ -4715,7 +4801,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
       else if (["mapas", "armas", "estrategias", "conceptos", "estadisticas", "skins", "admin"].includes(route.page)) categoryInput(event.target.value);
       else homeQuery = event.target.value;
     } else if (editor && event.target.closest("#editor-form")) {
-      captureEditor();
+      captureEditor(); updateMarketEditorPreview();
       if (event.target.id === "image-url") {
         editor.imageError = "";
         document.getElementById("image-preview").innerHTML = imagePreview();
@@ -4734,7 +4820,7 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
     if (event.target.matches("[data-filter]")) updateListing({ [event.target.dataset.filter]: event.target.value, p: "" });
     if (event.target.matches("[data-api-filter]")) updateApiFilter(event.target.value, event.target.dataset.apiFilter);
     if (editor && event.target.closest("#editor-form")) {
-      captureEditor();
+      captureEditor(); autofillMarketName(event.target.id); updateMarketEditorPreview();
       if (event.target.matches("[data-upload]")) { void uploadEditorImages(event.target); return; }
       if (event.target.id === "category" || event.target.id === "detail-skinFormat" || event.target.id === "detail-containerType") {
         document.getElementById("category-fields").innerHTML = categoryFields();
