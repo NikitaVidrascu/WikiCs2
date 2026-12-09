@@ -1912,6 +1912,15 @@ const WikiAgentRarities = {"rarity_legendary_character":{"id":"rarity_legendary_
 Object.assign(WikiText, {heroSub:["Mapas, equipamiento y estrategias para tu próxima partida.","Maps, equipment and strategies for your next match."],description:["Wiki trilingüe de Counter-Strike 2. Consulta mapas, equipamiento, skins y guías de juego.","Trilingual Counter-Strike 2 wiki. Explore maps, equipment, skins and game guides."]});
 Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и тактика для следующего матча.",description:"Трёхъязычная вики Counter-Strike 2: карты, снаряжение, скины и руководства по игре."});
 
+
+/* Precios de referencia de Steam y enlaces a los mercados. */
+Object.assign(WikiText,{"marketTitle":["Precio y mercados","Price and marketplaces"],"marketSteamReference":["Referencia de Steam","Steam reference price"],"marketLoading":["Consultando precio…","Loading price…"],"marketError":["Precio no disponible","Price unavailable"],"marketNoPrice":["Sin referencia de precio","No price reference"],"marketFrom":["Desde {price}","From {price}"],"marketSteam":["Mercado de Steam","Steam Market"],"marketOpenSteam":["Abrir en Steam: {item} (nueva pestaña)","Open on Steam: {item} (new tab)"],"marketOpenBuff":["Abrir en BUFF Market: {item} (nueva pestaña)","Open on BUFF Market: {item} (new tab)"],"marketVariant":["Versión y desgaste","Version and exterior"],"marketAutomatic":["Menor referencia de la versión normal","Lowest normal-version reference"],"marketStandard":["Normal","Normal"],"marketWearFN":["Recién fabricado","Factory New"],"marketWearMW":["Casi nuevo","Minimal Wear"],"marketWearFT":["Algo desgastado","Field-Tested"],"marketWearWW":["Bastante desgastado","Well-Worn"],"marketWearBS":["Deplorable","Battle-Scarred"],"marketPeriod24h":["Media de ventas · 24 horas","Sales average · 24 hours"],"marketPeriod7d":["Media de ventas · 7 días","Sales average · 7 days"],"marketPeriod30d":["Media de ventas · 30 días","Sales average · 30 days"],"marketPeriod90d":["Media de ventas · 90 días","Sales average · 90 days"],"marketPeriodEver":["Última venta registrada","Last recorded sale"],"marketReferenceNote":["Referencias en euros calculadas a partir de ventas de Steam. El periodo corresponde al catálogo de origen. Consulta el precio de compra actual en el mercado.","References in euros calculated from Steam sales. The period is from the source catalogue. Check the marketplace for the current purchase price."],"marketRefresh":["Actualizar referencias","Refresh references"],"marketDataBy":["Datos:","Data:"],"marketChecked":["Última consulta: {date}.","Last checked: {date}."],"marketRefreshFailed":["No se ha podido actualizar. Se conserva la referencia anterior.","Refresh failed. The previous reference is retained."]});
+Object.assign(WikiTextRu,{"marketTitle":"Цена и торговые площадки","marketSteamReference":"Справочная цена Steam","marketLoading":"Загрузка цены…","marketError":"Цена недоступна","marketNoPrice":"Нет данных о цене","marketFrom":"От {price}","marketSteam":"Торговая площадка Steam","marketOpenSteam":"Открыть в Steam: {item} (новая вкладка)","marketOpenBuff":"Открыть в BUFF Market: {item} (новая вкладка)","marketVariant":"Версия и состояние","marketAutomatic":"Минимальная цена обычной версии","marketStandard":"Обычный","marketWearFN":"Прямо с завода","marketWearMW":"Немного поношенное","marketWearFT":"После полевых испытаний","marketWearWW":"Поношенное","marketWearBS":"Закалённое в боях","marketPeriod24h":"Средняя цена продаж · 24 часа","marketPeriod7d":"Средняя цена продаж · 7 дней","marketPeriod30d":"Средняя цена продаж · 30 дней","marketPeriod90d":"Средняя цена продаж · 90 дней","marketPeriodEver":"Последняя зарегистрированная продажа","marketReferenceNote":"Справочные цены в евро на основе продаж Steam. Период указан по исходному каталогу. Текущую цену покупки смотрите на торговой площадке.","marketRefresh":"Обновить цены","marketDataBy":"Данные:","marketChecked":"Последняя загрузка: {date}.","marketRefreshFailed":"Не удалось обновить данные. Сохранена предыдущая цена."});
+
+
+Object.assign(WikiText,{"marketAutomatic":["Menor referencia disponible","Lowest available reference"],"marketReferenceNote":["Instantánea de referencias de ventas de Steam, convertidas de dólares a euros. Consulta el precio de compra actual en el mercado.","Snapshot of Steam sale references, converted from US dollars to euros. Check the marketplace for the current purchase price."],"marketSnapshotDate":["Fecha de los datos: {date}.","Data as of: {date}."]});
+Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступная цена","marketReferenceNote":"Снимок справочных цен продаж Steam, переведённых из долларов США в евро. Текущую цену покупки смотрите на торговой площадке.","marketSnapshotDate":"Дата данных: {date}."});
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -2241,6 +2250,211 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
   }
 
 
+  // Date-stamped public Steam references; purchase links always open the marketplace.
+  const marketSnapshot = typeof WikiSteamPriceSnapshot === "undefined" ? null : WikiSteamPriceSnapshot;
+  const marketPriceState = { status:"idle", prices:new Map(), families:new Map(), identities:new Map(), fetchedAt:0, request:null };
+  const marketSelections = new Map();
+  const marketWear = [
+    ["Factory New","marketWearFN",0,0.07], ["Minimal Wear","marketWearMW",0.07,0.15],
+    ["Field-Tested","marketWearFT",0.15,0.38], ["Well-Worn","marketWearWW",0.38,0.45],
+    ["Battle-Scarred","marketWearBS",0.45,1.000001]
+  ];
+
+  function marketNameParts(value) {
+    let name = String(value || "").trim(), wear = "", quality = "normal";
+    for (const [label] of marketWear) {
+      if (name.endsWith(" (" + label + ")")) { wear = label; name = name.slice(0,-label.length-3); break; }
+    }
+    const star = name.startsWith("★ ") ? "★ " : "";
+    if(star) name = name.slice(2);
+    if(name.startsWith("StatTrak™ ")) { quality = "stattrak"; name = name.slice(10); }
+    else if(name.startsWith("Souvenir ")) { quality = "souvenir"; name = name.slice(9); }
+    return { base:star+name, wear, quality };
+  }
+
+  function marketRecord(value) {
+    if(!value) return null;
+    if(value.fields && value.en && value.category) return value;
+    if(value.__recordId) return articles.get(value.__recordId) || null;
+    if(articles.has(value.id)) return articles.get(value.id);
+    return recordForLoot(value) || null;
+  }
+
+  function marketDescriptor(value) {
+    const article = marketRecord(value);
+    if(!article || !["skins","contenedores","pegatinas","llaveros","objetos"].includes(article.category)) return null;
+    if(article.category === "skins" && !["skin","agent"].includes(article.kind)) return null;
+    const raw = article.kind === "skin" ? article.inventory || {} : article.apiItem || {};
+    if([false,0,"0","false"].includes(raw.marketable)) return null;
+    if(article.category === "contenedores" && (article.fields.containerType === "Pass Collection" || raw.type === "Pass Collection")) return null;
+    const sourceId = raw.id || article.source?.id;
+    if(marketPriceState.identities.has(sourceId) && !marketPriceState.identities.get(sourceId)) return null;
+    if(Object.hasOwn(raw,"market_hash_name") && raw.market_hash_name === null) return null;
+    const name = String(marketPriceState.identities.get(sourceId) || raw.market_hash_name || raw.name || article.en.title || "").trim();
+    if(!name || name.length > 300) return null;
+    const parts = marketNameParts(name);
+    return { id:article.id, name, base:parts.base, parts, skin:article.kind === "skin",
+      min:article.fields.skinMin === "" ? null : Number(article.fields.skinMin),
+      max:article.fields.skinMax === "" ? null : Number(article.fields.skinMax) };
+  }
+
+  function readMarketPrices(data) {
+    if(!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid price catalogue");
+    const prices = new Map(), families = new Map(), periods = ["last_24h","last_7d","last_30d","last_90d","last_ever"];
+    for(const [name,entry] of Object.entries(data)) {
+      let amount,period;
+      if(Array.isArray(entry)) {
+        amount = entry[0]; period = Number.isInteger(entry[1]) ? periods[entry[1]] : null;
+      } else if(entry?.steam && typeof entry.steam === "object") {
+        period = periods.find(key=>typeof entry.steam[key] === "number" && Number.isFinite(entry.steam[key]) && entry.steam[key] > 0);
+        amount = entry.steam[period];
+      }
+      if(!period || typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) continue;
+      prices.set(name,{name,amount,period});
+      const base = marketNameParts(name).base;
+      if(!families.has(base)) families.set(base,[]);
+      families.get(base).push(name);
+    }
+    if(!prices.size) throw new Error("Empty price catalogue");
+    return {prices,families};
+  }
+
+  function marketVariantNames(info) {
+    if(!info.skin || info.parts.wear || info.parts.quality !== "normal") return [info.name];
+    const names = new Set();
+    if(info.min != null && info.max != null && Number.isFinite(info.min) && Number.isFinite(info.max)) {
+      for(const [wear,,low,high] of marketWear) {
+        if(info.min < high && info.max > low || info.min === info.max && info.min >= low && info.min < high)
+          names.add(info.name + " (" + wear + ")");
+      }
+    } else names.add(info.name);
+    for(const name of marketPriceState.families.get(info.base) || []) names.add(name);
+    return [...names].sort((a,b) => {
+      const x = marketNameParts(a), y = marketNameParts(b);
+      const order = {normal:0,stattrak:1,souvenir:2};
+      return order[x.quality]-order[y.quality] || marketWear.findIndex(row=>row[0]===x.wear)-marketWear.findIndex(row=>row[0]===y.wear) || a.localeCompare(b);
+    });
+  }
+
+  function marketVariantLabel(name) {
+    const parts = marketNameParts(name), wear = marketWear.find(row=>row[0]===parts.wear);
+    return (parts.quality === "stattrak" ? "StatTrak™ · " : parts.quality === "souvenir" ? "Souvenir · " : "") +
+      (wear ? t(wear[1]) : t("marketStandard"));
+  }
+
+  function marketChoice(info, detailed = false) {
+    const variants = marketVariantNames(info);
+    const selected = detailed ? marketSelections.get(info.id) || "auto" : "auto";
+    if(selected !== "auto" && variants.includes(selected)) return {name:selected,quote:marketPriceState.prices.get(selected),multiple:false};
+    const pool = variants.map(name=>marketPriceState.prices.get(name)).filter(Boolean).sort((a,b)=>a.amount-b.amount);
+    return { name:pool[0]?.name || variants[0] || info.name, quote:pool[0], multiple:variants.length > 1 };
+  }
+
+  function marketLinks(name) {
+    const encoded = encodeURIComponent(name).replace(/[!'()*]/g,char=>"%"+char.charCodeAt(0).toString(16).toUpperCase());
+    return { steam:"https://steamcommunity.com/market/listings/730/"+encoded,
+      buff:"https://buff.market/market/goods/cs2/"+encoded };
+  }
+
+  function marketAmount(value) {
+    return new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"}).format(value);
+  }
+
+  function marketWidgetContent(info, detailed) {
+    const choice = marketChoice(info,detailed), quote = choice.quote, links = marketLinks(choice.name);
+    const periodKey = {last_24h:"marketPeriod24h",last_7d:"marketPeriod7d",last_30d:"marketPeriod30d",last_90d:"marketPeriod90d",last_ever:"marketPeriodEver"};
+    const stateLabel = marketPriceState.status === "error" ? t("marketError") : marketPriceState.status === "ready" ? t("marketNoPrice") : t("marketLoading");
+    const amount = quote ? (choice.multiple ? t("marketFrom",{price:marketAmount(quote.amount)}) : marketAmount(quote.amount)) : stateLabel;
+    const options = marketVariantNames(info);
+    const selector = detailed && info.skin && options.length > 1 ? '<label class="market-variant-label">' + escape(t("marketVariant")) +
+      '<select data-market-variant="' + escape(info.id) + '"><option value="auto">' + escape(t("marketAutomatic")) + '</option>' +
+      options.map(name=>'<option value="' + escape(name) + '"' + (marketSelections.get(info.id) === name ? ' selected' : '') + '>' +
+        escape(marketVariantLabel(name)) + '</option>').join("") + '</select></label>' : '';
+    return (detailed ? '<h2>' + escape(t("marketTitle")) + '</h2>' : '') + selector +
+      '<div class="market-price-line"><span>' + escape(t("marketSteamReference")) + '</span><strong>' + escape(amount) + '</strong></div>' +
+      (quote ? '<p class="market-period">' + escape(t(periodKey[quote.period])) + (info.skin ? ' · ' + escape(marketVariantLabel(choice.name)) : '') + '</p>' : '') +
+      '<div class="market-actions"><a href="' + escape(links.steam) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        escape(t("marketOpenSteam",{item:choice.name})) + '">' + escape(t("marketSteam")) + '</a><a href="' + escape(links.buff) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="' + escape(t("marketOpenBuff",{item:choice.name})) + '">BUFF Market</a></div>' +
+      (detailed ? '<p class="help market-disclaimer">' + escape(t("marketReferenceNote")) + '</p>' + marketSnapshotDate() : '');
+  }
+
+  function marketWidget(value, detailed = false) {
+    const info = marketDescriptor(value);
+    return info ? '<div class="market-widget ' + (detailed ? 'market-panel' : 'market-mini') + '" data-market-record="' + escape(info.id) +
+      '" data-market-detail="' + (detailed ? 'yes' : 'no') + '">' + marketWidgetContent(info,detailed) + '</div>' : '';
+  }
+
+  function marketCard(card, value) {
+    const widget = marketWidget(value);
+    return widget ? '<div class="market-card">' + card + widget + '</div>' : card;
+  }
+
+  function marketLootCard(item, crate) {
+    const card = '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item,crate)) + '" aria-label="' +
+      escape(t("containsItemLabel") + ": " + apiLocalizedName(apiName(item))) + '"><div class="api-card-image">' +
+      (apiImage(item) ? '<img src="' + escape(apiImage(item)) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
+      '<div class="api-card-body">' + (apiRarity(item) ? apiRarityBadge(item) : '<span class="api-card-meta">' + escape(apiLocalizedType(item.type) || "") + '</span>') +
+      '<h3>' + escape(apiLocalizedName(apiName(item))) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>';
+    return marketCard(card,item);
+  }
+
+  function refreshMarketWidgets() {
+    let active = 0;
+    for(const widget of document.querySelectorAll("[data-market-record]")) {
+      const info = marketDescriptor(articles.get(widget.dataset.marketRecord));
+      if(info) { widget.innerHTML = marketWidgetContent(info,widget.dataset.marketDetail === "yes"); active++; }
+      else {
+        const parent = widget.parentElement;
+        if(parent?.classList.contains("market-card")) parent.replaceWith(parent.firstElementChild);
+        else widget.remove();
+      }
+    }
+    const note = document.getElementById("market-source-note");
+    if(note) {
+      note.hidden = !active;
+      note.innerHTML = active ? escape(t("marketReferenceNote")) + ' ' + escape(t("marketDataBy")) +
+        ' <a href="https://csgotrader.app/prices/" target="_blank" rel="noopener noreferrer">CSGO Trader</a>. ' + marketSnapshotDate() : '';
+    }
+  }
+
+  function marketSnapshotDate() {
+    if(!marketSnapshot?.updated) return "";
+    const instant = new Date(marketSnapshot.updated);
+    if(!Number.isFinite(instant.getTime())) return "";
+    return '<span class="market-snapshot-date">' + escape(t("marketSnapshotDate",{date:new Intl.DateTimeFormat(locale(),{
+      year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"
+    }).format(instant)})) + '</span>';
+  }
+
+  function updateMarketPrices() {
+    refreshMarketWidgets();
+    if(document.querySelectorAll("[data-market-record]").length && marketPriceState.status === "idle") void loadMarketPrices();
+  }
+
+  async function loadMarketPrices() {
+    if(marketPriceState.request) return marketPriceState.request;
+    if(marketPriceState.status === "ready") return;
+    marketPriceState.status = "loading"; refreshMarketWidgets();
+    marketPriceState.request = Promise.resolve().then(async()=>{
+      try {
+        if(!marketSnapshot || marketSnapshot.encoding !== "gzip-base64") throw new Error("Price snapshot unavailable");
+        const bytes = Uint8Array.from(atob(marketSnapshot.payload),char=>char.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const data = await new Response(stream).json(), parsed = readMarketPrices(data.prices);
+        marketPriceState.prices = parsed.prices; marketPriceState.families = parsed.families;
+        marketPriceState.identities = new Map(Object.entries(data.identities || {}));
+        marketPriceState.fetchedAt = Date.now(); marketPriceState.status = "ready";
+      } catch {
+        marketPriceState.status = "error";
+      } finally {
+        marketPriceState.request = null; refreshMarketWidgets();
+      }
+    });
+    return marketPriceState.request;
+  }
+
+
   function seedContentRegistry() {
     for (const article of WikiData.articles) sourceArticles.set(article.id, { ...article });
     for (const article of WikiCatalog.articles) {
@@ -2392,6 +2606,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     else if (["contenedores", "objeto", "skin", "articulo", "editar"].includes(route.page)) {
       const top = window.scrollY; render(); window.scrollTo(0, top);
     }
+    updateMarketPrices();
   }
 
   function detailEditLink(article) {
@@ -2908,13 +3123,14 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
 
   function articleCard(article, from = "", cat = "", q = "") {
     const data = article[lang];
-    return `<a class="article-card" href="${escape(articleHref(article.id, from, cat, q))}" aria-labelledby="card-${article.id}">
+    const card = `<a class="article-card" href="${escape(articleHref(article.id, from, cat, q))}" aria-labelledby="card-${article.id}">
       <div class="cover card-cover ${coverClass(article)}">${gameImage(article)}${categoryTag(article)}
       ${article.map ? `<span class="map-state">${t(article.map.status)}</span>` : ""}</div>
       <div class="card-content">${["pegatinas","llaveros"].includes(article.category) ? apiRarityBadge(effectiveApi(article)) : ""}<h3 id="card-${article.id}">${escape(data.title)}</h3>
         <p>${escape(data.summary)}</p>
         <div class="card-foot"><span class="card-link">${t("read")}</span><span class="read-time">${icon("clock")}${readTime(article)}</span></div>
       </div></a>`;
+    return marketCard(card,article);
   }
 
 
@@ -3588,10 +3804,11 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
   function apiCard(item, key) {
     const image = apiImage(item), name = apiLocalizedName(apiName(item));
     const meta = key === "crates" ? (apiLocalizedType(item.type) || t("typeOtherContainer")) : apiRarity(item);
-    return '<a class="api-card" href="' + escape(apiCollectionLink(item, key)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + name) + '">' +
+    const card = '<a class="api-card" href="' + escape(apiCollectionLink(item, key)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + name) + '">' +
       '<div class="api-card-image">' + (image ? '<img src="' + escape(image) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
       '<div class="api-card-body">' + (key === "crates" ? '<span class="api-card-meta">' + escape(meta || "CS2") + '</span>' : apiRarityBadge(item)) + '<h3>' + escape(name) + '</h3>' +
       (item.description ? '<p>' + escape(apiText(item.description)) + '</p>' : '') + '</div></a>';
+    return marketCard(card,item);
   }
 
   function apiEntry(value) {
@@ -3696,14 +3913,12 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
       [t("marketHashName"), crate.market_hash_name], [t("rentalLabel"), crate.rental], [t("modelPlayer"), crate.model_player], [t("lootListLabel"), typeof crate.loot_list === "string" ? crate.loot_list : crate.loot_list?.name || crate.loot_list?.id || ""]];
     const picture = apiImage(crate);
     const content = (heading, items) => items.length ? '<section class="section"><h2>' + escape(heading) + ' <span class="api-count">(' + number(items.length) + ')</span></h2><div class="api-grid">' +
-      items.map(item => '<a class="api-card api-loot-card" href="' + escape(apiContainsLink(item, crate)) + '" aria-label="' + escape(t("containsItemLabel") + ": " + apiLocalizedName(apiName(item))) + '">' +
-        '<div class="api-card-image">' + (apiImage(item) ? '<img src="' + escape(apiImage(item)) + '" alt="" loading="lazy" decoding="async">' : '<span>CS2</span>') + '</div>' +
-        '<div class="api-card-body">' + (apiRarity(item) ? apiRarityBadge(item) : '<span class="api-card-meta">' + escape(apiLocalizedType(item.type) || "") + '</span>') + '<h3>' + escape(apiLocalizedName(apiName(item))) + '</h3><span class="card-link">' + t("containsItemLabel") + '</span></div></a>').join("") + '</div></section>' : '';
+      items.map(item => marketLootCard(item,crate)).join("") + '</div></section>' : '';
     const back = safeOrigin(route.params.get("origen")) || href("contenedores", { group: isPass ? "pass" : "" });
     return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
       (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(apiLocalizedName(apiName(crate))) + '" decoding="async">' : '') +
       '<div><span class="eyebrow">' + escape(apiLocalizedType(crate.type) || t("typeOtherContainer")) + '</span><h1 id="page-title" tabindex="-1">' + escape(apiName(crate)) + '</h1>' +
-      (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) + status +
+      (crate.description ? '<p class="lead">' + escape(apiText(crate.description)) + '</p>' : '') + marketWidget(article,true) + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) + status +
       content(t(isPass ? crate.collection_kind === "stickers" ? "passStickerContents" : crate.collection_kind === "keychains" ? "passKeychainContents" : "passCollectionContents" : "crateContents"), normal) + content(t("rareContents"), rare) +
       (!normal.length && !rare.length ? '<p class="empty">' + t("contentsUnavailable") + '</p>' : '<p class="help">' + escape(t(isPass ? "passCollectionHelp" : "unknownDropRates")) + '</p>') +
       apiNotes(crate.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
@@ -3744,7 +3959,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     return '<article class="page api-detail"><a class="back-link" href="' + escape(back) + '">' + t("toResults") + '</a><div class="api-detail-head">' +
       (picture ? '<img class="api-detail-image" src="' + escape(picture) + '" alt="' + escape(displayName) + '" decoding="async">' : '') +
       '<div>' + (apiRarity(item) ? apiRarityBadge(item) : '<span class="eyebrow">' + escape(apiLocalizedType(item.type) || "CS2") + '</span>') + '<h1 id="page-title" tabindex="-1">' + escape(name) + '</h1>' +
-      (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) +
+      (item.description ? '<p class="lead">' + escape(apiText(item.description)) + '</p>' : '') + marketWidget(article,true) + apiFacts(facts) + detailEditLink(article) + '</div></div>' + articleText(article) +
       (collections.length ? '<section class="section"><h2>' + escape(t("collectionsLabel")) + '</h2><div class="chip-list">' + collections.map(collectionReference).join("") + '</div></section>' : '') +
       (availableIn ? '<section class="section"><h2>' + escape(t("containedInLabel")) + '</h2><div class="chip-list">' + availableIn + '</div></section>' : '') +
       apiNotes(item.special_notes) + '<p class="source-note">' + escape(t("apiCredit")) + ' <a class="text-link" href="https://bymykel.com/CSGO-API/" target="_blank" rel="noopener">' + t("sourceApi") + '</a></p></article>';
@@ -3755,6 +3970,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     if (!el) return;
     const key = route.page === "contenedores" ? "crates" : route.page === "pegatinas" ? "stickers" : route.page === "objetos" ? "loot" : "keychains";
     el.innerHTML = apiListResults(key);
+    updateMarketPrices();
   }
   function updateApiSearch(query) {
     const hash = href(route.page, { q: query, group: route.params.get("group"), reward: route.params.get("reward"), p: "" });
@@ -3982,10 +4198,11 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
   function skinCard(skin) {
     if(skin.isAgent) return apiCard(skin.api,"agents");
     const color = WikiCatalog.rarities[skin.rarity]?.color || "#555555";
-    return `<a class="article-card skin-card" href="${escape(articleHref(skin.id,"skins"))}" aria-labelledby="card-${skin.id}">
+    const card = `<a class="article-card skin-card" href="${escape(articleHref(skin.id,"skins"))}" aria-labelledby="card-${skin.id}">
       <div class="cover card-cover item-cover">${gameImage(skin)}</div><div class="card-content"><span class="rarity-dot" style="--rarity:${escape(color)}">${escape(rarityName(skin.rarity))}</span>
       <h3 id="card-${skin.id}">${escape(skin.name)}</h3><div class="card-foot"><span class="card-link">${t("finishDetails")}</span>
       <span>${escape(skin.modelName)}</span></div></div></a>`;
+    return marketCard(card,skin);
   }
 
   function skinResults() {
@@ -4047,7 +4264,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     return `<article class="page"><a class="back-link" href="${escape(origin)}">${t("toResults")}</a>
       <div class="page-intro"><h1 id="page-title" tabindex="-1">${escape(skin.name)}</h1><p class="lead">${escape(article[lang].summary)}</p>${detailEditLink(article)}</div><div class="skin-detail">
       <figure class="skin-inspect">${gameImage(article,"eager")}<figcaption class="help">${/^data:image\//.test(article.image) ? t("uploadedImageCredit") : t("gameImage")}</figcaption></figure>
-      <div class="reader"><h2>${t("finishDetails")}</h2>${factList(facts)}${articleText(article)}
+      <div class="reader"><h2>${t("finishDetails")}</h2>${marketWidget(article,true)}${factList(facts)}${articleText(article)}
       ${skin.collections.length ? `<h3>${t("collections")}</h3><ul>${skin.collections.map(name=>`<li>${escape(localizedCollectionName(name))}</li>`).join("")}</ul>` : ""}
       ${skinContainerSection(skin)}
       <a class="text-link" href="${skinModelUrl(skin.model)}">${t("seeFinishes")}</a>
@@ -4067,6 +4284,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     else if (route.page === "estadisticas") document.getElementById("stats-results").innerHTML = statsResults();
     else if (route.page === "skins") document.getElementById("skin-results").innerHTML = skinResults();
     announce(document.getElementById("result-title")?.textContent || "");
+    updateMarketPrices();
   }
 
   function updateListing(changes) {
@@ -4421,6 +4639,7 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
     }
     const heading = document.getElementById("page-title");
     document.title = (heading?.textContent || t("home")) + " · CS2 Wiki";
+    updateMarketPrices();
   }
 
   function focusDestination(previous) {
@@ -4506,6 +4725,11 @@ Object.assign(WikiTextRu, {heroSub:"Карты, снаряжение и такт
   });
 
   main.addEventListener("change", event => {
+    if(event.target.matches("[data-market-variant]")) {
+      const id=event.target.dataset.marketVariant; marketSelections.set(id,event.target.value); refreshMarketWidgets();
+      [...document.querySelectorAll("[data-market-variant]")].find(node=>node.dataset.marketVariant===id)?.focus({preventScroll:true});
+      return;
+    }
     if (event.target.matches("[data-compare-slot]")) { updateComparison(Number(event.target.dataset.compareSlot), event.target.value); return; }
     if (event.target.matches("[data-filter]")) updateListing({ [event.target.dataset.filter]: event.target.value, p: "" });
     if (event.target.matches("[data-api-filter]")) updateApiFilter(event.target.value, event.target.dataset.apiFilter);

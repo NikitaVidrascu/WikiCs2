@@ -555,3 +555,31 @@ img.failed { visibility: hidden; }
 #home-search-results:empty { display: none; }
 .home-result-group + .home-result-group { margin-top: 2rem; }
 .skin-guides { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+/* Referencias de Steam y acceso a los mercados. */
+.market-card { display: flex; flex-direction: column; min-width: 0; }
+.market-card > .article-card, .market-card > .api-card { flex: 1; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.market-mini { padding: .8rem 1rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: #fff; }
+.market-price-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem .6rem; }
+.market-price-line > span { color: var(--muted); font-size: .875rem; }
+.market-price-line > strong { color: #284934; font-size: 1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.market-period { margin: .25rem 0 .6rem; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.market-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+.market-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .4rem .7rem; border: 1px solid #aeb8a9; border-radius: 5px; background: #f5f7f1; color: #283d2b; font-size: .875rem; font-weight: 700; text-decoration: none; }
+.market-actions a:hover { background: #e8eee1; border-color: #697e5f; text-decoration: underline; }
+.market-actions a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.market-panel { margin: 1rem 0 1.3rem; padding: 1rem; border: 1px solid #bdc9b8; border-radius: 8px; background: #eef2eb; }
+.market-panel h2 { margin: 0 0 .8rem; font-size: 1.125rem; }
+.market-panel .market-price-line > strong { font-size: 1.35rem; }
+.market-panel .market-price-line > span { color: var(--ink); font-size: 1rem; }
+.market-variant-label { display: grid; gap: .35rem; margin-bottom: .85rem; font-size: .875rem; font-weight: 700; }
+.market-variant-label select { width: 100%; max-width: 100%; min-height: 2.75rem; background-color: #fff; }
+.market-disclaimer { margin: .8rem 0; }
+.market-refresh { min-height: 2.5rem; font-size: .875rem; }
+.market-source-note { margin: 0; padding: 0 0 1rem; font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.market-source-note a { color: var(--ink); }
+@media (max-width: 37.5rem) {
+  .market-mini { padding: .75rem; }
+  .market-mini .market-actions { flex-direction: column; }
+  .market-panel { padding: .85rem; }
+}
