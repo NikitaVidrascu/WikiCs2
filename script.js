@@ -1927,6 +1927,30 @@ Object.assign(WikiTextRu,{"marketAutomatic":"Минимальная доступ
 Object.assign(WikiText,{"marketEditorTitle":["Enlaces de compra (opcional)","Marketplace links (optional)"],"marketEditorName":["Nombre exacto del objeto en Steam","Exact Steam market name"],"marketEditorSteam":["Enlace de Steam (opcional)","Steam link (optional)"],"marketEditorBuff":["Enlace de BUFF Market (opcional)","BUFF Market link (optional)"],"marketEditorHelp":["Los campos vacíos usan los datos del catálogo y generan los enlaces automáticamente. Al pegar una ficha de Steam o BUFF con el nombre del objeto, este se rellena si está vacío. Un enlace manual fija la versión: incluye el desgaste en el nombre cuando corresponda.","Empty fields use the catalogue data and generate links automatically. Pasting a Steam or BUFF item page fills the name if it is empty. A manual link fixes the version: include its exterior in the name where applicable."],"marketPreview":["Vista previa de enlaces","Link preview"],"marketPreviewHint":["Indica el nombre de mercado o pega una ficha del objeto para previsualizar sus enlaces.","Enter the market name or paste an item page to preview its links."],"marketTestSteam":["Probar enlace de Steam","Test Steam link"],"marketTestBuff":["Probar enlace de BUFF Market","Test BUFF Market link"],"marketInvalidSteam":["Usa un enlace HTTPS del Mercado de Steam para CS2 (steamcommunity.com/market).","Use an HTTPS Steam Market link for CS2 (steamcommunity.com/market)."],"marketInvalidBuff":["Usa un enlace HTTPS de BUFF Market (buff.market), no de BUFF163.","Use an HTTPS BUFF Market link (buff.market), rather than BUFF163."],"marketInvalidName":["Escribe el nombre del mercado, con un máximo de 300 caracteres; los enlaces van en sus campos.","Enter the market name, up to 300 characters; put links in their own fields."],"marketNameConflict":["El nombre y los enlaces deben identificar la misma versión del objeto.","The name and links must identify the same item version."]});
 Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговые площадки (необязательно)","marketEditorName":"Точное название предмета в Steam","marketEditorSteam":"Ссылка на Steam (необязательно)","marketEditorBuff":"Ссылка на BUFF Market (необязательно)","marketEditorHelp":"Пустые поля используют данные каталога и автоматические ссылки. При вставке ссылки на предмет Steam или BUFF его название заполняется, если поле пустое. Ручная ссылка фиксирует версию: при необходимости укажите состояние в названии.","marketPreview":"Предпросмотр ссылок","marketPreviewHint":"Укажите название на торговой площадке или вставьте ссылку на предмет для предпросмотра.","marketTestSteam":"Проверить ссылку Steam","marketTestBuff":"Проверить ссылку BUFF Market","marketInvalidSteam":"Укажите HTTPS-ссылку на торговую площадку Steam для CS2 (steamcommunity.com/market).","marketInvalidBuff":"Укажите HTTPS-ссылку BUFF Market (buff.market), а не BUFF163.","marketInvalidName":"Укажите название предмета длиной до 300 символов; для ссылок предусмотрены отдельные поля.","marketNameConflict":"Название и ссылки должны относиться к одной и той же версии предмета."});
 
+/* Selección de artículos destacados en la portada. */
+Object.assign(WikiText, {
+  manageFeatured: ["Gestionar destacados", "Manage featured articles"],
+  featuredColumn: ["Destacado", "Featured"],
+  featuredFilter: ["Artículos de la portada", "Home page articles"],
+  featuredOnly: ["Solo destacados", "Featured only"],
+  featuredAll: ["Todos los artículos", "All articles"],
+  featuredHelp: ["Marca o desmarca «Destacado» para elegir qué artículos aparecen en la portada. La selección se guarda al instante en este navegador.", "Select or clear Featured to choose the articles shown on the home page. Your selection is saved immediately in this browser."],
+  featureNamed: ["Destacar «{title}» en la portada", "Feature “{title}” on the home page"],
+  featuredAdded: ["«{title}» se mostrará en los artículos destacados.", "“{title}” will appear in the featured articles."],
+  featuredRemoved: ["«{title}» ya no aparece en los artículos destacados.", "“{title}” no longer appears in the featured articles."]
+});
+Object.assign(WikiTextRu, {
+  manageFeatured: "Настроить избранное",
+  featuredColumn: "Избранное",
+  featuredFilter: "Статьи на главной",
+  featuredOnly: "Только избранные",
+  featuredAll: "Все статьи",
+  featuredHelp: "Отметьте нужные статьи в столбце «Избранное», чтобы показать их на главной. Изменения сразу сохраняются в этом браузере.",
+  featureNamed: "Показывать «{title}» в избранном на главной",
+  featuredAdded: "«{title}» появится в избранных статьях.",
+  featuredRemoved: "«{title}» больше не отображается в избранных статьях."
+});
+
 /* app.js */
 /* Navegación por fragmentos para que los enlaces también funcionen con file://. */
 "use strict";
@@ -2674,6 +2698,10 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   function refreshRegistryViews() {
     if (editor || dialog.open || authDialog.open) return;
     if (route.page === "" && route.q) { const results=document.getElementById("home-search-results"); if(results)results.innerHTML=homeSearchResults(); }
+    if (route.page === "") {
+      const featured = document.getElementById("home-featured-results");
+      if (featured) featured.innerHTML = featuredResults();
+    }
     const status = document.getElementById("catalog-load-status");
     if (status) status.innerHTML = catalogLoadStatus();
     for (const count of document.querySelectorAll("[data-category-count]")) {
@@ -3060,6 +3088,9 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
           const record = JSON.parse(localStorage.getItem(key));
           if (record?.deleted === true) result.delete(id);
           else if (validArticle(record,id)) result.set(id,{...result.get(id),...record});
+          else if (record?.featuredOnly === true && typeof record.featured === "boolean" && result.has(id)) {
+            result.set(id,{...result.get(id),featured:record.featured});
+          }
         } catch { /* Una ficha dañada no impide abrir el resto del catálogo. */ }
       }
     } catch { /* El catálogo original sigue disponible sin almacenamiento. */ }
@@ -3087,6 +3118,18 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
     } catch { return "storageError"; }
     loadArticles();
     return "";
+  }
+
+  function setArticleFeatured(id, featured) {
+    if (!isAdministrator()) return "authAdminRequired";
+    if (!articles.has(id) || typeof featured !== "boolean") return "conflict";
+    const expected = stored(articlePrefix + id);
+    let previous;
+    try { previous = JSON.parse(expected); } catch { /* Una ficha dañada no aporta cambios válidos. */ }
+    if (previous?.deleted === true) return "conflict";
+    // Guarda solo la elección si el artículo procede del catálogo, sin congelar su contenido.
+    const value = validArticle(previous,id) ? {...previous,featured} : {featuredOnly:true,featured};
+    return saveRecord(id,value,expected);
   }
 
   function normalize(value) {
@@ -3220,8 +3263,13 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   }
 
 
+  function featuredResults() {
+    const featured = [...articles.values()].filter(article => article.featured);
+    return featured.length ? `<div class="card-grid">${featured.map(article => articleCard(article)).join("")}</div>` : `<p>${t("noFeatured")}</p>`;
+  }
+
   function homePage() {
-    const mirage = articles.get("mirage"), featured = [...articles.values()].filter(article => article.featured);
+    const mirage = articles.get("mirage");
     return `<section class="hero visual-hero" aria-labelledby="page-title"><div class="hero-copy"><p class="hero-kicker">Counter-Strike 2</p>
       <h1 id="page-title" tabindex="-1">${t("hero")}</h1><p class="hero-sub">${t("heroSub")}</p>${searchForm(homeQuery)}</div>
       ${mirage ? `<a class="hero-map" href="${articleHref(mirage.id)}" aria-label="${escape(t("read")+" · "+mirage[lang].title)}">${icon("pin")}${escape(mirage[lang].title)}</a>` : ""}</section>
@@ -3236,8 +3284,9 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       }).join("")}</div></section>
       <div class="stats-promo"><div>${icon("weapons")}<strong>${t("statsTitle")}</strong><p>${t("statsIntro")}</p></div><a class="btn btn-primary" href="#/estadisticas">${t("statsShortcut")}</a></div>
       <section class="section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">${t("featured")}</h2>
+      ${adminMode ? `<a class="text-link" href="#/admin?destacados=1">${icon("edit")}${t("manageFeatured")}</a>` : ""}
       </div>
-      ${featured.length ? `<div class="card-grid">${featured.map(article => articleCard(article)).join("")}</div>` : `<p>${t("noFeatured")}</p>`}</section>`;
+      <div id="home-featured-results">${featuredResults()}</div></section>`;
   }
 
 
@@ -4386,12 +4435,14 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
 
 
   function adminResults() {
-    const rows = search(route.cat, route.q).sort((a, b) => a[lang].title.localeCompare(b[lang].title, locale()));
+    const rows = search(route.cat, route.q).filter(article => route.params.get("destacados") !== "1" || article.featured)
+      .sort((a, b) => a[lang].title.localeCompare(b[lang].title, locale()));
     return `<h2 class="admin-index" id="result-title" tabindex="-1">${countText(rows.length)}</h2>
       ${rows.length ? `<div class="admin-list" tabindex="0" role="region" aria-label="${t("panel")}"><table class="admin-table" aria-labelledby="result-title">
-      <thead><tr>${["article","category","lastChange","actions"].map(key => `<th scope="col">${t(key)}</th>`).join("")}</tr></thead>
+      <thead><tr>${["article","category","featuredColumn","lastChange","actions"].map(key => `<th scope="col">${t(key)}</th>`).join("")}</tr></thead>
       <tbody>${pageSlice(rows, 30).map(a => `<tr><td><a class="table-title" href="${escape(articleHref(a.id, "admin"))}">${escape(a[lang].title)}</a></td>
-        <td>${categories.get(a.category)[lang]}</td><td><time datetime="${escape(a.updated)}">${date(a.updated)}</time></td>
+        <td>${categories.get(a.category)[lang]}</td><td class="admin-featured"><input type="checkbox" id="featured-${escape(a.id)}" data-featured-id="${escape(a.id)}" aria-label="${escape(t("featureNamed", {title:a[lang].title}))}" ${a.featured ? "checked" : ""}></td>
+        <td><time datetime="${escape(a.updated)}">${date(a.updated)}</time></td>
         <td><div class="inline-actions"><a class="btn btn-plain" href="${escape(editHref(a.id, activeHash))}" aria-label="${escape(t("editNamed", {title:a[lang].title}))}">${icon("edit")}${t("edit")}</a>
         <button type="button" class="btn btn-plain btn-delete" data-action="delete" data-id="${a.id}" aria-label="${escape(t("delNamed", {title:a[lang].title}))}">${icon("trash")}${t("del")}</button></div></td></tr>`).join("")}
       </tbody></table></div>${pagination(rows.length, 30)}` : `<div class="empty"><p>${t("noResults")}</p></div>`}`;
@@ -4403,7 +4454,9 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
       <a class="btn btn-plain" href="#/">${icon("user")}${t("toHome")}</a>
       <a class="btn btn-primary" href="#/nuevo">${icon("plus")}${t("create")}</a></div></div>
       <div class="catalog-tools">${searchForm(route.q)}<div class="catalog-selects">${selectField("cat", t("category"),
-        [...categories.values()].map(c => [c.id, c[lang]]), route.cat, t("all"))}</div></div>
+        [...categories.values()].map(c => [c.id, c[lang]]), route.cat, t("all"))}${selectField("destacados",t("featuredFilter"),
+        [["1",t("featuredOnly")]],route.params.get("destacados"),t("featuredAll"))}</div></div>
+      <p class="help">${t("featuredHelp")}</p>
       <div id="catalog-load-status">${catalogLoadStatus()}</div>
       <div id="admin-results">${adminResults()}</div></section>`;
   }
@@ -4847,6 +4900,19 @@ Object.assign(WikiTextRu,{"marketEditorTitle":"Ссылки на торговы�
   });
 
   main.addEventListener("change", event => {
+    if (event.target.matches("[data-featured-id]")) {
+      const id = event.target.dataset.featuredId, featured = event.target.checked;
+      const article = articles.get(id), error = setArticleFeatured(id,featured);
+      notice = error ? {key:error,error:true} : {key:featured ? "featuredAdded" : "featuredRemoved",article};
+      showNotice();
+      if (error) event.target.checked = Boolean(articles.get(id)?.featured);
+      else {
+        refreshListing();
+        (document.getElementById("featured-" + id) || document.getElementById("result-title"))?.focus({preventScroll:true});
+      }
+      announce(t(notice.key,{title:article?.[lang]?.title || ""}));
+      return;
+    }
     if(event.target.matches("[data-market-variant]")) {
       const id=event.target.dataset.marketVariant; marketSelections.set(id,event.target.value); refreshMarketWidgets();
       [...document.querySelectorAll("[data-market-variant]")].find(node=>node.dataset.marketVariant===id)?.focus({preventScroll:true});

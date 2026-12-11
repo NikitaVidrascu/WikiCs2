@@ -2,6 +2,12 @@
 
 Wiki estática hecha con HTML, CSS y JavaScript. No necesita instalar dependencias para navegar por ella.
 
+## Artículos destacados
+
+Entra como administrador y marca o desmarca la columna **Destacado** del listado de artículos. Puedes combinar el buscador y las categorías con el filtro **Solo destacados**. Desde la portada, **Gestionar destacados** abre directamente esa selección.
+
+Los cambios se guardan al instante en el mismo navegador, igual que las demás ediciones de esta wiki. También puedes usar **Destacar en la portada** al crear o editar un artículo. La selección se mantiene al recargar la web y sus catálogos.
+
 ## Precios del Mercado de Steam
 
 `precios-steam.js` contiene referencias de ventas de Steam publicadas por [CSGO Trader](https://csgotrader.app/prices/), convertidas de USD a EUR con las divisas de la misma fuente. Son referencias periódicas, no ofertas en tiempo real ni precios de BUFF Market. Los enlaces de compra abren el mercado correspondiente.
