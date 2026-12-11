@@ -66,10 +66,10 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/wiki-pages.json"
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs';
+          import { validatePagesSource } from './scripts/actualizar-precios.mjs';
           const pages = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/wiki-pages.json', 'utf8'));
-          if (pages.build_type !== 'legacy' || pages.source?.branch !== process.env.PRICE_UPDATE_BRANCH || pages.source?.path !== '/') {
-            throw new Error('Configura GitHub Pages con Deploy from a branch, la rama predeterminada y /(root). Consulta README.md.');
-          }
+          console.log('Fuente recibida de Pages:', JSON.stringify({ source: pages.source ?? null, build_type: pages.build_type ?? null }));
+          validatePagesSource(pages, process.env.PRICE_UPDATE_BRANCH);
           JS
       - name: Descargar precios y conversión a euros
         run: node scripts/actualizar-precios.mjs

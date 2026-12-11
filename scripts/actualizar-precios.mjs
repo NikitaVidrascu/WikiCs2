@@ -15,6 +15,16 @@ const positive = value => typeof value === "number" && Number.isFinite(value) &&
 const digest = value => createHash("sha256").update(value).digest("hex");
 const sortEntries = object => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 
+export function validatePagesSource(pages, expectedBranch) {
+  // GET /pages puede omitir build_type; la fuente de publicación está en source.
+  const source = pages?.source;
+  if (!expectedBranch || source?.branch !== expectedBranch || source?.path !== "/") {
+    const actual = JSON.stringify({ branch: source?.branch ?? null, path: source?.path ?? null });
+    throw new Error(`GitHub Pages publica desde ${actual}; se esperaba ${expectedBranch || "la rama predeterminada"} y /(root). Consulta README.md.`);
+  }
+  return { branch: source.branch, path: source.path };
+}
+
 export function parseSnapshot(source) {
   const match = source.match(/(?:^|\n)const WikiSteamPriceSnapshot = (\{[\s\S]*\});\s*$/);
   if (!match) throw new Error("No se reconoce la copia de precios existente.");

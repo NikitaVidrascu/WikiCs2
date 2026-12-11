@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 import { gzipSync } from "node:zlib";
-import { buildSnapshot, fetchSource, parseSnapshot, SOURCES, updateIndex, updatePrices } from "./actualizar-precios.mjs";
+import { buildSnapshot, fetchSource, parseSnapshot, SOURCES, updateIndex, updatePrices, validatePagesSource } from "./actualizar-precios.mjs";
 
 const now = new Date("2026-12-10T16:00:00Z");
 const dates = { steamModified: "Thu, 10 Dec 2026 13:45:05 GMT", ratesModified: "Thu, 10 Dec 2026 13:32:47 GMT", now };
@@ -20,6 +20,20 @@ const previous = '"use strict";\nconst WikiSteamPriceSnapshot = ' + JSON.stringi
 const index = '<script defer src="precios-steam.js?v=old"></script>\n<script src="script.js?v=keep"></script>\n';
 const response = (data, modified, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Last-Modified": modified } });
 const fakeFetch = async url => url === SOURCES.steam ? response(steam, dates.steamModified) : response(rates, dates.ratesModified);
+
+test("acepta la respuesta de Pages con main y raíz aunque falte build_type", () => {
+  // El ejemplo oficial de GET /pages contiene source y no incluye build_type.
+  const pages = { status: "built", html_url: "https://nikitavidrascu.github.io/WikiCs2/", source: { branch: "main", path: "/" }, public: true };
+  assert.deepEqual(validatePagesSource(pages, "main"), { branch: "main", path: "/" });
+  assert.deepEqual(validatePagesSource({ ...pages, build_type: "legacy" }, "main"), { branch: "main", path: "/" });
+});
+
+test("Pages sigue rechazando ramas o carpetas diferentes y explica la fuente recibida", () => {
+  for (const pages of [null, {}, { source: { branch: "precios-steam-buff-market", path: "/" } }, { source: { branch: "main", path: "/docs" } }]) {
+    assert.throws(() => validatePagesSource(pages, "main"), /GitHub Pages publica desde .*se esperaba main/);
+  }
+  assert.throws(() => validatePagesSource({ source: { branch: "main", path: "/" } }, ""), /rama predeterminada/);
+});
 
 test("convierte a euros, respeta cada variante y elige el periodo válido más reciente", () => {
   const variants = {
